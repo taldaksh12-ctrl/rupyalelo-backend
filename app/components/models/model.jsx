@@ -31,16 +31,16 @@ export default function Model({ scrollProgress }) {
 
         float bentY;
         float bentZ;
-        // if (thetaMax < eps) {
-        //   // avoid huge radius when thetaMax is ~0
-        //   bentY = pos.y;
-        //   bentZ = 0.0;
-        // } else {
+        if (thetaMax < eps) {
+          // avoid huge radius when thetaMax is ~0
+          bentY = pos.y;
+          bentZ = 0.0;
+        } else {
           float radius = H / thetaMax;
           float a = (pos.y / H) * thetaMax;
           bentY = sin(a) * radius;
           bentZ = (1.0 - cos(a)) * radius;
-        // }
+        }
 
         pos.y = mix(pos.y, bentY, p);
         pos.z = pos.z + mix(0.0, bentZ, p);
