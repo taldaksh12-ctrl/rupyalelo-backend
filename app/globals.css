@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --font-hardbop: var(--font-hardbop);
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -43,7 +47,7 @@ section {
   will-change: transform;
 }
 
-section.four {
+section.three {
   height: 200svh;
 }
 
@@ -55,7 +59,7 @@ section.four {
   background-color: var(--c-green);
 }
 
-.three .contai {
+.three .contain {
   background-color: var(--c-blue);
 }
 

@@ -1,5 +1,20 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const hardbop = localFont({
+  src: [
+    { path: "../Demo_Fonts/Fontspring-DEMO-hardbop-thin.otf", weight: "100" },
+    { path: "../Demo_Fonts/Fontspring-DEMO-hardbop-light.otf", weight: "300" },
+    { path: "../Demo_Fonts/Fontspring-DEMO-hardbop-normal.otf", weight: "400" },
+    { path: "../Demo_Fonts/Fontspring-DEMO-hardbop-regular.otf", weight: "400" },
+    { path: "../Demo_Fonts/Fontspring-DEMO-hardbop-semibold.otf", weight: "600" },
+    { path: "../Demo_Fonts/Fontspring-DEMO-hardbop-bold.otf", weight: "700" },
+    { path: "../Demo_Fonts/Fontspring-DEMO-hardbop-ultrabold.otf", weight: "800" },
+    { path: "../Demo_Fonts/Fontspring-DEMO-hardbop-black.otf", weight: "900" },
+  ],
+  variable: "--font-hardbop",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,7 +35,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${hardbop.variable} antialiased`}
       >
         {children}
       </body>

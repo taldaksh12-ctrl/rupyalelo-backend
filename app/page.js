@@ -50,6 +50,24 @@ export default function Home() {
         pinSpacing: false,
       });
     });
+
+    const scrollStretchEls = containerRef.current?.querySelectorAll(".scrollStretch");
+    scrollStretchEls?.forEach((el) => {
+      gsap.fromTo(
+        el,
+        { scaleY: 0.6 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: el,
+            start: "top bottom",
+            end: "top 20%",
+            scrub: true,
+          },
+        }
+      );
+    });
   }, { scope: containerRef })
   return (
     <>
@@ -58,7 +76,7 @@ export default function Home() {
           <section className="one">
             <div className="contain">
               <div className="col">
-                <h1>Entry Point</h1>
+                <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
               </div>
               <div className="col">
                 <p>
@@ -78,7 +96,7 @@ export default function Home() {
           <section className="two">
             <div className="contain">
               <div className="col">
-                <h1>Entry Point</h1>
+                <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
               </div>
               <div className="col">
                 <p>
@@ -94,11 +112,10 @@ export default function Home() {
                 </p>
               </div>
             </div>
-          </section>
-          <section className="three">
+          </section><section className="three">
             <div className="contain">
               <div className="col">
-                <h1>Entry Point</h1>
+                <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
               </div>
               <div className="col">
                 <p>
@@ -114,11 +131,10 @@ export default function Home() {
                 </p>
               </div>
             </div>
-          </section>
-          <section className="four">
+          </section><section className="four">
             <div className="contain">
               <div className="col">
-                <h1>Entry Point</h1>
+                <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
               </div>
               <div className="col">
                 <p>
