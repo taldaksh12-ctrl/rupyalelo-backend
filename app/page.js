@@ -78,26 +78,11 @@ const items = [
   return (
     <>
       <ReactLenis root ref={lenisRef} options={{ autoRaf: false }}>
-                  <Scene/>
         <main ref={containerRef}>
           <section className="one">
             <div className="contain">
               <div className="col">
-                <h1 className=" font-hardbop scrollStretch font-bold h-full w-[70vw]">
-                </h1>
-              </div>
-              <div className="col">
-                <p>
-                  added 3 packages, and audited 356 packages in 7s
-                  <br /><br />
-                  143 packages are looking for funding
-                  <br />
-                  run `npm fund` for details
-                  <br /><br />
-                  found 0 vulnerabilities
-                  <br />
-                  equipp@Equipps-MacBook-Pro rupeyalelo %
-                </p>
+                  <Scene/>
               </div>
             </div>
           </section>

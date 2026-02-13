@@ -9,9 +9,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function Scene() {
     const containerRef = useRef(null);
-    // This ref holds the scroll value for the shader
-    const scrollVal = useRef(2); // Start at 1 (rolled)
-    const scrollX = useRef(4);
+    // This ref holds the scroll value for the shader (1 = rolled, 0 = flat)
+    const scrollVal = useRef(1);
     useGSAP(() => {
         gsap.to(scrollVal, {
             current: 0, // Unroll to 0 (flat)
@@ -19,16 +18,17 @@ export default function Scene() {
             scrollTrigger: {
                 trigger: containerRef.current,
                 start: "top top",
-                end: "+=500", // Length of the scroll
-                scrub: 1,
+                end: "bottom top", // Length of the scroll
+                scrub: 0.5,
                 pin: true,
+                markers: true
                 
             }
         });
     }, { scope: containerRef });
 
     return (
-        <div ref={containerRef} className='h-64 bg-black'>
+        <div ref={containerRef} className=''>
             <Canvas camera={{ position: [-2, 0, 8], fov: 60 }}>
                 <ambientLight intensity={0.5} />
                 <Model scrollProgress={scrollVal} />

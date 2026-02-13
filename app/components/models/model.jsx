@@ -22,21 +22,28 @@ export default function Model({ scrollProgress }) {
         vec3 pos = position;
 
         // Map the plane onto an arc to create a folding effect without
-        // stretching the texture. This preserves surface length better
-        // than a simple z-displacement.
+        // stretching the texture. Interpolate with the original position
+        // so at uProgress=0 the plane remains flat (no collapse).
         float H = 7.0; // geometry height (matches planeGeometry)
-        float thetaMax = uProgress * 3.1415926; // up to PI (180deg)
+        float p = clamp(uProgress, 0.0, 1.0);
+        float thetaMax = p * 3.1415926; // up to PI (180deg)
         float eps = 0.0001;
-        float radius = H / max(thetaMax, eps);
 
-        // Angle for this vertex (centered at y=0)
-        float a = (pos.y / H) * thetaMax;
+        float bentY;
+        float bentZ;
+        // if (thetaMax < eps) {
+        //   // avoid huge radius when thetaMax is ~0
+        //   bentY = pos.y;
+        //   bentZ = 0.0;
+        // } else {
+          float radius = H / thetaMax;
+          float a = (pos.y / H) * thetaMax;
+          bentY = sin(a) * radius;
+          bentZ = (1.0 - cos(a)) * radius;
+        // }
 
-        float newY = sin(a) * radius;
-        float newZ = (1.0 - cos(a)) * radius;
-
-        pos.y = newY;
-        pos.z += newZ;
+        pos.y = mix(pos.y, bentY, p);
+        pos.z = pos.z + mix(0.0, bentZ, p);
 
         gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
       }
@@ -55,9 +62,6 @@ export default function Model({ scrollProgress }) {
     const value = scrollProgress?.current ?? (typeof scrollProgress === 'number' ? scrollProgress : 0);
     if (materialRef.current && materialRef.current.uniforms) {
       materialRef.current.uniforms.uProgress.value = value;
-    }
-    if (meshRef.current) {
-      meshRef.current.rotation.x = value * Math.PI;
     }
   });
 
