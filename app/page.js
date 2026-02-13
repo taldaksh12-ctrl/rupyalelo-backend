@@ -87,6 +87,39 @@ const items = [
             </div>
           </section>
           <section className="two">
+            <div className="contain">
+              <div className="">
+                <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
+                <h1 className=" font-hardbop scrollStretch font-bold h-full w-[70vw]">
+                  <SvgComponentAnimation>
+                    <NexusCardSvg />
+                  </SvgComponentAnimation>
+                </h1>
+              </div>
+               <div className=" w-fit h-fit">
+                <Scene/>
+              </div>
+                <Slim/> 
+            </div>
+          </section>
+          {/* <Slim/>
+          <Scene/> */}
+          
+          <footer>
+            <h1>Footer</h1>
+          </footer>
+        </main>
+      </ReactLenis>
+    </>
+  );
+}
+{/* <section className="one">
+            <div className="contain">
+              <div className="">
+              </div>
+            </div>
+          </section>
+          <section className="two">
             <div className="contain flex-col">
               <div className="">
                 <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
@@ -121,12 +154,4 @@ const items = [
                 </p>
               </div>
             </div>
-          </section>
-          <footer>
-            <h1>Footer</h1>
-          </footer>
-        </main>
-      </ReactLenis>
-    </>
-  );
-}
+          </section> */}

@@ -55,7 +55,6 @@ const SvgComponentAnimation = ({
 
         const distance = Math.hypot(mouseX - centerX, mouseY - centerY);
         const t = Math.min(distance / proximityRadius, 1);
-        console.log(t)
         const scale = maxScale - (maxScale - baseScale) * t;
 
         applyScale(path, scale);

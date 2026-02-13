@@ -26,9 +26,9 @@ body {
 section {
   position: relative;
   width: 100%;
-  height: 100svh;
-  min-height: 100svh;
-  overflow: hidden;
+  min-height: 100vh;
+  min-width: 100vw;
+  overflow-x: hidden;
 
 }
 
@@ -38,18 +38,14 @@ section {
 
 .contain {
   position: relative;
-  width: 100%;
-  height: 100%;
   padding: 2rem;
   display: flex;
+  min-height: 100vh;
   transform: rotate(10deg);
   transform-origin: bottom left;
   will-change: transform;
 }
 
-section.two {
-  height: 500svh;
-}
 
 .one .contain{
   background-color: var(--c-orange);

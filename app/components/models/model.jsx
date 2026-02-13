@@ -1,9 +1,9 @@
-import React, { useMemo, useRef, useEffect } from "react";
+import React, { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useVideoTexture } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 
-export default function Model({ scrollProgress }) {
+export default function Model({ scrollProgress, isHovered }) {
   const src = "https://follow.art/uploads/fa_homepage_comp.mp4";
   const texture = useVideoTexture(src);
 
@@ -11,156 +11,130 @@ export default function Model({ scrollProgress }) {
   const materialRef = useRef();
   const { camera, raycaster } = useThree();
 
-  // Mouse tracking
-  const mouseNDC = useRef(new THREE.Vector2(0, 0));
-  const plane = useMemo(
-    () => new THREE.Plane(new THREE.Vector3(0, 0, 1), 0),
-    []
-  );
+  const plane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), []);
   const intersectPoint = new THREE.Vector3();
+  const worldNormal = new THREE.Vector3();
+  const restPosition = useMemo(() => new THREE.Vector3(0, 0, 0), []);
 
-  // Settings
-  const PROXIMITY_RADIUS = 3.0;
-  const MAGNET_STRENGTH = 0.5; // Lowered slightly for smoother control
+  const PROXIMITY_RADIUS = 2.5;
+  const MAGNET_STRENGTH = 0.85;
+  const EDGE_FALLOFF = 2;
+  const SNAP_SPEED = 0.2;
 
-  useEffect(() => {
-    const handleMouseMove = (event) => {
-      mouseNDC.current.x = (event.clientX / window.innerWidth) * 2 - 1;
-      mouseNDC.current.y = -(event.clientY / window.innerHeight) * 2 + 1;
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+  // 1. Separate Uniforms for better stability
+  const uniforms = useMemo(() => ({
+    uTexture: { value: texture },
+    uProgress: { value: 0.0 },
+    uBendStrength: { value: 2.0 },
+    uMouseLocal: { value: new THREE.Vector3(0, 0, 0) },
+    uMagnetRadius: { value: PROXIMITY_RADIUS },
+    uMagnetStrength: { value: MAGNET_STRENGTH },
+    uEdgeFalloff: { value: EDGE_FALLOFF },
+    uHover: { value: 0.0 },
+  }), [texture]);
 
-  const shaderArgs = useMemo(() => {
-    return {
-      uniforms: {
-        uTexture: { value: texture },
-        uProgress: { value: 0.0 },
-        uBendStrength: { value: 2.0 },
-        uMouseLocal: { value: new THREE.Vector3(100, 100, 0) }, // Start far away
-        uMagnetRadius: { value: PROXIMITY_RADIUS },
-        uMagnetStrength: { value: MAGNET_STRENGTH },
-      },
-      vertexShader: `
-        varying vec2 vUv;
-        uniform float uProgress;
-        uniform float uBendStrength;
-        uniform vec3 uMouseLocal;
-        uniform float uMagnetRadius;
-        uniform float uMagnetStrength;
+  // 2. Separate Shaders
+  const vertexShader = `
+    varying vec2 vUv;
+    uniform float uProgress;
+    uniform float uBendStrength;
+    uniform vec3 uMouseLocal;
+    uniform float uMagnetRadius;
+    uniform float uMagnetStrength;
+    uniform float uEdgeFalloff;
+    uniform float uHover;
 
-        // --- ROTATION MATRICES ---
-        mat4 rotateX(float angle) {
-          float s = sin(angle);
-          float c = cos(angle);
-          return mat4(
-            1.0, 0.0, 0.0, 0.0,
-            0.0, c,   -s,  0.0,
-            0.0, s,    c,   0.0,
-            0.0, 0.0, 0.0, 1.0
-          );
-        }
+    mat4 rotateX(float angle) {
+      float s = sin(angle);
+      float c = cos(angle);
+      return mat4(1.0,0.0,0.0,0.0, 0.0,c,-s,0.0, 0.0,s,c,0.0, 0.0,0.0,0.0,1.0);
+    }
 
-        mat4 rotateZ(float angle) {
-          float s = sin(angle);
-          float c = cos(angle);
-          return mat4(
-            c,  -s,  0.0, 0.0,
-            s,   c,  0.0, 0.0,
-            0.0, 0.0, 1.0, 0.0,
-            0.0, 0.0, 0.0, 1.0
-          );
-        }
+    mat4 rotateZ(float angle) {
+      float s = sin(angle);
+      float c = cos(angle);
+      return mat4(c,-s,0.0,0.0, s,c,0.0,0.0, 0.0,0.0,1.0,0.0, 0.0,0.0,0.0,1.0);
+    }
 
-        void main() {
-          vUv = uv;
-          vec3 pos = position;
+    void main() {
+      vUv = uv;
+      vec3 pos = position;
 
-          // --- 1. MAGNET EFFECT ---
-          float dist = distance(pos.xy, uMouseLocal.xy);
-          float influence = smoothstep(uMagnetRadius, 0.0, dist);
-          vec3 dir = uMouseLocal - pos;
-          vec3 move = dir * influence * uMagnetStrength;
-          pos.x += move.x;
-          pos.y += move.y;
-          pos.z += move.z * 0.5; 
+      float dist = distance(pos.xy, uMouseLocal.xy);
+      float proximityEffect = smoothstep(uMagnetRadius, 0.0, dist);
 
-          // --- 2. SCALE ANIMATION ---
-          float currentScale = mix(0.4, 1.0, uProgress);
-          pos *= currentScale;
+      float distFromCenter = max(abs(vUv.x - 0.5), abs(vUv.y - 0.5));
+      float areaMask = smoothstep(uEdgeFalloff * 0.5, 0.5, distFromCenter);
 
-          // --- 3. BEND LOGIC ---
-          float H = 7.0 * currentScale; 
-          float midProgress = sin(uProgress * 3.14159);
-          float bend = midProgress * uBendStrength;
+      vec3 dir = uMouseLocal - pos;
+      pos += dir * proximityEffect * areaMask * uMagnetStrength * uHover;
 
-          if (abs(bend) > 0.01) {
-             float radius = H / bend;
-             float theta = pos.y / radius;
-             pos.y = sin(theta) * radius;
-             pos.z = -1.0 * (1.0 - cos(theta)) * radius; 
-          }
+      float currentScale = mix(0.4, 1.0, uProgress);
+      pos *= currentScale;
 
-          // --- 4. TILT & ROTATE LOGIC (Updated) ---
-          
-          // X-Axis: Start flipped (PI) + tilted back a bit (0.5 rad) -> End 0
-          float startRotX = 3.14159 + 0.5; 
-          float rotX = mix(startRotX, 0.0, uProgress);
+      float H = 7.0 * currentScale; 
+      float midProgress = sin(uProgress * 3.14159);
+      float bend = midProgress * uBendStrength;
 
-          // Z-Axis: Start tilted sideways (-0.3 rad / ~17 degrees) -> End 0
-          float startRotZ = -0.3;
-          float rotZ = mix(startRotZ, 0.0, uProgress);
+      if (abs(bend) > 0.01) {
+         float radius = H / bend;
+         float theta = pos.y / radius;
+         pos.y = sin(theta) * radius;
+         pos.z = -1.0 * (1.0 - cos(theta)) * radius; 
+      }
 
-          // Combine Rotations: First tilt Z, then flip X
-          mat4 combinedRotation = rotateX(rotX) * rotateZ(rotZ);
-          
-          vec4 worldPos = combinedRotation * vec4(pos, 1.0);
+      float startRotX = 3.14159 + 0.5; 
+      float rotX = mix(startRotX, 0.0, uProgress);
+      float startRotZ = -0.3;
+      float rotZ = mix(startRotZ, 0.0, uProgress);
 
-          // --- 5. TRAJECTORY ---
-          // Push Z slightly towards camera during the flip
-          worldPos.z += midProgress * 1.5;
+      mat4 combinedRotation = rotateX(rotX) * rotateZ(rotZ);
+      vec4 worldPos = combinedRotation * vec4(pos, 1.0);
+      worldPos.z += midProgress * 1.5;
 
-          gl_Position = projectionMatrix * modelViewMatrix * worldPos;
-        }
-      `,
-      fragmentShader: `
-        precision mediump float;
-        varying vec2 vUv;
-        uniform sampler2D uTexture;
+      gl_Position = projectionMatrix * modelViewMatrix * worldPos;
+    }
+  `;
 
-        void main() {
-          vec4 color = texture2D(uTexture, vUv);
-          gl_FragColor = color;
-        }
-      `,
-    };
-  }, [texture]);
+  const fragmentShader = `
+    precision mediump float;
+    varying vec2 vUv;
+    uniform sampler2D uTexture;
+    void main() {
+      gl_FragColor = texture2D(uTexture, vUv);
+    }
+  `;
 
-  useFrame(() => {
-    if (materialRef.current && meshRef.current) {
-      // 1. Sync Scroll
+  useFrame((state) => {
+    // 3. Add strict safety checks for the uniforms
+    if (materialRef.current?.uniforms?.uProgress) {
       const val = scrollProgress.current || 0;
-      materialRef.current.uniforms.uProgress.value = Math.max(
-        0,
-        Math.min(1, val)
-      );
+      materialRef.current.uniforms.uProgress.value = val;
 
-      // 2. Raycasting (Magnet Logic)
-      raycaster.setFromCamera(mouseNDC.current, camera);
+      if (isHovered) {
+        raycaster.setFromCamera(state.pointer, camera);
+        worldNormal.set(0, 0, 1).applyQuaternion(meshRef.current.quaternion);
+        plane.setFromNormalAndCoplanarPoint(worldNormal, meshRef.current.position);
 
-      // Infinite plane logic for consistent mouse tracking
-      const normal = new THREE.Vector3(0, 0, 1).applyQuaternion(
-        meshRef.current.quaternion
-      );
-      const coplanarPoint = meshRef.current.position;
-      plane.setFromNormalAndCoplanarPoint(normal, coplanarPoint);
+        if (raycaster.ray.intersectPlane(plane, intersectPoint)) {
+          meshRef.current.worldToLocal(intersectPoint);
+          const currentScale = mix(0.4, 1.0, val);
+          intersectPoint.divideScalar(currentScale);
 
-      raycaster.ray.intersectPlane(plane, intersectPoint);
-
-      if (intersectPoint) {
-        meshRef.current.worldToLocal(intersectPoint);
-        materialRef.current.uniforms.uMouseLocal.value.copy(intersectPoint);
+          materialRef.current.uniforms.uMouseLocal.value.lerp(intersectPoint, SNAP_SPEED);
+          materialRef.current.uniforms.uHover.value = THREE.MathUtils.lerp(
+            materialRef.current.uniforms.uHover.value,
+            1.0,
+            SNAP_SPEED
+          );
+        }
+      } else {
+        materialRef.current.uniforms.uHover.value = THREE.MathUtils.lerp(
+          materialRef.current.uniforms.uHover.value,
+          0.0,
+          SNAP_SPEED
+        );
+        materialRef.current.uniforms.uMouseLocal.value.lerp(restPosition, SNAP_SPEED);
       }
     }
   });
@@ -168,12 +142,19 @@ export default function Model({ scrollProgress }) {
   return (
     <mesh ref={meshRef}>
       <planeGeometry args={[5, 7, 128, 128]} />
+      {/* 4. Use direct props instead of args array */}
       <shaderMaterial
         ref={materialRef}
-        args={[shaderArgs]}
+        uniforms={uniforms}
+        vertexShader={vertexShader}
+        fragmentShader={fragmentShader}
         side={THREE.DoubleSide}
         transparent={true}
       />
     </mesh>
   );
+}
+
+function mix(a, b, t) {
+  return a * (1 - t) + b * t;
 }
