@@ -6,10 +6,17 @@ import { useGSAP } from "@gsap/react";
 import { ReactLenis } from "lenis/react";
 import NexusCardSvg from "./components/svgComponents/NexusCardSvg";
 import SvgComponentAnimation from "./components/svgComponents/SvgComponentAnimation";
+import FlyinVideo from "./components/FlyinVideo";
+import Scene from "./components/Scene";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function Home() {
 
+const items = [
+  'https://picsum.photos/500/500?grayscale', 
+  'https://picsum.photos/600/600?grayscale', 
+  'https://picsum.photos/400/400?grayscale'
+];
   const lenisRef = useRef();
   const containerRef = useRef(null);
 
@@ -37,7 +44,6 @@ export default function Home() {
             trigger: section,
             start: "top bottom",
             end: "top 20%",
-            markers: true,
             scrub: true,
           }
         });
@@ -73,15 +79,12 @@ export default function Home() {
   return (
     <>
       <ReactLenis root ref={lenisRef} options={{ autoRaf: false }}>
+                  <Scene/>
         <main ref={containerRef}>
           <section className="one">
             <div className="contain">
               <div className="col">
                 <h1 className=" font-hardbop scrollStretch font-bold h-full w-[70vw]">
-                  <SvgComponentAnimation>
-                    <NexusCardSvg />
-                  </SvgComponentAnimation>
-                  <NexusCardSvg/>
                 </h1>
               </div>
               <div className="col">
@@ -100,22 +103,13 @@ export default function Home() {
             </div>
           </section>
           <section className="two">
-            <div className="contain">
-              <div className="col">
+            <div className="contain flex-col">
+              <div className="">
                 <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
               </div>
-              <div className="col">
-                <p>
-                  added 3 packages, and audited 356 packages in 7s
-                  <br /><br />
-                  143 packages are looking for funding
-                  <br />
-                  run `npm fund` for details
-                  <br /><br />
-                  found 0 vulnerabilities
-                  <br />
-                  equipp@Equipps-MacBook-Pro rupeyalelo %
-                </p>
+              <div className=" w-fit h-fit">
+          <FlyinVideo/>
+            
               </div>
             </div>
           </section><section className="three">
@@ -124,17 +118,7 @@ export default function Home() {
                 <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
               </div>
               <div className="col">
-                <p>
-                  added 3 packages, and audited 356 packages in 7s
-                  <br /><br />
-                  143 packages are looking for funding
-                  <br />
-                  run `npm fund` for details
-                  <br /><br />
-                  found 0 vulnerabilities
-                  <br />
-                  equipp@Equipps-MacBook-Pro rupeyalelo %
-                </p>
+            
               </div>
             </div>
           </section><section className="four">
