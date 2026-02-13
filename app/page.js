@@ -1,65 +1,145 @@
-import Image from "next/image";
+"use client"
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { ReactLenis } from "lenis/react";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function Home() {
+
+  const lenisRef = useRef();
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    function update(time) {
+      lenisRef.current?.lenis?.raf(time * 1000);
+    }
+    lenisRef.current?.lenis?.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => gsap.ticker.remove(update);
+  }, [])
+  useGSAP(() => {
+    const sections = document.querySelectorAll("section");
+
+    sections.forEach((section, index) => {
+      const container = section.querySelector(".contain");
+
+      if (container) {
+        gsap.to(container, {
+          rotate: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top bottom",
+            end: "top 20%",
+            markers: true,
+            scrub: true,
+          }
+        });
+      }
+      if (index == sections.length - 1) return;
+      ScrollTrigger.create({
+        trigger: section,
+        start: "bottom bottom",
+        end: "bottom top",
+        pin: true,
+        pinSpacing: false,
+      });
+    });
+  }, { scope: containerRef })
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <ReactLenis root ref={lenisRef} options={{ autoRaf: false }}>
+        <main ref={containerRef}>
+          <section className="one">
+            <div className="contain">
+              <div className="col">
+                <h1>Entry Point</h1>
+              </div>
+              <div className="col">
+                <p>
+                  added 3 packages, and audited 356 packages in 7s
+                  <br /><br />
+                  143 packages are looking for funding
+                  <br />
+                  run `npm fund` for details
+                  <br /><br />
+                  found 0 vulnerabilities
+                  <br />
+                  equipp@Equipps-MacBook-Pro rupeyalelo %
+                </p>
+              </div>
+            </div>
+          </section>
+          <section className="two">
+            <div className="contain">
+              <div className="col">
+                <h1>Entry Point</h1>
+              </div>
+              <div className="col">
+                <p>
+                  added 3 packages, and audited 356 packages in 7s
+                  <br /><br />
+                  143 packages are looking for funding
+                  <br />
+                  run `npm fund` for details
+                  <br /><br />
+                  found 0 vulnerabilities
+                  <br />
+                  equipp@Equipps-MacBook-Pro rupeyalelo %
+                </p>
+              </div>
+            </div>
+          </section>
+          <section className="three">
+            <div className="contain">
+              <div className="col">
+                <h1>Entry Point</h1>
+              </div>
+              <div className="col">
+                <p>
+                  added 3 packages, and audited 356 packages in 7s
+                  <br /><br />
+                  143 packages are looking for funding
+                  <br />
+                  run `npm fund` for details
+                  <br /><br />
+                  found 0 vulnerabilities
+                  <br />
+                  equipp@Equipps-MacBook-Pro rupeyalelo %
+                </p>
+              </div>
+            </div>
+          </section>
+          <section className="four">
+            <div className="contain">
+              <div className="col">
+                <h1>Entry Point</h1>
+              </div>
+              <div className="col">
+                <p>
+                  added 3 packages, and audited 356 packages in 7s
+                  <br /><br />
+                  143 packages are looking for funding
+                  <br />
+                  run `npm fund` for details
+                  <br /><br />
+                  found 0 vulnerabilities
+                  <br />
+                  equipp@Equipps-MacBook-Pro rupeyalelo %
+                </p>
+              </div>
+            </div>
+          </section>
+          <footer>
+            <h1>Footer</h1>
+          </footer>
+        </main>
+      </ReactLenis>
+    </>
   );
 }
