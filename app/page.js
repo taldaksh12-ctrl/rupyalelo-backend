@@ -4,7 +4,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ReactLenis } from "lenis/react";
-
+import NexusCardSvg from "./components/svgComponents/NexusCardSvg";
+import SvgComponentAnimation from "./components/svgComponents/SvgComponentAnimation";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function Home() {
@@ -76,7 +77,12 @@ export default function Home() {
           <section className="one">
             <div className="contain">
               <div className="col">
-                <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
+                <h1 className=" font-hardbop scrollStretch font-bold h-full w-[70vw]">
+                  <SvgComponentAnimation>
+                    <NexusCardSvg />
+                  </SvgComponentAnimation>
+                  <NexusCardSvg/>
+                </h1>
               </div>
               <div className="col">
                 <p>
