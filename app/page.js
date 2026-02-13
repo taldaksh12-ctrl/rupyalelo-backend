@@ -6,7 +6,6 @@ import { useGSAP } from "@gsap/react";
 import { ReactLenis } from "lenis/react";
 import NexusCardSvg from "./components/svgComponents/NexusCardSvg";
 import SvgComponentAnimation from "./components/svgComponents/SvgComponentAnimation";
-import FlyinVideo from "./components/FlyinVideo";
 import Scene from "./components/Scene";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -108,8 +107,6 @@ const items = [
                 <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
               </div>
               <div className=" w-fit h-fit">
-          <FlyinVideo/>
-            
               </div>
             </div>
           </section><section className="three">
