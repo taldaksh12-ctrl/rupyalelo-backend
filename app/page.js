@@ -7,6 +7,7 @@ import { ReactLenis } from "lenis/react";
 import NexusCardSvg from "./components/svgComponents/NexusCardSvg";
 import SvgComponentAnimation from "./components/svgComponents/SvgComponentAnimation";
 import Scene from "./components/Scene";
+import Slim from "./components/Slim";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function Home() {
@@ -81,8 +82,7 @@ const items = [
         <main ref={containerRef}>
           <section className="one">
             <div className="contain">
-              <div className="col">
-                  <Scene/>
+              <div className="">
               </div>
             </div>
           </section>
@@ -92,6 +92,7 @@ const items = [
                 <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
               </div>
               <div className=" w-fit h-fit">
+                <Scene/>
               </div>
             </div>
           </section><section className="three">
@@ -99,9 +100,7 @@ const items = [
               <div className="col">
                 <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
               </div>
-              <div className="col">
-            
-              </div>
+              <Slim/>
             </div>
           </section><section className="four">
             <div className="contain">
