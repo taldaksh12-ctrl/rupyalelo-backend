@@ -34,6 +34,7 @@ export default function MeshImpl1({
   cardWidth = 4,
   cardHeight = 6,
   followStrength = 0.15,
+  rotation = [-0.2, -0.4, -0.2]
 }) {
   const meshRef = useRef();
   const materialRef = useRef();
@@ -83,7 +84,7 @@ export default function MeshImpl1({
   });
 
   return (
-    <mesh ref={meshRef} rotation={[-0.2, -0.4, -0.2]}>
+    <mesh ref={meshRef} rotation={rotation}>
       <planeGeometry args={[cardWidth, cardHeight, 100, 100]} />
       <shaderMaterial
         ref={materialRef}

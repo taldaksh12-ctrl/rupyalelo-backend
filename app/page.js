@@ -8,16 +8,17 @@ import NexusCardSvg from "./components/svgComponents/NexusCardSvg";
 import SvgComponentAnimation from "./components/svgComponents/SvgComponentAnimation";
 import Scene from "./components/Scene";
 import Slim from "./components/Slim";
-import InteractiveCanvas from "./components/InteractiveCanvas";
+import TwoPanel from "./components/TwoPanel";
+import Panel from "./components/Panel";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function Home() {
 
-const items = [
-  'https://picsum.photos/500/500?grayscale', 
-  'https://picsum.photos/600/600?grayscale', 
-  'https://picsum.photos/400/400?grayscale'
-];
+  const items = [
+    'https://picsum.photos/500/500?grayscale',
+    'https://picsum.photos/600/600?grayscale',
+    'https://picsum.photos/400/400?grayscale'
+  ];
   const lenisRef = useRef();
   const containerRef = useRef(null);
 
@@ -89,21 +90,22 @@ const items = [
           </section>
           <section className="two">
             <div className="contain relative">
-                <InteractiveCanvas image="/card-1.png" />
-              <div className="">
+              <Panel image={"/home.png"} />
+              {/* <div className="">
                 <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
                 <h1 className=" font-hardbop scrollStretch font-bold h-full w-[70vw]">
                   <SvgComponentAnimation>
                     <NexusCardSvg />
                   </SvgComponentAnimation>
                 </h1>
-              </div>
-               
-                {/* <Scene/> */}
-                {/* <Slim/>  */}
+              </div> */}
+
+              {/* <Scene/> */}
+              {/* <Slim/>  */}
+
             </div>
           </section>
-          
+
           <footer>
             <h1>Footer</h1>
           </footer>
