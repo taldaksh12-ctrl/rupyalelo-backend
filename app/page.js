@@ -13,6 +13,7 @@ import Panel from "./components/Panel";
 import Navbar from "./components/Navbar";
 import Home1 from "./components/Home1";
 import Home2 from "./components/Home2";
+import Home3 from "./components/Home3";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function Home() {
@@ -63,7 +64,7 @@ export default function Home() {
         el,
         { scaleY: 0.6 },
         {
-          scaleY: 1,
+          scaleY: 1.2,
           ease: "none",
           scrollTrigger: {
             trigger: el,
@@ -82,7 +83,7 @@ export default function Home() {
         <main ref={containerRef}>
           <Home1/>
           <Home2/>
-
+          <Home3/>
           <footer>
             <h1>Footer</h1>
           </footer>

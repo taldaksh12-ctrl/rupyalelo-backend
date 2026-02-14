@@ -1,0 +1,35 @@
+import React from "react";
+import CrossComponent from "./svgComponents/CrossComponent";
+import SlimGroup from "./SlimGroup";
+import StarSvg from "./svgComponents/StarSvg";
+
+export default function Home3() {
+  return (
+    <section className="three">
+      <div className="contain relative">
+        <div className=" grid grid-cols-2 w-full">
+          <div className=" relative w-full px-10 ">
+            <h1 className=" font-hardbop scrollStretch relative font-bold text-[253px] mx-4 h-fit w-fit">
+              RUPEYALELO
+              <div className=" absolute top-40 -right-5 w-16 h-16">
+                <StarSvg />
+              </div>
+            </h1>
+            <div className=" w-full h-fit flex flex-row-reverse">
+              <div className="mt-10 text-white">
+              dsfadkfjalksdjflaksdjflkasjdfla fasd</div>
+            </div>
+          </div>
+          <div className=" w-full border-l border-white/40 mx-10 h-[95%] flex items-center justify-center">
+            <div className="w-full h-full relative flex items-center justify-center">
+              <CrossComponent />
+            </div>
+            <div className="absolute">
+              <SlimGroup />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
