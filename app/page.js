@@ -89,6 +89,7 @@ const items = [
           </section>
           <section className="two">
             <div className="contain relative">
+                <InteractiveCanvas image="/card-1.png" />
               <div className="">
                 <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
                 <h1 className=" font-hardbop scrollStretch font-bold h-full w-[70vw]">
@@ -99,7 +100,6 @@ const items = [
               </div>
                
                 {/* <Scene/> */}
-                <InteractiveCanvas/>
                 {/* <Slim/>  */}
             </div>
           </section>
