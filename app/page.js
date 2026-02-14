@@ -8,6 +8,7 @@ import NexusCardSvg from "./components/svgComponents/NexusCardSvg";
 import SvgComponentAnimation from "./components/svgComponents/SvgComponentAnimation";
 import Scene from "./components/Scene";
 import Slim from "./components/Slim";
+import InteractiveCanvas from "./components/InteractiveCanvas";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function Home() {
@@ -87,7 +88,7 @@ const items = [
             </div>
           </section>
           <section className="two">
-            <div className="contain">
+            <div className="contain relative">
               <div className="">
                 <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
                 <h1 className=" font-hardbop scrollStretch font-bold h-full w-[70vw]">
@@ -96,14 +97,12 @@ const items = [
                   </SvgComponentAnimation>
                 </h1>
               </div>
-               <div className=" w-fit h-fit">
-                <Scene/>
-              </div>
-                <Slim/> 
+               
+                {/* <Scene/> */}
+                <InteractiveCanvas/>
+                {/* <Slim/>  */}
             </div>
           </section>
-          {/* <Slim/>
-          <Scene/> */}
           
           <footer>
             <h1>Footer</h1>
