@@ -5,13 +5,20 @@ import React, { useEffect, useRef } from "react";
 const SvgComponentAnimation = ({
   children,
   maxScale = 1,
-  proximityRadius = 2000,
+  proximityRadius = 700,
   svgSelector = "svg",
+  smoothing = 0.06,
+  velocityFactor = 0.005,
+  className = "",
 }) => {
   const wrapperRef = useRef(null);
   const rafIdRef = useRef(null);
-  const rafScheduledRef = useRef(false);
   const pathDataRef = useRef([]);
+
+  const mouseXRef = useRef(-Infinity);
+  const lastMouseXRef = useRef(-Infinity);
+  const smoothedVelocityRef = useRef(0);
+  const isVisibleRef = useRef(false);
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
@@ -20,22 +27,18 @@ const SvgComponentAnimation = ({
     const svg = wrapper.querySelector(svgSelector);
     if (!svg) return;
 
-    const paths = svg.querySelectorAll("path");
+    // 1. EXCLUSION LOGIC: Select all paths EXCEPT those with data-animate="false"
+    const paths = svg.querySelectorAll("path:not([data-animate='false'])");
+
     if (paths.length === 0) return;
 
-    // Store original data-scale-y for each path (for reset when off-screen)
     pathDataRef.current = Array.from(paths).map((path) => {
       const baseScale = parseFloat(path.getAttribute("data-scale-y")) || 1;
-      return { path, baseScale };
+      return { path, baseScale, currentScale: baseScale };
     });
-
-    let isVisible = false;
-    let mouseX = -Infinity;
-    let mouseY = -Infinity;
 
     const applyScale = (path, scale) => {
       path.style.transform = `scaleY(${scale})`;
-      path.setAttribute("data-scale-y", String(scale));
     };
 
     const resetToBase = () => {
@@ -44,41 +47,61 @@ const SvgComponentAnimation = ({
       });
     };
 
-    const updatePaths = () => {
-      rafScheduledRef.current = false;
-      if (!isVisible) return;
+    const updateLoop = () => {
+      if (!isVisibleRef.current) {
+        rafIdRef.current = null;
+        return;
+      }
 
-      pathDataRef.current.forEach(({ path, baseScale }) => {
+      const currentMouseX = mouseXRef.current;
+      let deltaX = 0;
+
+      if (lastMouseXRef.current !== -Infinity && currentMouseX !== -Infinity) {
+        deltaX = Math.abs(currentMouseX - lastMouseXRef.current);
+      }
+      lastMouseXRef.current = currentMouseX;
+
+      smoothedVelocityRef.current +=
+        (deltaX - smoothedVelocityRef.current) * 0.05;
+      const speedBonus = Math.min(
+        smoothedVelocityRef.current * velocityFactor,
+        1.5
+      );
+
+      pathDataRef.current.forEach((item) => {
+        const { path, baseScale } = item;
         const rect = path.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
 
-        const distance = Math.hypot(mouseX - centerX, mouseY - centerY);
-        const t = Math.min(distance / proximityRadius, 1);
-        const scale = maxScale - (maxScale - baseScale) * t;
+        const distanceX = Math.abs(currentMouseX - centerX);
+        const t = Math.min(distanceX / proximityRadius, 1);
 
-        applyScale(path, scale);
+        const dynamicMaxScale = maxScale + speedBonus;
+        const targetScale = baseScale + (dynamicMaxScale - baseScale) * (1 - t);
+
+        item.currentScale += (targetScale - item.currentScale) * smoothing;
+
+        applyScale(path, item.currentScale);
       });
+
+      rafIdRef.current = requestAnimationFrame(updateLoop);
     };
 
     const handleMouseMove = (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      if (isVisible && !rafScheduledRef.current) {
-        rafScheduledRef.current = true;
-        rafIdRef.current = requestAnimationFrame(updatePaths);
-      }
+      mouseXRef.current = e.clientX;
     };
 
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          isVisible = entry.isIntersecting;
+          isVisibleRef.current = entry.isIntersecting;
 
-          if (isVisible) {
+          if (isVisibleRef.current) {
             window.addEventListener("mousemove", handleMouseMove);
-            rafScheduledRef.current = true;
-            rafIdRef.current = requestAnimationFrame(updatePaths);
+            if (!rafIdRef.current) {
+              lastMouseXRef.current = mouseXRef.current;
+              rafIdRef.current = requestAnimationFrame(updateLoop);
+            }
           } else {
             window.removeEventListener("mousemove", handleMouseMove);
             if (rafIdRef.current) {
@@ -97,14 +120,16 @@ const SvgComponentAnimation = ({
     return () => {
       intersectionObserver.disconnect();
       window.removeEventListener("mousemove", handleMouseMove);
-      if (rafIdRef.current) {
-        cancelAnimationFrame(rafIdRef.current);
-      }
+      if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
       resetToBase();
     };
-  }, [maxScale, proximityRadius, svgSelector]);
+  }, [maxScale, proximityRadius, svgSelector, smoothing, velocityFactor]);
 
-  return <div ref={wrapperRef}>{children}</div>;
+  return (
+    <div ref={wrapperRef} className={className}>
+      {children}
+    </div>
+  );
 };
 
 export default SvgComponentAnimation;

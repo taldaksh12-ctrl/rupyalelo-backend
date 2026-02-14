@@ -10,15 +10,12 @@ import Scene from "./components/Scene";
 import Slim from "./components/Slim";
 import TwoPanel from "./components/TwoPanel";
 import Panel from "./components/Panel";
+import Navbar from "./components/Navbar";
+import Home1 from "./components/Home1";
+import Home2 from "./components/Home2";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function Home() {
-
-  const items = [
-    'https://picsum.photos/500/500?grayscale',
-    'https://picsum.photos/600/600?grayscale',
-    'https://picsum.photos/400/400?grayscale'
-  ];
   const lenisRef = useRef();
   const containerRef = useRef(null);
 
@@ -81,30 +78,10 @@ export default function Home() {
   return (
     <>
       <ReactLenis root ref={lenisRef} options={{ autoRaf: false }}>
+        <Navbar/>
         <main ref={containerRef}>
-          <section className="one">
-            <div className="contain">
-              <div className="">
-              </div>
-            </div>
-          </section>
-          <section className="two">
-            <div className="contain relative">
-              <Panel image={"/home.png"} />
-              {/* <div className="">
-                <h1 className=" font-hardbop scrollStretch font-bold text-[253px]">Entry Point</h1>
-                <h1 className=" font-hardbop scrollStretch font-bold h-full w-[70vw]">
-                  <SvgComponentAnimation>
-                    <NexusCardSvg />
-                  </SvgComponentAnimation>
-                </h1>
-              </div> */}
-
-              {/* <Scene/> */}
-              {/* <Slim/>  */}
-
-            </div>
-          </section>
+          <Home1/>
+          <Home2/>
 
           <footer>
             <h1>Footer</h1>

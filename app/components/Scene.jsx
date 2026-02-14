@@ -22,10 +22,9 @@ export default function Scene() {
         ease: "none",
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top 80%",
+          start: "top 55%",
           end: "+=500",
           scrub: 0.5,
-          markers: true, 
         },
       });
     },
@@ -36,12 +35,12 @@ export default function Scene() {
     <div>
       <div 
         ref={containerRef} 
-        className="h-75 w-75 flex items-center justify-center"
+        className="h-240 w-300 -top-1/6 -left-1/5 absolute flex items-center justify-center"
         // NEW: Attach standard DOM pointer events here
         onPointerEnter={() => setIsHovered(true)}
         onPointerLeave={() => setIsHovered(false)}
       >
-        <Canvas camera={{ position: [0, 0, 15], fov: 35 }}>
+        <Canvas camera={{ position: [0, 0, 15], fov: 55 }}>
           <ambientLight intensity={0.5} />
           <Suspense fallback={null}>
             {/* NEW: Pass the boolean down to the Model */}
