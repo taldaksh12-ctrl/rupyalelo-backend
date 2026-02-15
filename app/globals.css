@@ -9,12 +9,10 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --c-blue: #2563EB;
-  --c-orange: #8e4162;
-  --c-green: #8e9487;
-  --c-blues: #F5E0B7;
-  --c-pink: #c5939d;
-  --c-yellow: #FACC15;
+  --c-olive: #8CB369;
+  --c-gold: #F4E285;
+  --c-teal: #5B8E7D;
+  --c-brick: #BC4B51;
   --c-brown: #FA9F42;
 }
 
@@ -53,7 +51,8 @@ section {
 
 
 .one .contain{
-  background-color: var(--c-blue);
+
+  --c-brown: #FA9F42;  background-color: var(--c-olive);
 }
 
 .two  .contain{
@@ -61,20 +60,20 @@ section {
 }
 
 .three .contain {
-  background-color: var(--c-blue);
+  background-color: var(--c-teal);
 }
 
 .four .contain {
-  background-color: var(--c-orange);
+  background-color: var(--c-brick);
 }
 .five .contain {
-  background-color: var(--c-brown);
+  background-color: var(--c-olive);
 }
 .six .contain {
-  background-color: var(--c-blue);
+  background-color: var(--c-brown);
 }
 .seven .contain {
-  background-color: var(--c-brown);
+  background-color: var(--c-teal);
 }
 
 footer {
@@ -82,7 +81,7 @@ footer {
   padding: 2rem;
   width: 100%;
   height: 70svh;
-  background-color: var(--c-pink);
+  background-color: var(--c-brick);
   color: #ffffff;
   display: flex;
   align-items: center;

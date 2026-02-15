@@ -31,7 +31,7 @@ export default function Home2() {
                         
                     </div>
                     <div className='h-full w-full border-t border-t-white/40 mx-4 flex flex-row-reverse'>
-                        <ul className='mr-12 font-medium text-white text-3xl mt-20'>
+                        <ul className='mr-12 font-medium  text-3xl mt-20'>
                           <li className=' flex gap-2'> <FaCheck/> QUICK DIGITAL APPROVALS</li>
                           <li className=' flex gap-2'> <FaRupeeSign/> TRANSPARENT PRICING</li>
                           <li className=' flex gap-2'> <FaUserTie/> DEDICATED PARTNER NETWORK</li>

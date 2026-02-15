@@ -14,9 +14,9 @@ export default function Home5() {
             </SvgComponentAnimation>
             <Panel image={"/home.png"} />
           </div>
-          <div className="w-full text-white h-full grid grid-cols-2 border-t border-t-white/40 pt-4">
-            <div className="border-r h-full border-r-white/40">10,000+ Applications Processed</div>
-            <div className="w-full h-100 px-4">₹50Cr+ Loans Disbursed!</div>
+          <div className="w-full text-wh h-full grid grid-cols-2 border-t font-semibold border-t-white/40 pt-4">
+            <div className="border-r h-full border-r-white/40 text-3xl px-5">10,000+ Applications Processed</div>
+            <div className="w-full h-100 text-3xl px-5">₹50Cr+ Loans Disbursed!</div>
           </div>
         </div>
       </div>
