@@ -3,7 +3,7 @@ import SvgComponentAnimation from './svgComponents/SvgComponentAnimation'
 import HomeBanner from './svgComponents/HomeBanner'
 import NexusCardSvg from './svgComponents/NexusCardSvg'
 import Zigsvg from './svgComponents/Zigsvg'
-import Currency from './models/Currency'
+// import Currency from './models/Currency'
 export default function Home1() {
   return (
     <>
