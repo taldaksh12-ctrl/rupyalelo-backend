@@ -18,6 +18,7 @@ import Home4 from "./components/Home4";
 
 import Home5 from "./components/Home5";
 import Home6 from "./components/Home6";
+import Home7 from "./components/Home7";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function Home() {
@@ -91,6 +92,7 @@ export default function Home() {
           {/* <Home4/> */}
           <Home5/>
           <Home6/>
+          <Home7/>
           <footer>
             <h1>Footer</h1>
           </footer>

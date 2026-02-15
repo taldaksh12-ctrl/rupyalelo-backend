@@ -12,8 +12,8 @@ export default function Home6() {
               <TestimonialSvg />
             </SvgComponentAnimation>
         </div>
-        <div className=''>
-            <CircularGallery className=""/>
+        <div className='w-full border-t border-t-white/40 h-150 relative flex items-center justify-center mt-10'>
+            <CircularGallery/>
         </div>
       </div>
     </section>
