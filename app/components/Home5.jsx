@@ -12,7 +12,7 @@ export default function Home5() {
             <SvgComponentAnimation className=" w-full">
               <Connectory />
             </SvgComponentAnimation>
-            {/* <Panel image={"/home.png"} /> */}
+            <Panel image={"/home.png"} />
           </div>
           <div className="w-full text-white h-full grid grid-cols-2 border-t border-t-white/40 pt-4">
             <div className="border-r h-full border-r-white/40">dfa</div>
