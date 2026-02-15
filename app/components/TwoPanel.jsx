@@ -42,7 +42,7 @@ export default function TwoPanel({ image }) {
   return (
     <div
       ref={containerRef}
-      className=" absolute top-0 left-0 w-full z-30"
+      className=" absolute h-screen w-screen z-30"
     >
       {/* <div
         style={{
