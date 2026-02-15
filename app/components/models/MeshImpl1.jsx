@@ -31,10 +31,11 @@ export default function MeshImpl1({
   progressRef,
   scrollTransition, // Expected: { start: [x,y], end: [x,y] }
   baseCurve = 5.0,
-  cardWidth = 4,
-  cardHeight = 6,
+  cardWidth = 5,
+  cardHeight = 9,
   followStrength = 0.15,
-  rotation = [-0.2, -0.4, -0.2]
+  rotation = [-0.2, -0.4, -0.2],
+  position = [0, 0, 0],
 }) {
   const meshRef = useRef();
   const materialRef = useRef();
@@ -84,7 +85,7 @@ export default function MeshImpl1({
   });
 
   return (
-    <mesh ref={meshRef} rotation={rotation}>
+    <mesh ref={meshRef} rotation={rotation} position={position}>
       <planeGeometry args={[cardWidth, cardHeight, 100, 100]} />
       <shaderMaterial
         ref={materialRef}

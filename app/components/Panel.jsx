@@ -28,7 +28,6 @@ export default function Panel({ image }) {
                     start: "top 35%",
                     end: "center 20%",
                     scrub: 2,
-                    markers: true,
                 },
             });
         },
@@ -38,7 +37,7 @@ export default function Panel({ image }) {
     return (
         <div
             ref={containerRef}
-            className="border-2 border-red-600 absolute top-0 left-0 w-screen h-screen z-30"
+            className="absolute top-0 left-0 w-screen h-screen z-30"
         >
             {/* <div
         style={{

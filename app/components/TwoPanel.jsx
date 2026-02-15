@@ -14,12 +14,12 @@ export default function TwoPanel({ image }) {
 
   // Define the start and end coordinates
   const transitionData = {
-    start: [0, -2],
-    end: [5, 25],
+    start: [4, -15],
+    end: [10, 17],
   };
   const transitionData2 = {
-    start: [3, -2],
-    end: [-4, 24],
+    start: [0, -13],
+    end: [-7, 13],
   };
 
   useGSAP(
@@ -42,7 +42,7 @@ export default function TwoPanel({ image }) {
   return (
     <div
       ref={containerRef}
-      className=" absolute h-screen w-screen z-30"
+      className=" border-2 top-0 left-0 absolute h-screen w-screen z-30"
     >
       {/* <div
         style={{
@@ -54,7 +54,7 @@ export default function TwoPanel({ image }) {
         }}
       > */}
       <Canvas
-        camera={{ position: [0, 0, 40], fov: 72 }}
+        camera={{ position: [0, 0, 40], fov: 20 }}
         style={{ pointerEvents: "auto" }}
       >
         <Suspense fallback={null}>
@@ -69,6 +69,7 @@ export default function TwoPanel({ image }) {
             progressRef={scrollProgress}
             scrollTransition={transitionData2}
             baseCurve={14}
+            position={[0,0,3]}
             rotation={[0, 13, 13]}
           />
         </Suspense>
