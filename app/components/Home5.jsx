@@ -6,7 +6,7 @@ import Panel from "./Panel";
 export default function Home5() {
   return (
     <section className="five">
-      <div className="contain relative grid grid-rows-2">
+      <div className="contain relative grid grid-rows-2 ">
         <div className="w-full h-full">
           <div className="w-full h-full relative flex items-center justify-center">
             <SvgComponentAnimation className=" w-full">
@@ -15,8 +15,8 @@ export default function Home5() {
             <Panel image={"/home.png"} />
           </div>
           <div className="w-full text-white h-full grid grid-cols-2 border-t border-t-white/40 pt-4">
-            <div className="border-r h-full border-r-white/40">dfa</div>
-            <div className="w-full h-100 px-4">adf</div>
+            <div className="border-r h-full border-r-white/40">10,000+ Applications Processed</div>
+            <div className="w-full h-100 px-4">₹50Cr+ Loans Disbursed!</div>
           </div>
         </div>
       </div>

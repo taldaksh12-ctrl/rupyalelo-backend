@@ -7,9 +7,9 @@ import ImageTrail from './ImageTrial'
 export default function Home7() {
   return (
     <section className="seven">
-      <div className="contain relative h-full ">
+      <div className="contain relative bg-[#FA9F42] h-full ">
         <ImageTrail
-            className='z-50 border-2 w-full h-full'
+            className='z-50 bg-[#FA9F42] w-full h-full'
             items={[
               "/card-1.png",
               "/card-2.png",

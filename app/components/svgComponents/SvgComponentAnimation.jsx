@@ -28,8 +28,8 @@ const SvgComponentAnimation = ({
     if (!svg) return;
 
     // 1. EXCLUSION LOGIC: Select all paths EXCEPT those with data-animate="false"
-    const paths = svg.querySelectorAll("path:not([data-animate='false'])");
-
+    const paths = svg.querySelectorAll("path:not([data-animate='false']), polygon:not([data-animate='false'])");
+    console.log("Animating paths:", paths);
     if (paths.length === 0) return;
 
     pathDataRef.current = Array.from(paths).map((path) => {
@@ -81,7 +81,7 @@ const SvgComponentAnimation = ({
 
         item.currentScale += (targetScale - item.currentScale) * smoothing;
 
-        applyScale(path, item.currentScale);
+        applyScale(path, Math.min(item.currentScale, 1.2));
       });
 
       rafIdRef.current = requestAnimationFrame(updateLoop);

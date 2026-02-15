@@ -9,15 +9,15 @@ export default function Home3() {
       <div className="contain relative">
         <div className=" grid grid-cols-2 w-full">
           <div className=" relative w-full px-10 ">
-            <h1 className=" font-hardbop scrollStretch relative font-bold text-[253px] mx-4 h-fit w-fit">
-              RUPEYALELO
+            <h1 className=" font-hardbop scrollStretch relative font-bold text-[253px] mx-4 h-fit w-fit text-[#FACC15]">
+              HOW IT WORKS
               <div className=" absolute top-40 -right-5 w-16 h-16">
                 <StarSvg />
               </div>
             </h1>
             <div className=" w-full h-fit flex flex-row-reverse">
-              <div className="mt-10 text-white">
-              dsfadkfjalksdjflaksdjflkasjdfla fasd</div>
+              <div className="mt-10 text-white w-3/4 text-4xl">
+              Apply in minutes. Get approved fast. Receive funds securely.</div>
             </div>
           </div>
           <div className=" w-full border-l border-white/40 mx-10 h-[95%] flex items-center justify-center">

@@ -1,16 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-hardbop: var(--font-hardbop);
+  --font-sans: "Google Sans", sans-serif; 
 }
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --c-orange: #f4793a;
+  --c-blue: #2563EB;
+  --c-orange: #8e4162;
   --c-green: #8e9487;
-  --c-blue: #8498ac;
+  --c-blues: #F5E0B7;
   --c-pink: #c5939d;
+  --c-yellow: #FACC15;
+  --c-brown: #FA9F42;
 }
 
 * {
@@ -48,11 +53,11 @@ section {
 
 
 .one .contain{
-  background-color: var(--c-orange);
+  background-color: var(--c-blue);
 }
 
 .two  .contain{
-  background-color: var(--c-green);
+  background-color: var(--c-brown);
 }
 
 .three .contain {
@@ -60,16 +65,16 @@ section {
 }
 
 .four .contain {
-  background-color: var(--c-pink);
+  background-color: var(--c-orange);
 }
 .five .contain {
-  background-color: var(--c-green);
+  background-color: var(--c-brown);
 }
 .six .contain {
-  background-color: var(--c-pink);
+  background-color: var(--c-blue);
 }
 .seven .contain {
-  background-color: var(--c-orange);
+  background-color: var(--c-brown);
 }
 
 footer {

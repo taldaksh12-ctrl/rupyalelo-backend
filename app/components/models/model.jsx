@@ -4,7 +4,7 @@ import { useVideoTexture } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 
 export default function Model({ scrollProgress, isHovered }) {
-  const src = "https://follow.art/uploads/fa_homepage_comp.mp4";
+  const src = "/Reel3.mp4";
   const texture = useVideoTexture(src);
 
   const meshRef = useRef();

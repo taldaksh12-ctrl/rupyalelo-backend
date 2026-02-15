@@ -32,7 +32,6 @@ export default function TwoPanel({ image }) {
           start: "top 80%",
           end: "bottom 20%",
           scrub: 1,
-          markers: true,
         },
       });
     },
@@ -42,7 +41,7 @@ export default function TwoPanel({ image }) {
   return (
     <div
       ref={containerRef}
-      className=" border-2 top-0 left-0 absolute h-screen w-screen z-30"
+      className=" top-0 left-0 absolute h-screen w-screen z-30"
     >
       {/* <div
         style={{
