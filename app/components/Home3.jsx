@@ -9,7 +9,7 @@ export default function Home3() {
       <div className="contain relative">
         <div className=" grid grid-cols-2 w-full">
           <div className=" relative w-full px-10 ">
-            <h1 className=" font-hardbop scrollStretch relative font-bold text-[253px] mx-4 h-fit w-fit">
+            <h1 className=" font-hardbop scrollStretch relative font-bold text-[153px] mx-4 h-fit w-fit">
               HOW IT WORKS
               <div className=" absolute top-40 -right-5 w-16 h-16">
                 <StarSvg />

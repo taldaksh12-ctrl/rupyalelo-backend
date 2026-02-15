@@ -12,14 +12,14 @@ export default function Home2() {
   return (
     <section className="two">
         <div className="contain relative">
-            <div className=' grid grid-cols-2 w-full items-center'>
-                <div className=' relative w-full px-10'>
-                    <Scene/>
+            <div className=' grid grid-cols-2 w-full'>
+                <div className=' relative w-full p-10'>
                     <HelixSvg/>
+                    <Scene/>
                 </div>
                 <div className=' w-full border-l border-white/40 mx-10 h-[95%] my-4 grid grid-rows-2'>
                     <div className=' w-full h-full relative'>
-                        <h1 className=" font-hardbop scrollStretch relative font-bold text-[253px] mx-4 h-fit w-fit">
+                        <h1 className=" font-hardbop scrollStretch relative font-bold text-[153px] mx-4 h-fit w-fit">
                             WHY RUPYALELO?
                             <div className=' absolute bottom-25 -right-5 w-16 h-16'>
                             <StarComponents/>
