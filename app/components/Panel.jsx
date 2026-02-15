@@ -25,7 +25,7 @@ export default function Panel({ image }) {
                 ease: "none",
                 scrollTrigger: {
                     trigger: containerRef.current,
-                    start: "top 80%",
+                    start: "top 35%",
                     end: "center 20%",
                     scrub: 2,
                     markers: true,

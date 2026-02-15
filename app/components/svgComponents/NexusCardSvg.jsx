@@ -5,7 +5,7 @@ const NexusCardSvg = () => {
     <svg
       className="section-5__title--desktop is-hidden:sm-down svg-fix"
       style={{ transform: "scaleY(0.945308)", transformOrigin: "center top" }}
-      viewBox="0 0 1420 505"
+      viewBox="0 0 1420 705"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >

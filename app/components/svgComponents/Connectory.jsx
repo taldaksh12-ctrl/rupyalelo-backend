@@ -3,11 +3,9 @@ import React from "react";
 export default function Connectory() {
   return (
     <svg
-      className="section-7__title--desktop img-full is-hidden:sm-down svg-fix"
+      className="section-7__title--desktop img-full is-hidden:sm-down svg-fix w-full h-full flex`"
       style={{ transform: "scaleY(0.783173)", transformOrigin: "center top" }}
-      width="1420"
-      height="505"
-      viewBox="0 0 1420 505"
+    viewBox="0 0 1430 600"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
