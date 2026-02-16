@@ -14,9 +14,9 @@ export default function Home1() {
                     <HomeBanner/>
                 </SvgComponentAnimation>
               </div>
-              <div className='absolute bottom-[15%] right-[10%] scale-125'>
-                <h1 className="text-4xl font-semibold text-white scrollStretch font-sans ">Smart Finance. Instant Loans.</h1>
-                <Zigsvg/>
+              <div className='absolute bottom-[15%] right-[10%]'>
+                <h1 className="text-3xl font-semibold text-white scrollStretch font-sans ">Smart Finance. Instant Loans.</h1>
+                <Zigsvg className=" scale-125"/>
               </div>
             </div>
           </section>
