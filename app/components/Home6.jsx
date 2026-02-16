@@ -6,7 +6,7 @@ import CircularGallery from './CircularGallery'
 export default function Home6() {
   return (
     <section className="six">
-      <div className="contain relativeflex flex-col items-center justify-center">
+      <div className="contain relative flex flex-col items-center justify-center">
         <div className="w-full h-full relative flex items-center justify-center">
           <SvgComponentAnimation className=" w-full">
               <TestimonialSvg />

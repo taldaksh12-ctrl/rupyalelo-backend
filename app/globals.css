@@ -4,6 +4,7 @@
 @theme {
   --font-hardbop: var(--font-hardbop);
   --font-sans: "Google Sans", sans-serif; 
+  --font-brok: var(--font-brok);
 }
 
 :root {
@@ -75,15 +76,6 @@ background-color: var(--c-olive);
 .seven .contain {
   background-color: var(--c-teal);
 }
-
-footer {
-  position: relative;
-  padding: 2rem;
-  width: 100%;
-  height: 70svh;
-  background-color: var(--c-brick);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.fotter {
+  background-color: var(--c-olive);
 }

@@ -17,6 +17,13 @@ const hardbop = localFont({
   variable: "--font-hardbop",
 });
 
+const brok = localFont({
+  src: [
+    { path: "../Demo_Fonts/Brocklynregular.otf", weight: "300" },
+  ],
+  variable: "--font-brok",
+});
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -36,7 +43,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${hardbop.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${hardbop.variable} ${brok.variable} antialiased`}
       >
         {children}
       </body>

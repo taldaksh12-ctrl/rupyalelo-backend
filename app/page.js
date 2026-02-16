@@ -19,6 +19,8 @@ import Home4 from "./components/Home4";
 import Home5 from "./components/Home5";
 import Home6 from "./components/Home6";
 import Home7 from "./components/Home7";
+import Footer from "./components/Footer";
+import LoanCalculator from "./components/LoanCalculator";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function Home() {
@@ -86,16 +88,15 @@ export default function Home() {
       <ReactLenis root ref={lenisRef} options={{ autoRaf: false }}>
         <Navbar/>
         <main ref={containerRef}>
-          <Home1/>
-          <Home2/>
-          <Home3/>
-          <Home4/>
-          <Home5/>
-          <Home6/>
-          <Home7/>
-          <footer>
-            <h1>Footer</h1>
-          </footer>
+            <Home1/>
+            <Home2/>
+            <Home3/>
+            <Home4/>
+            <Home5/>
+            <Home6/>
+            <Home7/>
+          <LoanCalculator/>
+            <Footer/>
         </main>
       </ReactLenis>
     </>
