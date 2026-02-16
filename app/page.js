@@ -87,12 +87,12 @@ export default function Home() {
         <Navbar/>
         <main ref={containerRef}>
           <Home1/>
-          <Home2/>
+          {/* <Home2/>
           <Home3/>
           <Home4/>
           <Home5/>
           <Home6/>
-          <Home7/>
+          <Home7/> */}
           <footer>
             <h1>Footer</h1>
           </footer>

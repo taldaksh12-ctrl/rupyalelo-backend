@@ -1,11 +1,12 @@
 import React from "react";
 
-export default function Zigsvg() {
+export default function Zigsvg({className}) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="225"
       height="156"
+      className={className}
     >
       <path
         fill="#000"
