@@ -7,8 +7,8 @@ export default function Footer() {
     router.push(href);
   };
   return (
-    <footer className="footer w-full">
-      <div className="w-full footer px-6 md:px-16">
+    <footer className="fotter w-full">
+      <div className="w-full fotter px-6 md:px-16">
         <div className="">
           {/* LOGO TEXT */}
           <div className="flex justify-center ">
@@ -40,7 +40,7 @@ export default function Footer() {
           </p>
         </div>
       </div>
-      {/* Main Footer Content */}
+      {/* Main fotter Content */}
       <div className="max-w-7xl mx-auto p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Quick Links */}
@@ -244,7 +244,7 @@ export default function Footer() {
       </div>
 
       {/* Copyright Section */}
-      <div className="footer py-4 px-6">
+      <div className="fotter py-4 px-6">
         <p className=" text-sm text-center">
           Copyright RBI Registered NBFC Agrim Fincorp Private Limited
         </p>

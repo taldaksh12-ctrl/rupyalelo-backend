@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 
 export default function LoanCalculator() {
-  const [loanAmount, setLoanAmount] = useState(245000);
+  const [loanAmount, setLoanAmount] = useState(80000);
   const [loanTenure, setLoanTenure] = useState(40);
   const [interestRate, setInterestRate] = useState(1.25);
   const [showTotal, setShowTotal] = useState(false);
