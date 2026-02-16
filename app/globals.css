@@ -51,9 +51,9 @@ section {
 
 
 .one .contain{
-
-  --c-brown: #FA9F42;  background-color: var(--c-olive);
+background-color: var(--c-olive);
 }
+
 
 .two  .contain{
   background-color: var(--c-brown);

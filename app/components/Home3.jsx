@@ -15,16 +15,16 @@ export default function Home3() {
                 <StarSvg />
               </div>
             </h1>
-            <div className=" w-full h-fit flex flex-row-reverse">
-              <div className="mt-10  w-3/4 text-4xl text-black">
+            <div className=" w-full h-full flex flex-row-reverse">
+              <div className="w-4/5 font-medium h-full text-4xl text-white flex items-center justify-center">
               Apply in minutes. Get approved fast. Receive funds securely.</div>
             </div>
           </div>
-          <div className=" w-full border-l border-white/40 mx-10 h-[95%] flex items-center justify-center">
+          <div className=" w-full border-l border-white/40 m-10 h-[95%] flex items-center justify-center">
             <div className="w-full h-full relative flex items-center justify-center">
               <CrossComponent />
             </div>
-            <div className="absolute">
+            <div className="absolute flex items-center justify-center">
               <SlimGroup />
             </div>
           </div>

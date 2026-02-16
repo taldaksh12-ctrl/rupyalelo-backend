@@ -1,40 +1,48 @@
-import React from 'react'
-import Slim from './Slim'
+import React from "react";
+import Slim from "./Slim";
 
 export default function SlimGroup() {
   return (
-    <div className='grid grid-cols-2 
-     grid-rows-2 gap-4 w-fit text-white'>
+    <div
+      className="grid grid-cols-2 w-7/12 select-none
+     grid-rows-2 gap-4 text-white"
+    >
       <Slim>
-        <div className='w-40 h-64 bg-black'>
-            <div className=' flex flex-col justify-between h-full p-4 text-sm'>
-                <p>1</p>
-                <h1>Some Random values</h1>
-            </div>
+        <div className="w-full h-fit">
+          <img
+            src="/ip1.png"
+            alt="Image 1"
+            className="w-full h-full object-cover select-none"
+          />
         </div>
-      </Slim>
+      </Slim>{" "}
       <Slim>
-        <div className='w-40 h-64 bg-black'>
-            <div className=' flex flex-col justify-between h-full p-4 text-sm'>
-                <p>2</p>
-                <h1>Some Random values</h1>
-            </div>
+        <div className="w-full h-fit">
+          <img
+            src="/ip2.png"
+            alt="Image 1"
+            className="w-full h-full object-cover select-none"
+          />
         </div>
-      </Slim><Slim>
-        <div className='w-40 h-64 bg-black'>
-            <div className=' flex flex-col justify-between h-full p-4 text-sm'>
-                <p>3</p>
-                <h1>Some Random values</h1>
-            </div>
+      </Slim>{" "}
+      <Slim>
+        <div className="w-full h-fit">
+          <img
+            src="/ip3.png"
+            alt="Image 1"
+            className="w-full h-full object-cover select-none"
+          />
         </div>
-      </Slim><Slim>
-        <div className='w-40 h-64 bg-black'>
-            <div className=' flex flex-col justify-between h-full p-4 text-sm'>
-                <p>4</p>
-                <h1>Some Random values</h1>
-            </div>
+      </Slim>{" "}
+      <Slim>
+        <div className="w-full h-fit">
+          <img
+            src="/ip4.png"
+            alt="Image 1"
+            className="w-full h-full object-cover select-none"
+          />
         </div>
       </Slim>
     </div>
-  )
+  );
 }

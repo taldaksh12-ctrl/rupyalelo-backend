@@ -5,9 +5,9 @@ export default function Navbar() {
     <div className="fixed top-0 w-full bg-transparent h-10 border-b-2 border-white/10 z-10">
       <div className="flex h-full items-center px-3 md:px-10 justify-between">
         <div>
-          <a className="">RUPEYALELO</a>
+          <a className="text-white">RUPEYALELO</a>
         </div>
-        <div className=" flex space-x-4">
+        <div className="text-white flex space-x-4">
           <a href="">ABOUT</a>
           <a href="">NEXUS CARD</a>
           <a href="">COMMUNITY BOARD</a>

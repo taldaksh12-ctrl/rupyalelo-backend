@@ -12,11 +12,11 @@ export default function Home5() {
             <SvgComponentAnimation className=" w-full">
               <Connectory />
             </SvgComponentAnimation>
-            <Panel image={"/home.png"} />
+            <Panel image={"/Frame3.png"} />
           </div>
           <div className="w-full text-wh h-full grid grid-cols-2 border-t font-semibold border-t-white/40 pt-4">
-            <div className="border-r h-full border-r-white/40 text-3xl px-5">10,000+ Applications Processed</div>
-            <div className="w-full h-100 text-3xl px-5">₹50Cr+ Loans Disbursed!</div>
+            <div className="border-r h-full border-r-white/40 text-2xl px-5">10,000+ Applications Processed</div>
+            <div className="w-full h-100 text-2xl px-5">₹50Cr+ Loans Disbursed!</div>
           </div>
         </div>
       </div>

@@ -36,10 +36,10 @@ export default function Slim({ children,scrub=1 }) {
 }, { scope: scopeRef });
 
     return (
-        <div ref={scopeRef} className="h-fit w-fit flex items-center justify-centeroverflow-hidden to-35%">
+        <div ref={scopeRef} className="h-fit w-fit flex items-center justify-center overflow-hidden to-35%">
             <div 
                 ref={boxRef} 
-                className=" h-full w-full flex items-center justify-center"
+                className=" h-fit w-fit flex items-center justify-center"
                 style={{ transform: 'scaleX(0.3)' }} // Initial state
             >{children}
             </div>

@@ -14,12 +14,12 @@ export default function TwoPanel({ image }) {
 
   // Define the start and end coordinates
   const transitionData = {
-    start: [4, -15],
+    start: [0, -15],
     end: [10, 17],
   };
   const transitionData2 = {
-    start: [0, -13],
-    end: [-7, 13],
+    start: [-2, -13],
+    end: [-9, 13],
   };
 
   useGSAP(

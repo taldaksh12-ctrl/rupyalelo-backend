@@ -36,7 +36,7 @@ export default function Scene() {
     <div>
       <div 
         ref={containerRef} 
-        className="h-240 w-300 -top-1/20 -left-1/6 absolute flex items-center justify-center"
+        className="xl:h-240 xl:w-300 lg:h-180 lg:w-120  xl:-left-1/6 lg:-top-1/20  absolute flex items-center justify-center"
         // NEW: Attach standard DOM pointer events here
         onPointerEnter={() => setIsHovered(true)}
         onPointerLeave={() => setIsHovered(false)}
