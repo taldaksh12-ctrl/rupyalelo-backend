@@ -1065,7 +1065,7 @@ export default function ImageTrail({ items = [], variant = 1, children }) {
   }, [variant, items]);
 
   return (
-    <div className="w-full h-screen relative z-[100] rounded-lg bg-transparent overflow-visible" ref={containerRef}>
+    <div className="w-full h-fit relative z-[100] rounded-lg bg-transparent overflow-visible" ref={containerRef}>
       {children}
       {items.map((url, i) => (
         <div

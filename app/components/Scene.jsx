@@ -36,12 +36,12 @@ export default function Scene() {
     <div>
       <div 
         ref={containerRef} 
-        className="xl:h-240 xl:w-300 lg:h-180 lg:w-120  xl:-left-1/6 lg:-top-1/20  absolute flex items-center justify-center"
+        className="border-2 xl:h-240 xl:w-300 lg:h-180 lg:w-120  2xl:-left-1/6 lg:-top-1/20 xl:-top-1/6 xl:-left-50  absolute flex items-center justify-center"
         // NEW: Attach standard DOM pointer events here
         onPointerEnter={() => setIsHovered(true)}
         onPointerLeave={() => setIsHovered(false)}
       >
-        <Canvas camera={{ position: [0, 0, 15], fov: 55 }}>
+        <Canvas className=" scale-75" camera={{ position: [0, 0, 15], fov: 55 }}>
           <ambientLight intensity={0.5} />
           <Suspense fallback={null}>
             {/* NEW: Pass the boolean down to the Model */}
