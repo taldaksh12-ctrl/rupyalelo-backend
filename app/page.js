@@ -89,13 +89,13 @@ export default function Home() {
         <Navbar/>
         <main ref={containerRef}>
             <Home1/>
-            <Home2/>
+            {/* <Home2/>
             <Home3/>
             <Home4/>
+          <LoanCalculator/> */}
             <Home5/>
             <Home6/>
             <Home7/>
-          <LoanCalculator/>
             <Footer/>
         </main>
       </ReactLenis>

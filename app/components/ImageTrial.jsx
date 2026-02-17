@@ -1054,7 +1054,7 @@ const variantMap = {
   8: ImageTrailVariant8
 };
 
-export default function ImageTrail({ items = [], variant = 1 }) {
+export default function ImageTrail({ items = [], variant = 1, children }) {
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -1066,6 +1066,7 @@ export default function ImageTrail({ items = [], variant = 1 }) {
 
   return (
     <div className="w-full h-screen relative z-[100] rounded-lg bg-transparent overflow-visible" ref={containerRef}>
+      {children}
       {items.map((url, i) => (
         <div
           className="content__img w-[190px] aspect-[1.1] rounded-[15px] absolute top-0 left-0 opacity-0 overflow-hidden [will-change:transform,filter]"
