@@ -1,5 +1,5 @@
 import React from "react";
-import Slim from "./Slim";
+import Slim from "../Slim";
 
 export default function SlimGroup() {
   return (

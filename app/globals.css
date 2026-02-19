@@ -9,6 +9,9 @@
   --font-hardbop: var(--font-hardbop);
   --font-sans: "Google Sans", sans-serif; 
   --font-brok: var(--font-brok);
+  --background-image-helix: url('/helix-decoration.svg');
+  --background-image-brush1: url('/bs1.svg');
+  --background-image-brush2: url('/bs2.svg');
 }
 
 :root {

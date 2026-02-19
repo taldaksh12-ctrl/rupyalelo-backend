@@ -140,7 +140,7 @@ export default function Model({ scrollProgress, isHovered }) {
   });
 
   return (
-    <mesh ref={meshRef}>
+    <mesh ref={meshRef} style={{ pointerEvents: "pointer" }}>
       <planeGeometry args={[6.5, 12, 128, 128]} />
       {/* 4. Use direct props instead of args array */}
       <shaderMaterial

@@ -1,9 +1,9 @@
 import React from 'react'
-import TestimonialSvg from './svgComponents/TestimonialSvg'
-import SvgComponentAnimation from './svgComponents/SvgComponentAnimation'
-import CircularGallery from './CircularGallery'
+import TestimonialSvg from '../components/svgComponents/TestimonialSvg'
+import SvgComponentAnimation from '../components/svgComponents/SvgComponentAnimation'
+import CircularGallery from '../CircularGallery'
 
-export default function Home6() {
+export default function Testimonials() {
   return (
     <section className="six">
       <div className="contain relative flex flex-col items-center justify-center">

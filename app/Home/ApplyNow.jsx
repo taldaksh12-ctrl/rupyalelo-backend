@@ -1,9 +1,9 @@
 import React from "react";
-import SvgComponentAnimation from "./svgComponents/SvgComponentAnimation";
-import ImageTrail from "./ImageTrial";
-import Ready from "./svgComponents/Ready";
-import JoinUsRevolver from "./JoinUsRevolver";
-export default function Home7() {
+import SvgComponentAnimation from "../components/svgComponents/SvgComponentAnimation";
+import ImageTrail from "../components/ImageTrial";
+import Ready from "../components/svgComponents/Ready";
+import JoinUsRevolver from "../components/JoinUsRevolver";
+export default function ApplyNow() {
   return (
     <section className="seven h-screen w-full overflow-hidden">
       {/* 1. Main container is now a flex column to stack content vertically */}

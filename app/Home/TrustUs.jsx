@@ -1,9 +1,9 @@
 import React from "react";
-import Connectory from "./svgComponents/Connectory";
-import SvgComponentAnimation from "./svgComponents/SvgComponentAnimation";
-import Panel from "./Panel";
+import Connectory from "../components/svgComponents/Connectory";
+import SvgComponentAnimation from "../components/svgComponents/SvgComponentAnimation";
+import Panel from "../components/Panel";
 
-export default function Home5() {
+export default function TrustUs() {
   return (
     <section className="five">
       <div className="contain relative grid grid-rows-2 ">

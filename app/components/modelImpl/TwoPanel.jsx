@@ -4,7 +4,7 @@ import { Suspense, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import MeshImpl1 from "./models/MeshImpl1";
+import MeshImpl1 from "../models/MeshImpl1";
 
 gsap.registerPlugin(ScrollTrigger);
 

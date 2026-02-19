@@ -1,15 +1,15 @@
 import React from "react";
-import CrossComponent from "./svgComponents/CrossComponent";
-import SlimGroup from "./SlimGroup";
-import StarSvg from "./svgComponents/StarSvg";
+import CrossComponent from "../components/svgComponents/CrossComponent";
+import SlimGroup from "../components/modelImpl/SlimGroup";
+import StarSvg from "../components/svgComponents/StarSvg";
 
-export default function Home3() {
+export default function HowItWorks() {
   return (
     <section className="three">
       <div className="contain relative">
         <div className=" grid grid-cols-2 w-full">
           <div className=" relative w-full px-10 ">
-            <h1 className=" font-hardbop scrollStretch relative font-bold text-[153px] mx-4 h-fit w-fit">
+            <h1 className=" font-brok scrollStretch relative font-bold text-[153px] mx-4 h-fit w-fit">
               HOW IT WORKS
               <div className=" absolute top-40 -right-5 w-16 h-16">
                 <StarSvg />

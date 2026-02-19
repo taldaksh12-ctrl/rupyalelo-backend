@@ -1,10 +1,10 @@
 import React from "react";
-import SvgComponentAnimation from "./svgComponents/SvgComponentAnimation";
-import HomeBanner from "./svgComponents/HomeBanner";
-import NexusCardSvg from "./svgComponents/NexusCardSvg";
-import Zigsvg from "./svgComponents/Zigsvg";
+import SvgComponentAnimation from "../components/svgComponents/SvgComponentAnimation";
+import HomeBanner from "../components/svgComponents/HomeBanner";
+import NexusCardSvg from "../components/svgComponents/NexusCardSvg";
+import Zigsvg from "../components/svgComponents/Zigsvg";
 // import Currency from './models/Currency'
-export default function Home1() {
+export default function Hero() {
   return (
     <>
       <section className="one">

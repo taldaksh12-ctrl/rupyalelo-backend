@@ -1,8 +1,8 @@
 import React from "react";
-import SvgComponentAnimation from "./svgComponents/SvgComponentAnimation";
-import NexusCardSvg from "./svgComponents/NexusCardSvg";
-import TwoPanel from "./TwoPanel";
-export default function Home4() {
+import SvgComponentAnimation from "../components/svgComponents/SvgComponentAnimation";
+import NexusCardSvg from "../components/svgComponents/NexusCardSvg";
+import TwoPanel from "../components/modelImpl/TwoPanel";
+export default function WhatWeProvide() {
   return (
     <section className="four">
       <div className="contain relative grid grid-rows-2">
