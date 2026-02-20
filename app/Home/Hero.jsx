@@ -12,13 +12,18 @@ export default function Hero() {
           <div className="w-full h-full relative flex items-center justify-center">
             <SvgComponentAnimation className=" w-[90%] h-full overflow-visible py-4 relative">
               <HomeBanner />
-              <div className="absolute lg:bottom-1/12 md:bottom-1/12  right-0">
-                <h1 className="xl:text-4xl md:text-3xl font-semibold text-white scrollStretch font-sans ">
-                  Smart Finance. Instant Loans.
-                </h1>
-                <Zigsvg className=" scale-125" />
+              <div className="absolute top-4/6 left-4/6 rotate-115">
+                <Zigsvg className=" lg:scale-125" />
               </div>
             </SvgComponentAnimation>
+            <video
+              autoPlay
+              loop
+              muted
+              className="absolute w-4/5 "
+            >
+              <source src="/currency.webm" type="video/webm" />
+            </video>
           </div>
         </div>
       </section>
