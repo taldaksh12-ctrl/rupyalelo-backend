@@ -16,7 +16,7 @@ export default function VideoSection() {
           </div>
           <div className=" w-full border-l border-white/40 mx-10 h-[95%] my-4 grid grid-rows-2">
             <div className=" w-full h-full relative">
-              <h1 className=" font-hardbop scrollStretch relative font-bold text-[153px] mx-4 h-fit w-fit">
+              <h1 className=" font-brok scrollStretch relative text-[153px] mx-4 h-fit w-fit">
                 WHY RUPYALELO?
                 <div className=" absolute bottom-25 -right-5 w-16 h-16">
                   <StarComponents />

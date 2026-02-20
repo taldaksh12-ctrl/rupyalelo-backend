@@ -4,8 +4,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ReactLenis } from "lenis/react";
-import Navbar from "./Navbar";
-import Footer from "./components/Footer";
 import HomePage from "./Home/HomePage";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -41,7 +39,7 @@ export default function Home() {
           }
         });
       }
-      if (index == sections.length - 1) return;
+      if (index == sections.length - 1 ) return;
       ScrollTrigger.create({
         trigger: section,
         start: "bottom bottom",
@@ -72,11 +70,10 @@ export default function Home() {
   return (
     <>
       <ReactLenis root ref={lenisRef} options={{ autoRaf: false }}>
-        <Navbar/>
+
         <main ref={containerRef}>
             
 <HomePage/>
-                <Footer/>
         </main>
       </ReactLenis>
     </>

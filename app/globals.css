@@ -88,6 +88,7 @@ section {
 
 .one .contain{
 background-color: var(--c-olive);
+transform: rotate(0deg);
 }
 
 .two  .contain{
