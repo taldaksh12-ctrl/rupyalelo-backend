@@ -8,7 +8,7 @@ export default function Navbar() {
           <a className="text-white">RUPEYALELO</a>
         </div>
         <div className="text-white flex space-x-4">
-          <a href="">ABOUT</a>
+          <a href="/about">ABOUT</a>
           <a href="">NEXUS CARD</a>
           <a href="">COMMUNITY BOARD</a>
           <a href="">PRICING</a>
