@@ -6,6 +6,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ReactLenis } from "lenis/react";
 import OurStory from "./OurStory"
+import MeetTeam from './MeetTeam';
+import BuildNetwork from './BuildNetwork';
 export default function page() {
   const lenisRef = useRef();
   const containerRef = useRef(null);
@@ -72,6 +74,8 @@ export default function page() {
         
         <main ref={containerRef}>
             <OurStory/>
+            <MeetTeam/>
+            <BuildNetwork/>
         </main>
       </ReactLenis>
     </>

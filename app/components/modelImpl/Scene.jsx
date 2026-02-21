@@ -8,18 +8,13 @@ import Model from "../models/model";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Scene() {
+export default function Scene({fovMap,additionalStyle=''}) {
   const containerRef = useRef(null);
   const scrollVal = useRef(0);
   const screenSize = useScreenSize();
   // NEW: Track the DOM-level hover state
   const [isHovered, setIsHovered] = useState(false);
-  const fovMap = {
-    "sm": 65,
-    "md": 70,
-    "lg": 50,
-    "xl": 45,
-  };
+  ;
   console.log("Current screen size:", screenSize, "Using FOV:", fovMap[screenSize] || 100);
   const fov = fovMap[screenSize] || 45;
   useGSAP(
@@ -40,10 +35,9 @@ export default function Scene() {
   );
 
   return (
-    <div>
       <div 
         ref={containerRef} 
-        className=" w-full h-full   absolute"
+        className={` absolute ${additionalStyle}`}
         // NEW: Attach standard DOM pointer events here
         onPointerEnter={() => setIsHovered(true)}
         onPointerLeave={() => setIsHovered(false)}
@@ -56,7 +50,6 @@ export default function Scene() {
           </Suspense>
         </Canvas>
       </div>
-    </div>
   );
 }
 

@@ -7,12 +7,18 @@ import { FaUserTie } from "react-icons/fa";
 import HelixSvg from "../components/svgComponents/HelixSvg";
 
 export default function VideoSection() {
+  const fovMap = {
+      "sm": 65,
+      "md": 70,
+      "lg": 50,
+      "xl": 45,
+    }
   return (
     <section className="two">
       <div className="contain relative">
         <div className=" grid grid-cols-2 w-full">
           <div className=" relative w-full  bg-helix bg-contain bg-no-repeat bg-center">
-            <Scene />
+            <Scene additionalStyle="w-full h-full" fovMap={fovMap}/>
           </div>
           <div className=" w-full border-l border-white/40 mx-10 h-[95%] my-4 grid grid-rows-2">
             <div className=" w-full h-full relative">

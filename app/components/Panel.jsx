@@ -60,7 +60,7 @@ export default function Panel({ image }) {
                         baseCurve={8}
                         cardWidth={17}
                         cardHeight={10}
-                        rotation={[-0.4, -0.4, 0.3]}
+                        rotation={[-0.1, -0.3, 0.2]}
                     />
                 </Suspense>
             </Canvas>
