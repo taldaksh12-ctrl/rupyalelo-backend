@@ -34,26 +34,26 @@ export default function BuildNetwork() {
 
   const steps = [
     {
-      title: "Building\nthe Network",
+      title: "Apply Online",
       desc: `
-It all begins with people. By bringing together a community of curators and artists who prioritize collaboration over competition, we’re setting the stage for everything FOLLOW.ART is destined to become.`,
+Start by filling out a simple online application form with your basic personal and financial details. The process takes only a few minutes and can be completed from anywhere, anytime — no physical paperwork required.`,
       num: "1",
     },
     {
-      title: "Releasing\nthe NEXUS Card",
-      desc: `Next comes the NEXUS Card, your all-in-one professional tool for presentation and recognition. It serves as the key to discoverability, paving the way for your presence in the Connectory.`,
+      title: "Verification",
+      desc: `Upload your required documents securely through our digital platform. Our system performs quick verification to ensure accuracy and safety while maintaining complete data privacy.`,
       num: "2",
     },
     {
-      title: "Releasing\nthe Connectory",
+      title: "Approval",
       desc: `
-Think of the Curator and Artist Connectory as a shortcut to showcase yourself and to discover other creatives. No algorithms, no gatekeepers, just discoverability and collaboration built around your work and interests.`,
+Once verification is complete, your application goes through an eligibility check. Our streamlined process allows faster decisions, and you receive confirmation as soon as your application is approved.`,
       num: "3",
     },
     {
-      title: "Amplifying\nFeatures",
+      title: "Disbursal",
       desc: `
-Once the network and tools are live, we’ll introduce advanced features to level-up curator and artist collaboration — event tools, open calls, and more. Each new stage builds upon the previous one, creating a platform that listens to your feedback and empowers you at every step.`,
+After approval, the approved loan amount is transferred directly to your bank account. The process is transparent, secure, and designed to ensure quick access to funds when you need them.`,
       num: "4",
     },
   ];

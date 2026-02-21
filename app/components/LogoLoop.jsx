@@ -344,8 +344,8 @@ export const LogoLoop = memo(
                 "motion-reduce:transition-none",
                 scaleOnHover &&
                   "transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
-                  'group-hover/container:opacity-20',
-                  'group-hover/item:opacity-100'
+                "group-hover/container:opacity-20",
+                "group-hover/item:opacity-100",
               )}
               src={item.src}
               srcSet={item.srcSet}
@@ -360,27 +360,36 @@ export const LogoLoop = memo(
             />
             <BrushStroke
               className={cx(
+                "bg-cover",
+                // 1. Animation properties
+                "transition-all duration-300 ease-out",
+                // 2. Initial State: Background is at the right, 0 width
+                "bg-right bg-[length:0%_100%] opacity-0 invisible",
+                // 3. Hover State: Triggered by the parent group
+                "group-hover/item:bg-[length:100%_100%] group-hover/item:opacity-100 group-hover/item:visible",
+                // 4. Positioning
                 "absolute bottom-2 -right-5 w-40 z-50",
-                "opacity-0 invisible",
                 scaleOnHover &&
-                  "transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/item:opacity-100 group-hover/item:visible",
+                  "transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
               )}
-              variant={0}
+              variant={2}
               text={item.name}
-              textClassName={" text-white text-sm "}
+              textClassName={"text-black text-sm"}
             />
             <BrushStroke
-              className={cx(
-                "absolute top-2 -left-5 w-40 z-50",
-                "opacity-0 invisible",
-                scaleOnHover &&
-                  "transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/item:opacity-100 group-hover/item:visible",
-              )}
-              variant={1}
-              text={item.designation}
-              textClassName={" text-white text-sm "}
-            />
-            
+  className={cx(
+    "absolute top-2 -left-5 w-40 z-50 bg-cover",
+    "opacity-0 invisible transition-all duration-500 ease-out",
+    // 1. Set background to start at 0 width on the right
+    "bg-right bg-no-repeat bg-[length:0%_100%]", 
+    // 2. On group hover: fade in, make visible, and expand background to 100%
+    "group-hover/item:opacity-100 group-hover/item:visible group-hover/item:bg-[length:100%_100%]",
+    scaleOnHover && "transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]"
+  )}
+  variant={1}
+  text={item.designation}
+  textClassName={"text-white text-sm"}
+/>
           </div>
         );
 

@@ -18,17 +18,17 @@ const totalAmount = loanAmount + interest;
   const principalPercent = (loanAmount / totalAmount) * 100;
 
   return (
-    <section className="w-full  text-white">
+    <section className="w-full text-white">
 
       {/* Main Grid */}
-      <div className='contain bg-linear-to-br px-4 lg:px-14 py-16 from-[#FA9F42] to-[#FA9F42] w-full h-full  relative'>
-        <div className="grid w-full h-full  relative grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-24 items-start">
+      <div className='contain bg-linear-to-br px-4 lg:px-14 py-16 from-[#FA9F42] to-[#FA9F42] w-full h-full flex items-center justify-center  relative'>
+        <div className=" w-full h-fit  relative flex justify-around">
 
         {/* LEFT — CALCULATOR */}
         <div className="space-y-8 animate-fade-in-left">
 
-          <h1 className="text-4xl md:text-6xl font-extrabold">
-            Calculate your Loan
+          <h1 className="text-4xl md:text-6xl tracking-wider font-brok font-extrabold">
+            CALCULATE YOUR LOAN
           </h1>
 
           {/* Loan Amount */}
@@ -108,7 +108,7 @@ const totalAmount = loanAmount + interest;
         </div>
 
         {/* RIGHT — DONUT + EXPERT */}
-        <div className="space-y-16 animate-fade-in-right">
+        <div className="space-y-16 animate-fade-in-right ">
 
           {/* Donut Chart */}
           <div className="relative w-72 h-72 mx-auto items-center justify-center flex">
@@ -162,7 +162,7 @@ const totalAmount = loanAmount + interest;
           </div>
 
           {/* Experts */}
-          <div className="text-center md:text-end max-w-md mx-auto">
+          <div className="text-center max-w-md mx-auto">
             <h3 className="text-3xl font-bold mb-4">
               Speak to our experts
             </h3>

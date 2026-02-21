@@ -2,7 +2,7 @@ import React from "react";
 
 export default function Connectory() {
   return (
-    <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670.59 300.59">
+    <svg fill="#ffffff" id="Layer_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670.59 300.59">
     <path d="M37.25,37.97h14.28l7.74,97.48,7.28-97.48h14.28l7.92,97.4,7.17-97.4h14.28l-13.86,189.17h-14.92l-7.4-94.85-6.96,94.85h-14.79l-15.01-189.17Z" />
     <path d="M117.89,180.42V37.97h14.28v48.2h12.74v-48.2h14.28v142.45h-14.28v-75.32h-12.74v75.32h-14.28Z" />
     <path d="M164.18,37.97h14.87l10.99,38.53,12.08-38.53h15.16l-20.14,65.11v41.97h-14.58v-42.11l-18.38-64.97Z" />

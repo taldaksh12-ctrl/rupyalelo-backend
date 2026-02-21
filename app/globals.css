@@ -12,12 +12,13 @@
   --background-image-helix: url('/helix-decoration.svg');
   --background-image-brush1: url('/bs1.svg');
   --background-image-brush2: url('/bs2.svg');
+  --background-image-brush3: url('/bs3.svg');
 }
 
 :root {
-  --c-olive: #8CB369;
+  --c-blue: #2563EB;
   --c-gold: #F4E285;
-  --c-teal: #5B8E7D;
+  --c-teal: #eaf2ff;
   --c-brick: #BC4B51;
   --c-brown: #FA9F42;
   --radius: 0.625rem;
@@ -69,7 +70,6 @@ section {
   min-height: 100vh;
   min-width: 100vw;
   overflow-x: hidden;
-
 }
 
 ::-webkit-scrollbar {
@@ -87,7 +87,7 @@ section {
 }
 
 .one .contain{
-background-color: var(--c-olive);
+background-color: var(--c-blue);
 transform: rotate(0deg);
 }
 
@@ -103,7 +103,7 @@ transform: rotate(0deg);
   background-color: var(--c-brick);
 }
 .five .contain {
-  background-color: var(--c-olive);
+  background-color: var(--c-blue);
 }
 .six .contain {
   background-color: var(--c-brown);
@@ -112,7 +112,7 @@ transform: rotate(0deg);
   background-color: var(--c-teal);
 }
 .fotter {
-  background-color: var(--c-olive);
+  background-color: var(--c-blue);
 }
 
 @theme inline {

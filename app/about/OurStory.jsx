@@ -38,29 +38,23 @@ export default function OurStory() {
 
   const stories = [
     {
-      text: "Art Without Borders",
-      description: `For over a decade behind the scenes of the art industry, building 500+ art fairs and working with thousands of artists, we've taken in countless stories. Along the way, one thing became clear: the art world isn’t isolated anymore. It’s part of something bigger — a world where disciplines overlap, and creativity knows no boundaries.`,
+      text: "ABOUT RUPYALELO",
+      description: `Rupyalelo is a digital lending platform focused on making financial access faster, simpler, and more transparent. We help individuals and businesses connect with trusted lending partners through a secure, fully online process designed for convenience and reliability.`,
     },
     {
-      text: "Rethinking Structures",
-      description: `Yet, traditional structures still hold creatives back. Networking and social media promise connection, but in the era of algorithms and AI chances to be truly seen remain rare. With so much talent and limited demand, the endless race to success can feel unrewarding and exhausting. That’s where FOLLOW.ART comes in—to empower a quiet but unstoppable evolution of how the art world operates.`,
+      text: "WHO WE ARE",
+      description: `We are a technology-driven financial platform committed to making loans more accessible and stress-free. By combining digital innovation with strong partner networks, we enable faster approvals, secure processing, and clear communication at every step.
+Our mission is to remove complexity from lending and provide users with a smooth, trustworthy financial experience.`,
     },
     {
-      text: "Forces Of Creativity",
-      description: `Curators and artists are the revolutionary forces of this era. Artists spark ideas, and curators amplify their visions, shape the narrative and engage audiences. Despite their vital role, curators are often overlooked – lacking the legitimized professional space they deserve. Meanwhile, many artists are navigating an increasingly complex landscape, struggling to find the necessary support to grow their practice and reach.`,
+      text: "OUR MISSION",
+      description: `To empower people with quick, transparent, and secure financial solutions through a fully digital ecosystem.
+We aim to make borrowing simple by reducing paperwork, improving processing speed, and ensuring complete clarity in pricing and terms.`,
     },
     {
-      text: "Art Without Borders",
-      description: `For over a decade behind the scenes of the art industry, building 500+ art fairs and working with thousands of artists, we've taken in countless stories. Along the way, one thing became clear: the art world isn’t isolated anymore. It’s part of something bigger — a world where disciplines overlap, and creativity knows no boundaries.`,
-    },
-    {
-      text: "Rethinking Structures",
-      description: `Yet, traditional structures still hold creatives back. Networking and social media promise connection, but in the era of algorithms and AI chances to be truly seen remain rare. With so much talent and limited demand, the endless race to success can feel unrewarding and exhausting. That’s where FOLLOW.ART comes in—to empower a quiet but unstoppable evolution of how the art world operates.`,
-    },
-    {
-      text: "Forces Of Creativity",
-      description: `Curators and artists are the revolutionary forces of this era. Artists spark ideas, and curators amplify their visions, shape the narrative and engage audiences. Despite their vital role, curators are often overlooked – lacking the legitimized professional space they deserve. Meanwhile, many artists are navigating an increasingly complex landscape, struggling to find the necessary support to grow their practice and reach.`,
-    },
+      text: "OUR VISION",
+      description: `To become a trusted digital financial platform that connects people with the right lending solutions while maintaining transparency, security, and customer-first service.`,
+    }
   ];
 
   return (

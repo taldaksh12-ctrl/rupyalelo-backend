@@ -4,20 +4,16 @@ import React, { useEffect, useRef } from "react";
 
 const SvgComponentAnimation = ({
   children,
-  maxScale = 1,
-  proximityRadius = 700,
+  maxStretch = 0.2,        // 0.3 = 30% maximum extra height
+  proximityRadius = 400,  // Distance (px) where stretching starts
   svgSelector = "svg",
-  smoothing = 0.06,
-  velocityFactor = 0.005,
+  smoothing = 0.08,       // How "heavy" or "light" the animation feels
   className = "",
 }) => {
   const wrapperRef = useRef(null);
   const rafIdRef = useRef(null);
   const pathDataRef = useRef([]);
-
   const mouseXRef = useRef(-Infinity);
-  const lastMouseXRef = useRef(-Infinity);
-  const smoothedVelocityRef = useRef(0);
   const isVisibleRef = useRef(false);
 
   useEffect(() => {
@@ -27,60 +23,45 @@ const SvgComponentAnimation = ({
     const svg = wrapper.querySelector(svgSelector);
     if (!svg) return;
 
-    // 1. EXCLUSION LOGIC: Select all paths EXCEPT those with data-animate="false"
     const paths = svg.querySelectorAll("path:not([data-animate='false']), polygon:not([data-animate='false'])");
     if (paths.length === 0) return;
 
     pathDataRef.current = Array.from(paths).map((path) => {
       const baseScale = parseFloat(path.getAttribute("data-scale-y")) || 1;
+      
+      // Ensure they anchor at the top to stretch ONLY downwards
+      path.style.transformOrigin = "top"; 
+      
       return { path, baseScale, currentScale: baseScale };
     });
 
-    const applyScale = (path, scale) => {
-      path.style.transform = `scaleY(${scale})`;
-    };
-
-    const resetToBase = () => {
-      pathDataRef.current.forEach(({ path, baseScale }) => {
-        applyScale(path, baseScale);
-      });
-    };
-
     const updateLoop = () => {
-      if (!isVisibleRef.current) {
-        rafIdRef.current = null;
-        return;
-      }
+      if (!isVisibleRef.current) return;
 
       const currentMouseX = mouseXRef.current;
-      let deltaX = 0;
-
-      if (lastMouseXRef.current !== -Infinity && currentMouseX !== -Infinity) {
-        deltaX = Math.abs(currentMouseX - lastMouseXRef.current);
-      }
-      lastMouseXRef.current = currentMouseX;
-
-      smoothedVelocityRef.current +=
-        (deltaX - smoothedVelocityRef.current) * 0.05;
-      const speedBonus = Math.min(
-        smoothedVelocityRef.current * velocityFactor,
-        1.5
-      );
 
       pathDataRef.current.forEach((item) => {
         const { path, baseScale } = item;
-        const rect = path.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
+        
+        // If mouse is off-screen, target is just the base scale
+        let targetScale = baseScale;
 
-        const distanceX = Math.abs(currentMouseX - centerX);
-        const t = Math.min(distanceX / proximityRadius, 1);
+        if (currentMouseX !== -Infinity) {
+          const rect = path.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const distanceX = Math.abs(currentMouseX - centerX);
+          
+          // Normalized proximity (0.0 to 1.0)
+          const proximity = Math.max(0, 1 - distanceX / proximityRadius);
 
-        const dynamicMaxScale = maxScale + speedBonus;
-        const targetScale = baseScale + (dynamicMaxScale - baseScale) * (1 - t);
+          // Logic: Natural Scale (1.0) + (30% * how close we are)
+          targetScale = baseScale + (maxStretch * proximity);
+        }
 
+        // Interpolation for that "buttery" smooth feel
         item.currentScale += (targetScale - item.currentScale) * smoothing;
 
-        applyScale(path, Math.min(item.currentScale, 1.2));
+        path.style.transform = `scaleY(${item.currentScale})`;
       });
 
       rafIdRef.current = requestAnimationFrame(updateLoop);
@@ -90,24 +71,22 @@ const SvgComponentAnimation = ({
       mouseXRef.current = e.clientX;
     };
 
+    const handleMouseLeave = () => {
+      mouseXRef.current = -Infinity; // Triggers reset to base scale
+    };
+
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           isVisibleRef.current = entry.isIntersecting;
-
           if (isVisibleRef.current) {
             window.addEventListener("mousemove", handleMouseMove);
-            if (!rafIdRef.current) {
-              lastMouseXRef.current = mouseXRef.current;
-              rafIdRef.current = requestAnimationFrame(updateLoop);
-            }
+            window.addEventListener("mouseleave", handleMouseLeave);
+            rafIdRef.current = requestAnimationFrame(updateLoop);
           } else {
             window.removeEventListener("mousemove", handleMouseMove);
-            if (rafIdRef.current) {
-              cancelAnimationFrame(rafIdRef.current);
-              rafIdRef.current = null;
-            }
-            resetToBase();
+            window.removeEventListener("mouseleave", handleMouseLeave);
+            if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
           }
         });
       },
@@ -119,10 +98,10 @@ const SvgComponentAnimation = ({
     return () => {
       intersectionObserver.disconnect();
       window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseleave", handleMouseLeave);
       if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
-      resetToBase();
     };
-  }, [maxScale, proximityRadius, svgSelector, smoothing, velocityFactor]);
+  }, [maxStretch, proximityRadius, svgSelector, smoothing]);
 
   return (
     <div ref={wrapperRef} className={className}>

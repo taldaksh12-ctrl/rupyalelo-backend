@@ -13,7 +13,7 @@ export default function ApplyNow() {
         <div className="flex-grow flex w-full items-center justify-center">
           
           {/* LEFT SIDE: READY SVG */}
-          <div className=" w-2/5 h-fit border-r-2 border-r-white/40 flex items-center justify-center">
+          <div className=" w-2/5 h-fit border-r-2 border-r-black/40 flex items-center justify-center">
             <ImageTrail
               className="z-50 bg-[#FA9F42] w-full h-full"
               items={["/card-1.png", "/card-2.png", "/home.png"]}
@@ -28,7 +28,7 @@ export default function ApplyNow() {
           {/* RIGHT SIDE: TEXT & BUTTON */}
           <div className="w-1/2 h-full flex items-center justify-center">
             <div className="flex flex-col items-center justify-center text-center px-12 max-w-2xl">
-              <h1 className="font-sans xl:text-2xl 2xl:text-3xl text-white leading-tight">
+              <h1 className="font-sans xl:text-2xl 2xl:text-3xl text leading-tight">
                 Apply securely through our simple digital process and receive
                 fast approval with complete transparency. No paperwork, no
                 hidden charges — just reliable financial support when you need
@@ -36,7 +36,7 @@ export default function ApplyNow() {
               </h1>
 
               <a href="/contact-us" className="mt-8">
-                <button className="border-2 border-white px-10 py-2 rounded-full font-semibold hover:bg-[#F57C00] hover:text-white transition-all duration-300 cursor-pointer">
+                <button className="border-2 border-black px-10 py-2 rounded-full font-semibold hover:bg-[#F57C00] hover:text-white transition-all duration-300 cursor-pointer">
                   Contact us
                 </button>
               </a>

@@ -7,7 +7,7 @@ export default function Footer() {
     router.push(href);
   };
   return (
-    <footer className="fotter w-full">
+    <footer className="fotter w-full text-white">
       <div className="w-full fotter px-6 md:px-16">
         <div className="">
           {/* LOGO TEXT */}
@@ -45,7 +45,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Quick Links */}
           <div
-            className={`transition-all duration-1000 ease-out translate-y-0`}
+            className={`transition-all duration-1000 ease-out translate-y-0 `}
           >
             <h3 className=" font-bold text-lg mb-4">
               QUICK LINKS
