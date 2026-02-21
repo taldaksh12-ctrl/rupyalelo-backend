@@ -12,7 +12,7 @@ export default function Testimonials() {
               <TestimonialSvg />
             </SvgComponentAnimation>
         </div>
-        <div className='w-full border-t border-t-white/40 h-150 relative flex items-center justify-center mt-10'>
+        <div className='w-full border-t border-t-white/40 h-150 relative flex items-center justify-center '>
             <CircularGallery/>
         </div>
       </div>

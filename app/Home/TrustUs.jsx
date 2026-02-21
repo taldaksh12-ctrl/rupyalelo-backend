@@ -7,23 +7,23 @@ import InfoSection from "../components/InfoSection";
 export default function TrustUs() {
   const stories = [
     {
-      text: "Instant Personal Loan",
-      description: `Get quick access to funds through a fully digital process designed for speed and convenience. Our simplified application flow helps you apply easily and receive faster approvals with minimal paperwork.`,
+      text: "Built on Security",
+      description: `Advanced digital safeguards protect your data and transactions at every stage.`,
     },
     {
-      text: "Secure Digital Processing",
-      description: `Every step of the journey is protected through secure technology and encrypted verification systems. We ensure your personal and financial information remains safe and handled with complete confidentiality.`,
+      text: "Transparent by Design",
+      description: `Clear pricing, straightforward terms, and zero hidden surprises.`,
     },
   ];
 
   const stories2 = [
     {
-      text: "Transparent Loan Terms",
-      description: `We believe in clarity and honesty. All charges, repayment details, and loan terms are clearly communicated upfront so you always know exactly what to expect before moving forward.`,
+      text: "Faster Decisions",
+      description: `Technology-driven processing ensures quicker approvals and smoother disbursals.`,
     },
     {
-      text: "Trusted Partner Network",
-      description: `Rupyalelo works with verified lending partners across India to provide reliable financial solutions. Our network helps ensure smooth processing, faster responses, and dependable service.`,
+      text: "Reliable Partnerships",
+      description: `Backed by trusted lenders and a strong financial ecosystem.`,
     },
   ];
   return (
@@ -36,9 +36,12 @@ export default function TrustUs() {
             </SvgComponentAnimation>
             <Panel image={"/Frame3.png"} />
           </div>
-          <div className="w-full text-wh h-full grid grid-cols-2 border-t font-semibold border-t-white/40 pt-4">
-            <InfoSection stories={stories} headingText="text-xl" subtext="text-xl" overall="" />
+          <div className="w-full text-wh h-full grid grid-cols-2 border-t font-semibold border-t-white/40 ">
+          <div className="border-r-2 border-white/40">
 
+            <InfoSection stories={stories} headingText="text-xl" subtext="text-xl" overall="" />
+          </div>
+            
             <InfoSection stories={stories2} headingText="text-xl" subtext="text-xl" overall=""/>
           </div>
         </div>
