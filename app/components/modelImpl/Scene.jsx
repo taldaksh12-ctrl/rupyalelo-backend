@@ -15,7 +15,6 @@ export default function Scene({fovMap,additionalStyle=''}) {
   // NEW: Track the DOM-level hover state
   const [isHovered, setIsHovered] = useState(false);
   ;
-  console.log("Current screen size:", screenSize, "Using FOV:", fovMap[screenSize] || 100);
   const fov = fovMap[screenSize] || 45;
   useGSAP(
     () => {

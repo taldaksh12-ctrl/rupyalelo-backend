@@ -5,7 +5,6 @@ export default function StarSvg({val = -8}) {
   
     useEffect(() => {
       const interval = setInterval(() => {
-        // console.log("Rotating star, current angle:", rotate);
         setRotate((prev) => (prev + val) % 20);
       }, 150); // ~60fps
       return () => clearInterval(interval);

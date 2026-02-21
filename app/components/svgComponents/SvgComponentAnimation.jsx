@@ -29,7 +29,6 @@ const SvgComponentAnimation = ({
 
     // 1. EXCLUSION LOGIC: Select all paths EXCEPT those with data-animate="false"
     const paths = svg.querySelectorAll("path:not([data-animate='false']), polygon:not([data-animate='false'])");
-    // console.log("Animating paths:", paths);
     if (paths.length === 0) return;
 
     pathDataRef.current = Array.from(paths).map((path) => {
