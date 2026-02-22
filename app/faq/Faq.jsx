@@ -234,8 +234,7 @@ export default function Faq() {
           >
             {/* The Text */}
             <div className="flex flex-col mt-20 leading-none text-[200px] z-10">
-              <h1>MEET</h1>
-              <h1>THE TEAM</h1>
+              <h1>FAQ</h1>
             </div>
 
             {/* 2. The Cross Component is now inside the same pinned container */}
