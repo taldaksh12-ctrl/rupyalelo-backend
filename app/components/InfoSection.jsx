@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 // 1. Wrap InfoBuilder in forwardRef
-const InfoBuilder = forwardRef(({ text, description, headingText="text-3xl w-[80%]", subtext="text-2xl", overall="border-t-2 border-t-white/40" }, ref) => {
+const InfoBuilder = forwardRef(({ text, description, headingText="text-3xl w-full", subtext="text-2xl", overall="border-t-2 border-t-white/40" }, ref) => {
   return (
     // Attach the forwarded ref to the main div
     <div
