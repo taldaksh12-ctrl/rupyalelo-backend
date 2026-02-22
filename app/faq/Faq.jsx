@@ -233,7 +233,7 @@ export default function Faq() {
             className="w-1/2 h-screen flex items-start sticky top-0"
           >
             {/* The Text */}
-            <div className="flex flex-col mt-20 leading-none text-[200px] z-10">
+            <div className="flex flex-col mt-20 leading-none font-brok text-[200px] z-10">
               <h1>FAQ</h1>
             </div>
 
