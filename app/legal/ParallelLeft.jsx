@@ -1,58 +1,65 @@
 "use client";
-import React, { useEffect, useRef } from "react";
+import React, { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import InfoSection from "../components/InfoSection";
-import Scene from "../components/modelImpl/Scene";
 
-// Register ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
 
-export default function ParalledLeft({stories=[], heading1="fair", heading2="Policy",color="two"}) {
-  const fovMap = {
-    sm: 65,
-    md: 70,
-    lg: 50,
-    xl: 45,
-    "2xl": 40,
-  };
-  // 1. Create a ref for the entire row (our track)
+export default function ParalledLeft({
+  stories = [],
+  heading1 = "fair",
+  heading2 = "Policy",
+  color = "one",
+}) {
   const containerRef = useRef(null);
-  // 2. Create a ref for the image (the item to pin)
   const imageRef = useRef(null);
+  const hasInitialized = useRef(false); // prevents double init
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: containerRef.current, // The whole row dictates start/end
-        start: "top 5%",
-        end: "bottom bottom", // Unpin when the bottom of the section hits the bottom of the viewport
-        pin: imageRef.current, // Pin the image
-        pinSpacing: true,
-        pinReparent: true, // Prevents GSAP from breaking your flex layout
-      });
-    });
+    if (!containerRef.current) return;
 
-    return () => ctx.revert();
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasInitialized.current) {
+          hasInitialized.current = true;
+          console.log("am visible")
+          ScrollTrigger.create({
+            trigger: containerRef.current,
+            start: "top 5%",
+            end: "bottom bottom",
+            pin: imageRef.current,
+            pinSpacing: true,
+            pinReparent: true,
+          });
+
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0, // 👈 IMPORTANT (don't use 0.2 unless needed)
+        rootMargin: "0px 0px -100px 0px", // optional tweak
+      }
+    );
+
+    observer.observe(containerRef.current);
+
+    return () => observer.disconnect();
   }, []);
 
-  
-
   return (
-    <section className="one">
+    <section className={color}>
       <div className="contain">
-        {/* 3. Attach containerRef to your main flex wrapper */}
-        <div ref={containerRef} className="w-full  h-full relative flex">
+        <div ref={containerRef} className="w-full relative flex">
           <div className="w-1/2 border-r-2 border-r-white/40 px-4">
             <InfoSection stories={stories} />
           </div>
 
-          {/* 4. Removed 'self-start' so this column matches the left column's height */}
           <div
             ref={imageRef}
-            className="w-1/2 h-fit  flex justify-end relative"
+            className="w-1/2 h-fit flex justify-end relative"
           >
-            <div className=" flex flex-col mt-20 leading-none font-brok text-right text-[200px]">
+            <div className="flex flex-col mt-20 leading-none font-brok text-right text-[200px]">
               <h1>{heading1}</h1>
               <h1>{heading2}</h1>
             </div>
