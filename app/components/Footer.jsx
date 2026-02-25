@@ -24,7 +24,7 @@ export default function Footer() {
       font-tiltwarp
     "
               >
-                RUPEYALELO
+                RUPYALELO
               </h1>
 
     
@@ -33,9 +33,9 @@ export default function Footer() {
 
           {/* DESCRIPTION */}
           <p className="mt-10 text-center  text-base mb-10 md:text-lg leading-relaxed font-medium">
-            Rupeyalelo is a trusted digital lending platform designed to provide
+            Rupyalelo is a trusted digital lending platform designed to provide
             fast, transparent, and secure personal loans. With a paperless
-            process, clear terms, and customer-first approach, Rupeyalelo makes
+            process, clear terms, and customer-first approach, Rupyalelo makes
             borrowing simple, safe, and reliable for everyone.
           </p>
         </div>
@@ -63,7 +63,7 @@ export default function Footer() {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNavigation("/")}
+                  onClick={() => handleNavigation("/about")}
                   className=" hover:underline cursor-pointer bg-transparent border-0 p-0"
                 >
                   About Us
@@ -72,7 +72,7 @@ export default function Footer() {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNavigation("/")}
+                  onClick={() => handleNavigation("/contact")}
                   className=" hover:underline cursor-pointer bg-transparent border-0 p-0"
                 >
                   Contact
@@ -83,7 +83,7 @@ export default function Footer() {
                   type="button"
                   onClick={() =>
                     handleNavigation(
-                     '/',
+                     '/contact',
                     )
                   }
                   className=" hover:underline cursor-pointer bg-transparent border-0 p-0"
@@ -103,7 +103,7 @@ export default function Footer() {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNavigation("/")}
+                  onClick={() => handleNavigation("/faq")}
                   className=" hover:underline cursor-pointer bg-transparent border-0 p-0"
                 >
                   Faq's
@@ -112,7 +112,7 @@ export default function Footer() {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNavigation("/")}
+                  onClick={() => handleNavigation("/legal")}
                   className=" hover:underline cursor-pointer bg-transparent border-0 p-0"
                 >
                   Privacy Policy
@@ -121,7 +121,7 @@ export default function Footer() {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNavigation("/")}
+                  onClick={() => handleNavigation("/legal")}
                   className=" hover:underline cursor-pointer bg-transparent border-0 p-0"
                 >
                   Declaration And Undertaking
@@ -130,7 +130,7 @@ export default function Footer() {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNavigation("/")}
+                  onClick={() => handleNavigation("/legal")}
                   className=" hover:underline cursor-pointer bg-transparent border-0 p-0"
                 >
                   Terms and Conditions
@@ -139,7 +139,7 @@ export default function Footer() {
               <li>
                 <button
                   type="button"
-                  onClick={() => handleNavigation("/")}
+                  onClick={() => handleNavigation("/legal")}
                   className=" hover:underline cursor-pointer bg-transparent border-0 p-0"
                 >
                   Cancellation & Refund
@@ -158,7 +158,7 @@ export default function Footer() {
             <ul className="space-y-2">
               <li>
                 <a
-                  href="https://www.facebook.com/people/Speedo-Loan/61572824271570/"
+                  href="https://www.facebook.com/p/Rupya-Lelo-61580662378644/?hr=1"
                   target="_blank"
                   rel="noopener noreferrer"
                   className=" hover:underline"
@@ -168,7 +168,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://www.instagram.com/speedo.loan?igsh=MXM5Y3d3cnJxZDQzcA=="
+                  href="https://www.instagram.com/rupya_lelo?igsh=MTYzcXZqNjJkN2pmeg=="
                   target="_blank"
                   rel="noopener noreferrer"
                   className=" hover:underline"
@@ -188,7 +188,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://share.google/cDVAwSCxCqF7XLr09"
+                  href="https://www.youtube.com/@RupyaLelo"
                   target="_blank"
                   rel="noopener noreferrer"
                   className=" hover:underline"
@@ -209,10 +209,10 @@ export default function Footer() {
             <div className="space-y-3 ">
               <p>
                 <a
-                  href="mailto:info@Rupeyalelo.com"
+                  href="mailto:info@Rupyalelo.com"
                   className="hover:underline"
                 >
-                  info@Rupeyalelo.com
+                  info@Rupyalelo.com
                 </a>
               </p>
               <p>

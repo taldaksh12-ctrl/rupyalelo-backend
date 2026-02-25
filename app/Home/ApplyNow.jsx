@@ -4,19 +4,20 @@ import ImageTrail from "../components/ImageTrial";
 import Ready from "../components/svgComponents/Ready";
 import JoinUsRevolver from "../components/JoinUsRevolver";
 export default function ApplyNow() {
+  const trail = ["/emp/e1.webp", "/emp/e2.webp", "/emp/e3.webp","/emp/e4.jpg","/emp/e5.webp","/emp/e7.webp"]
   return (
     <section className="seven h-screen w-full overflow-hidden">
       {/* 1. Main container is now a flex column to stack content vertically */}
       <div className="contain w-full h-full bg-[#FA9F42] flex flex-col">
         
         {/* 2. TOP SECTION: This div grows to fill all available space */}
-        <div className="flex-grow flex w-full items-center justify-center">
+        <div className="grow flex w-full items-center justify-center">
           
           {/* LEFT SIDE: READY SVG */}
           <div className=" w-2/5 h-fit border-r-2 border-r-black/40 flex items-center justify-center">
             <ImageTrail
               className="z-50 bg-[#FA9F42] w-full h-full"
-              items={["/card-1.png", "/card-2.png", "/home.png"]}
+              items={trail}
               variant="1"
             >
               <SvgComponentAnimation className="w-full px-4 h-full flex items-center justify-center">

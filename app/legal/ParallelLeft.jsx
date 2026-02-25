@@ -51,15 +51,15 @@ export default function ParalledLeft({
     <section className={color}>
       <div className="contain">
         <div ref={containerRef} className="w-full relative flex">
-          <div className="w-1/2 border-r-2 border-r-white/40 px-4">
+          <div className="w-[65%] border-r-2 border-r-white/40 ">
             <InfoSection stories={stories} />
           </div>
 
           <div
             ref={imageRef}
-            className="w-1/2 h-fit flex justify-end relative"
+            className=" h-fit flex justify-end relative"
           >
-            <div className="flex flex-col mt-20 leading-none font-brok text-right text-[200px]">
+            <div className="flex flex-col mt-20 mx-10 leading-none font-brok text-right text-[10vw]">
               <h1>{heading1}</h1>
               <h1>{heading2}</h1>
             </div>

@@ -9,7 +9,7 @@ export default function Navbar() {
           <a href="/" className="group">
             <BrushStroke
               variant={2}
-              text={"RUPEYALELO"}
+              text={"RUPYALELO"}
               className={
                 "transition-all duration-300 bg-right bg-[length:0%_100%] hover:bg-[length:100%_100%] px-3"
               }

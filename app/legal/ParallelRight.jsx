@@ -50,14 +50,14 @@ export default function ParallelRight({
     <section className={color}>
       <div className="contain">
         <div ref={containerRef} className="w-full relative flex">
-          <div ref={imageRef} className="w-1/2 h-fit font-brok flex relative">
-            <div className="flex flex-col mt-20 leading-none text-[200px]">
+          <div ref={imageRef} className=" h-fit font-brok flex relative">
+            <div className="flex flex-col mt-20 leading-none text-[7vw]">
               <h1>{heading1}</h1>
               <h1>{heading2}</h1>
             </div>
           </div>
 
-          <div className="w-1/2 border-l-2 border-l-white/40 px-4">
+          <div className="w-[65%] border-l-2 border-l-white/40 mx-10">
             <InfoSection stories={stories} />
           </div>
         </div>

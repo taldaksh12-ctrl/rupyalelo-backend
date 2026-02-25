@@ -70,7 +70,7 @@ const totalAmount = loanAmount + interest;
 
           {/* Interest */}
           <div>
-            <p className="opacity-80">Interest %</p>
+            <p className="opacity-80">Interest % (1% interest per day) </p>
             <p className="text-4xl font-bold mb-2">{interestRate}%</p>
             <input
               type="range"

@@ -4,13 +4,12 @@ import { SiReact, SiNextdotjs, SiTypescript, SiTailwindcss } from 'react-icons/s
 
 // Alternative with image sources
 const imageLogos = [
-  { src: "/emp/e1.webp", alt: "Company 1", href: "/", name:"something", designation:"something" },
-  { src: "/emp/e2.webp", alt: "Company 2", href: "/", name:"something", designation:"something" },
-  { src: "/emp/e3.webp", alt: "Company 3", href: "/" , name:"something", designation:"something"},
-  { src: "/emp/e4.webp", alt: "Company 4", href: "/" , name:"something", designation:"something"},
-  { src: "/emp/e5.webp", alt: "Company 5", href: "/" , name:"something", designation:"something"},
-  { src: "/emp/e6.webp", alt: "Company 6", href: "/" , name:"something", designation:"something"},
-  { src: "/emp/e7.webp", alt: "Company 7", href: "/" , name:"something", designation:"something"},
+  { src: "/emp/e1.webp", alt: "Company 1", href: "/", name:"Samridhi Khurana", designation:"LEGAL-MANAGER" },
+  { src: "/emp/e2.webp", alt: "Company 2", href: "/", name:"Anil Verma", designation:"SALES-HEAD" },
+  { src: "/emp/e3.webp", alt: "Company 3", href: "/" , name:"Rajiv Mohan", designation:"VP-PROJECTS"},
+  { src: "/emp/e4.jpg", alt: "Company 4", href: "/" , name:"Ajeet Srivastav", designation:"MARKETING-HEAD"},
+  { src: "/emp/e5.webp", alt: "Company 5", href: "/" , name:"Amit Mittal", designation:"MD/CEO"},
+  { src: "/emp/e7.webp", alt: "Company 7", href: "/" , name:"Hitesh Sharma", designation:"COLLECTION-HEAD"},
 ];
 
 export default function JoinUsRevolver() {
@@ -23,7 +22,7 @@ export default function JoinUsRevolver() {
         direction="right"
         logoHeight={180}
         gap={60}
-        hoverSpeed={0}
+        hoverSpeed={2}
         scaleOnHover
         // fadeOut
         fadeOutColor=""

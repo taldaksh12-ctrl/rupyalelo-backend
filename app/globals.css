@@ -15,6 +15,98 @@
   --background-image-brush3: url('/bs3.svg');
 }
 
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --shadow-card-shadow:
+    rgba(17, 17, 26, 0.05) 0px 4px 16px, rgba(17, 17, 26, 0.05) 0px 8px 32px;
+
+  --color-primary: #ee7b11;
+  --color-secondary: #effbff;
+  --color-warning: #ee7b11;
+  --color-grey: #f9f9fb;
+  --color-dark: #141414;
+  --color-Dark-primary: #001c68;
+  --color-cream: #fff4ce;
+  --color-darkcream: #ffdfaf;
+  --color-success: #37a05b;
+  --color-Snowy-sky: #2753c9;
+  --color-lightyellow: #ffd44d;
+  --color-Smoke: #f1f1f5;
+  --color-darkmode: #081738;
+  --color-darklight: #000f30;
+  --color-midnight_text: #102d47;
+  --color-Sky-mist-blue: #aec8df;
+  --color-darkborder: #192a4a;
+  --color-border_color: #224767;
+  --color-blue: #1642b9;
+
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+  --breakpoint-2xl: 1400px;
+
+  --text-22: 1.375rem;
+  --text-22--line-height: 2rem;
+  --text-28: 1.75rem;
+  --text-28--line-height: 2.25rem;
+  --text-32: 2rem;
+  --text-32--line-height: 2.5rem;
+  --text-36: 2.25rem;
+  --text-36--line-height: 2.625rem;
+  --text-40: 2.5rem;
+  --text-40--line-height: 3rem;
+  --text-65: 4.063rem;
+  --text-65--line-height: 4.875rem;
+
+  --spacing-17: 4.375rem;
+  --spacing-50: 50rem;
+  --spacing-3_438: 3.438rem;
+  --spacing-1_875: 1.875rem;
+  --spacing-1_563: 1.563rem;
+  --spacing-2_188: 2.188rem;
+  --spacing-2_375: 2.375rem;
+  --spacing-1_125: 1.125rem;
+  --spacing-9_375: 9.375rem;
+  --spacing-40\%: 40%;
+  --spacing-60\%: 60%;
+  --spacing-10_625: 10.625rem;
+  --spacing-11_563: 11.563rem;
+  --spacing-7_5: 7.5rem;
+  --spacing-3_125: 3.125rem;
+
+  --z-index-1: 1;
+  --z-index-999: 999;
+
+  --inset-8\%: 8%;
+  --inset-12\%: 12%;
+  --inset-15\%: 15%;
+  --inset-20\%: 20%;
+  --inset-31\%: 31%;
+  --inset-38\%: 38%;
+  --inset-40\%: 40%;
+  --inset-42\%: 42%;
+  --inset-45\%: 45%;
+  --inset-48\%: 48%;
+  --inset-52\%: 52%;
+  --inset-63\%: 63%;
+  --inset-75\%: 75%;
+
+  --container-xl: 1320px;
+}
+
+@layer base {
+
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
 :root {
   --c-blue: #2563EB;
   --c-gold: #F4E285;
@@ -197,4 +289,26 @@ transform: rotate(0deg);
   body {
     @apply bg-background text-foreground;
   }
+}
+@layer components {
+  body {
+    @apply text-base overflow-x-hidden font-normal;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  textarea,
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  input[type="tel"],
+  select {
+    @apply block outline-hidden text-base font-normal text-midnight_text m-0 rounded-lg w-full placeholder:text-[#668199];
+  }
+
+  
+
+}
+
+.conn {
+  @apply sm:py-16 py-8;
 }

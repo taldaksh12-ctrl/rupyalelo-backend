@@ -381,9 +381,9 @@ export const LogoLoop = memo(
     "absolute top-2 -left-5 w-40 z-50 bg-cover",
     "opacity-0 invisible transition-all duration-500 ease-out",
     // 1. Set background to start at 0 width on the right
-    "bg-right bg-no-repeat bg-[length:0%_100%]", 
+    "bg-right bg-no-repeat", 
     // 2. On group hover: fade in, make visible, and expand background to 100%
-    "group-hover/item:opacity-100 group-hover/item:visible group-hover/item:bg-[length:100%_100%]",
+    "group-hover/item:opacity-100 group-hover/item:visible ",
     scaleOnHover && "transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]"
   )}
   variant={1}

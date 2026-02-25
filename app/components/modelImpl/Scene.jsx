@@ -1,10 +1,10 @@
 import React, { useRef, Suspense, useState } from "react";
-import { useScreenSize } from "@/app/hooks/useScreenSize";
 import { Canvas } from "@react-three/fiber";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Model from "../models/model";
+import { useScreenSize } from "@/app/hooks/useScreenSize";
 
 gsap.registerPlugin(ScrollTrigger);
 
