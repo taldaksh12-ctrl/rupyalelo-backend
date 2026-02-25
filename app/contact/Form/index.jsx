@@ -187,7 +187,7 @@ const ContactForm = () => {
                 <div className="w-3 h-3 rounded-full animate-spin border-2 border-solid border-white border-t-transparent"></div>
               </div>
             )}
-            <p>I consent to receive communications from via RCS, WhatsApp, email, or SMS.*</p>
+            <p>By clicking on submit you consent to receive communications from via RCS, WhatsApp, email, or SMS.*</p>
           </div>
           <div className="col-span-6">
             <Image

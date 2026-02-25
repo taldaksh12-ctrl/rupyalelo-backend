@@ -31,10 +31,10 @@ const Location = () => {
                 headoffice@rupyalelo.com
               </Link>
               <Link
-                href="tel:731-621-5503"
+                href="tel:18003092760"
                 className="text-lg text-white/80 flex items-center gap-2 hover:text-white w-fit"
               >
-                <span className="text-white/40">Call :</span>731-621-5503
+                <span className="text-white/40">Call :</span>18003092760
               </Link>
             </div>
           </div>
@@ -61,10 +61,10 @@ const Location = () => {
                 Office@rupyalelo.com
               </Link>
               <Link
-                href="tel:731-235-7993"
+                href="tel:18003092760"
                 className="text-lg text-white/80 hover:text-white flex items-center gap-2 hover:text-opacity-100 w-fit"
               >
-                <span className="text-white/40">Call :</span>731-235-7993
+                <span className="text-white/40">Call :</span>18003092760
               </Link>
             </div>
           </div>
