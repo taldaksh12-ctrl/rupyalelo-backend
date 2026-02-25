@@ -16,7 +16,7 @@ function CurrencyView({className}) {
               autoPlay
               loop
               muted
-              className="absolute -z-50 left-1.875  "
+              className="absolute -z-50  md:left-3 lg:left-5   "
             >
               <source src="/currencyFull.webm" type="video/webm" />
             </video>
