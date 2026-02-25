@@ -195,7 +195,7 @@ const ContactForm = () => {
                     className="mt-1 w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary dark:ring-offset-gray-800 dark:bg-gray-700 dark:border-gray-600"
                   />
                   <span className="text-sm dark:text-gray-300">
-                    By clicking on submit you consent to receive communications via RCS, WhatsApp, email, or SMS.*
+                   I consent to receive communications from via RCS, WhatsApp, email, or SMS.
                   </span>
                 </label>
                 {!consent && (
