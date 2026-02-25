@@ -16,6 +16,7 @@ export default function Scene({fovMap,additionalStyle=''}) {
   const [isHovered, setIsHovered] = useState(false);
   ;
   const fov = fovMap[screenSize] || 45;
+  console.log(fov)
   useGSAP(
     () => {
       scrollVal.current = 0;

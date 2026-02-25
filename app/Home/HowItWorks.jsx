@@ -8,10 +8,10 @@ export default function HowItWorks() {
     <section className="three">
       <div className="contain relative">
         <div className=" grid grid-cols-2 w-full">
-          <div className=" relative w-full px-10 ">
-            <h1 className=" font-brok scrollStretch relative text-[153px] mx-4 h-fit w-fit">
+          <div className=" relative w-full p-10 ">
+            <h1 className=" font-brok scrollStretch relative leading-none text-[10vw] mx-4 h-fit w-fit">
               HOW IT WORKS
-              <div className=" absolute top-40 -right-5 w-16 h-16">
+              <div className=" absolute top-30 -right-5 w-16 h-16">
                 <StarSvg fill="#F4793A" />
               </div>
             </h1>

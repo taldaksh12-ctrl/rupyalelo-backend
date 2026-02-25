@@ -11,7 +11,8 @@ export default function VideoSection() {
       "sm": 65,
       "md": 70,
       "lg": 50,
-      "xl": 45,
+      "xl": 55,
+      "2xl":60
     }
   return (
     <section className="two">
@@ -20,9 +21,9 @@ export default function VideoSection() {
           <div className=" relative w-full  bg-helix bg-contain bg-no-repeat bg-center">
             <Scene additionalStyle="w-full h-full" fovMap={fovMap}/>
           </div>
-          <div className=" w-full border-l border-white/40 mx-10 h-[95%] my-4 grid grid-rows-2">
+          <div className=" w-full border-l border-white/40 mx-10 h-[95%] my-10 grid grid-rows-2">
             <div className=" w-full h-full relative">
-              <h1 className=" font-brok scrollStretch relative text-[153px] mx-4 h-fit w-fit">
+              <h1 className=" font-brok scrollStretch relative leading-none text-[9vw] m-4 h-fit w-fit">
                 WHY RUPYALELO?
                 <div className=" absolute bottom-25 -right-5 w-16 h-16">
                   <StarComponents />
