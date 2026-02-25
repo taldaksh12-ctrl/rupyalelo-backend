@@ -1,5 +1,9 @@
 'use client';
 import { useRouter } from "next/navigation";
+import { FaFacebook } from "react-icons/fa";
+import { RiInstagramFill } from "react-icons/ri";
+import { BsYoutube } from "react-icons/bs";
+import { FaLinkedin } from "react-icons/fa";
 
 export default function Footer() {
     const router = useRouter();
@@ -161,9 +165,9 @@ export default function Footer() {
                   href="https://www.facebook.com/p/Rupya-Lelo-61580662378644/?hr=1"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className=" hover:underline"
+                  className=" hover:underline flex items-center gap-2"
                 >
-                  Facebook
+                  <FaFacebook/>Facebook
                 </a>
               </li>
               <li>
@@ -171,9 +175,9 @@ export default function Footer() {
                   href="https://www.instagram.com/rupya_lelo?igsh=MTYzcXZqNjJkN2pmeg=="
                   target="_blank"
                   rel="noopener noreferrer"
-                  className=" hover:underline"
+                  className=" hover:underline  flex items-center gap-2"
                 >
-                  Instagram
+                  <RiInstagramFill/>Instagram
                 </a>
               </li>
               <li>
@@ -181,9 +185,9 @@ export default function Footer() {
                   href="https://share.google/QEBgH6oBirHsVXt8P"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className=" hover:underline"
+                  className=" hover:underline  flex items-center gap-2"
                 >
-                  LinkedIn
+                  <FaLinkedin/>LinkedIn
                 </a>
               </li>
               <li>
@@ -191,9 +195,9 @@ export default function Footer() {
                   href="https://www.youtube.com/@RupyaLelo"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className=" hover:underline"
+                  className=" hover:underline  flex items-center gap-2"
                 >
-                  Youtube
+                  <BsYoutube />Youtube
                 </a>
               </li>
             </ul>
@@ -246,7 +250,7 @@ export default function Footer() {
       {/* Copyright Section */}
       <div className="fotter py-4 px-6">
         <p className=" text-sm text-center">
-          Copyright RBI Registered NBFC Agrim Fincorp Private Limited
+          Copyright RBI Registered NBFC Agrim Fincap Private Limited
         </p>
       </div>
     </footer>

@@ -2,7 +2,7 @@ import React from "react";
 export default function HomeBanner() {
   return (
     <svg
-      viewBox="0 0 3442 1900"
+      viewBox="0 0 3442 1800"
       version="1.1"
       xmlns="http://www.w3.org/2000/svg"
     
