@@ -368,17 +368,17 @@ export const LogoLoop = memo(
                 // 3. Hover State: Triggered by the parent group
                 "group-hover/item:bg-[length:100%_100%] group-hover/item:opacity-100 group-hover/item:visible",
                 // 4. Positioning
-                "absolute bottom-2 -right-5 w-40 z-50",
+                "absolute bottom-2 -right-5 w-auto p-4 z-50",
                 scaleOnHover &&
                   "transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
               )}
               variant={2}
               text={item.name}
-              textClassName={"text-black text-sm"}
+              textClassName={"text-black font-semibold text-sm"}
             />
             <BrushStroke
   className={cx(
-    "absolute top-2 -left-5 w-40 z-50 bg-cover",
+    "absolute top-0 -left-5 p-4 z-50 bg-cover",
     "opacity-0 invisible transition-all duration-500 ease-out",
     // 1. Set background to start at 0 width on the right
     "bg-right bg-no-repeat", 
@@ -388,7 +388,7 @@ export const LogoLoop = memo(
   )}
   variant={1}
   text={item.designation}
-  textClassName={"text-white text-sm"}
+  textClassName={"text-white mx-2 font-semibold text-sm"}
 />
           </div>
         );
