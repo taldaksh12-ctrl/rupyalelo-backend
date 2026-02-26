@@ -15,7 +15,7 @@ export default function Hero() {
         <div className="contain !p-0">
           <div className="w-full h-full relative flex items-center justify-center">
             {screenSize=='xs'?<MobileBanner/>:<DesktopBanner/>}
-            <CurrencyView className={'md:w-[70%] md:h-full md:top-[20%] md:left-1/5 h-full w-full top-[80%] -left-1/4 scale-125'}/>
+            <CurrencyView className={'md:w-[70%] md:h-full md:top-[20%] md:left-1/5 h-full w-[125%] top-[80%] -left-1/4'}/>
           </div>
           
         </div>

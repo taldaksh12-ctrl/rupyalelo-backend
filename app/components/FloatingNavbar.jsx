@@ -36,7 +36,7 @@ export default function FloatingNavbar() {
     <>
       {/* Desktop Navigation - Floating Bottom Center */}
       <nav
-        className={`hidden md:flex fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-500 ${
+        className={`hidden md:flex font-sans fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-500 ${
           scrolled ? "bottom-10" : "bottom-8"
         }`}
       >

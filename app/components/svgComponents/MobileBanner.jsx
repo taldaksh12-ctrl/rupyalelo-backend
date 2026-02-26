@@ -7,7 +7,7 @@ export default function MobileBanner() {
   return (
     <SvgComponentAnimation className=" w-full h-full p-2 relative">
       <HeroMobiie />
-      <div className="absolute top-[95%] left-[40%] rotate-115">
+      <div className="absolute top-[115%] left-[40%] rotate-115">
         <Zigsvg className=" lg:scale-125" />
       </div>
     </SvgComponentAnimation>
