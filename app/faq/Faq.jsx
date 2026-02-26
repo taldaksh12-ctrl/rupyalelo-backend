@@ -11,32 +11,23 @@ export default function Faq() {
   // 2. Create a ref for the image (the item to pin)
   const imageRef = useRef(null);
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: containerRef.current, // The whole row dictates start/end
-        start: "top 5%",
-        end: "bottom bottom", // Unpin when the bottom of the section hits the bottom of the viewport
-        pin: imageRef.current, // Pin the image
-        pinSpacing: true,
-        pinReparent: true, // Prevents GSAP from breaking your flex layout
-        invalidateOnRefresh: true, // Recalculate on refresh
-      });
+  const mm = gsap.matchMedia();
+
+  // This code ONLY runs if the screen is wider than 768px
+  mm.add("(min-width: 768px)", () => {
+    ScrollTrigger.create({
+      trigger: containerRef.current,
+      start: "top 5%",
+      end: "bottom bottom",
+      pin: imageRef.current,
+      pinSpacing: true,
+      pinReparent: true,
     });
+  });
 
-    // Watch for container size changes (accordion expand/collapse)
-    const resizeObserver = new ResizeObserver(() => {
-      ScrollTrigger.refresh();
-    });
-
-    if (containerRef.current) {
-      resizeObserver.observe(containerRef.current);
-    }
-
-    return () => {
-      ctx.revert();
-      resizeObserver.disconnect();
-    };
-  }, []);
+  // Cleanup: Reverts all animations/ScrollTriggers created inside the mm
+  return () => mm.revert();
+}, []);
   const s1 = [
     {
       heading: "For Artists",
@@ -227,13 +218,13 @@ export default function Faq() {
     <section className="one">
       <div className="contain">
         {/* 3. Attach containerRef to your main flex wrapper */}
-        <div ref={containerRef} className="w-full  h-full relative flex">
+        <div ref={containerRef} className="w-full  h-full relative flex md:flex-row flex-col">
           <div
             ref={imageRef}
-            className="w-1/2 h-screen flex items-start sticky top-0"
+            className="md:w-1/2 flex items-start sticky top-0"
           >
             {/* The Text */}
-            <div className="flex flex-col mt-20 leading-none font-brok text-[200px] z-10">
+            <div className="flex flex-col leading-none font-brok text-white text-[200px] z-10">
               <h1>FAQ</h1>
             </div>
 
@@ -242,7 +233,7 @@ export default function Faq() {
           </div>
 
           {/* The FAQ Column */}
-          <div className="w-1/2 top-20 h-fit relative px-4">
+          <div className="md:w-1/2 md:top-20 h-fit relative px-4">
             <div className="flex flex-col items-center">
               {s1.map((item, key) => (
                 <FaqSection

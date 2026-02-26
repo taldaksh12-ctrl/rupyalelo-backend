@@ -14,231 +14,134 @@ export default function BuildNetwork() {
   const numRefs = useRef([]);
   const lineRefs = useRef([]);
 
-  titleRefs.current = [];
-  descRefs.current = [];
-  numRefs.current = [];
-  lineRefs.current = [];
-
-  const addTitle = (el) => {
-    if (el && !titleRefs.current.includes(el)) titleRefs.current.push(el);
-  };
-  const addDesc = (el) => {
-    if (el && !descRefs.current.includes(el)) descRefs.current.push(el);
-  };
-  const addNum = (el) => {
-    if (el && !numRefs.current.includes(el)) numRefs.current.push(el);
-  };
-  const addLine = (el) => {
-    if (el && !lineRefs.current.includes(el)) lineRefs.current.push(el);
+  // Helper to reset refs on re-render
+  const setRef = (refsArray) => (el) => {
+    if (el && !refsArray.current.includes(el)) refsArray.current.push(el);
   };
 
   const steps = [
-    {
-      title: "Apply Online",
-      desc: `
-Start by filling out a simple online application form with your basic personal and financial details. The process takes only a few minutes and can be completed from anywhere, anytime — no physical paperwork required.`,
-      num: "1",
-    },
-    {
-      title: "Verification",
-      desc: `Upload your required documents securely through our digital platform. Our system performs quick verification to ensure accuracy and safety while maintaining complete data privacy.`,
-      num: "2",
-    },
-    {
-      title: "Approval",
-      desc: `
-Once verification is complete, your application goes through an eligibility check. Our streamlined process allows faster decisions, and you receive confirmation as soon as your application is approved.`,
-      num: "3",
-    },
-    {
-      title: "Disbursal",
-      desc: `
-After approval, the approved loan amount is transferred directly to your bank account. The process is transparent, secure, and designed to ensure quick access to funds when you need them.`,
-      num: "4",
-    },
+    { title: "Apply Online", num: "1", desc: "Start by filling out a simple online application form with your basic details." },
+    { title: "Verification", num: "2", desc: "Upload your required documents securely through our digital platform." },
+    { title: "Approval", num: "3", desc: "Our streamlined process allows faster decisions for your confirmation." },
+    { title: "Disbursal", num: "4", desc: "Funds are transferred directly to your bank account safely and quickly." },
   ];
 
   useEffect(() => {
-    // Setup initial hidden states
-    gsap.set(titleRefs.current.slice(1), { yPercent: 100, opacity: 0 });
-    gsap.set(descRefs.current.slice(1), { yPercent: 100, opacity: 0 });
-    gsap.set(numRefs.current.slice(1), { yPercent: 100, opacity: 0 });
-    gsap.set(lineRefs.current.slice(0, 10), { width: "2.5rem", opacity: 1 });
-    gsap.set(lineRefs.current.slice(10, 40), { width: "1rem", opacity: 0.2 });
+    const mm = gsap.matchMedia();
 
-    const ctx = gsap.context(() => {
+    // Default hidden states
+    gsap.set([titleRefs.current.slice(1), descRefs.current.slice(1), numRefs.current.slice(1)], { 
+      yPercent: 100, 
+      opacity: 0 
+    });
+
+    mm.add({
+      isDesktop: "(min-width: 768px)",
+      isMobile: "(max-width: 767px)"
+    }, (context) => {
+      const { isDesktop } = context.conditions;
       let currentStep = 0;
-      const playheadPositions = ["25%", "50%", "75%", "100%"];
+      const positions = ["25%", "50%", "75%", "100%"];
 
-      // The transition engine: This safely routes all elements to their correct positions
       const goToStep = (stepIndex) => {
         if (stepIndex === currentStep) return;
         currentStep = stepIndex;
 
-        // overwrite: "auto" kills any currently running animations on these elements
-        // to prevent overlapping glitches if the user scrolls very fast
-        const animSettings = {
-          duration: 0.6,
-          ease: "power2.out",
-          overwrite: "auto",
-        };
+        const animSettings = { duration: 0.5, ease: "power2.out", overwrite: "auto" };
 
-        // 1. Move Playhead
+        // 1. Move Playhead (Top for Desktop, Left for Mobile)
         gsap.to(playheadRef.current, {
-          top: playheadPositions[stepIndex],
-          ...animSettings,
+          [isDesktop ? "top" : "left"]: positions[stepIndex],
+          ...animSettings
         });
 
-        // 2. Route Text Elements
+        // 2. Text/Numbers Transition
         steps.forEach((_, i) => {
-          if (i < stepIndex) {
-            // Steps above the current one (Move UP and fade OUT)
-            gsap.to(
-              [titleRefs.current[i], descRefs.current[i], numRefs.current[i]],
-              { yPercent: -100, opacity: 0, ...animSettings }
-            );
-          } else if (i === stepIndex) {
-            // The active step (Move to CENTER and fade IN)
-            gsap.to(
-              [titleRefs.current[i], descRefs.current[i], numRefs.current[i]],
-              { yPercent: 0, opacity: 1, ...animSettings }
-            );
-          } else {
-            // Steps below the current one (Move DOWN and fade OUT)
-            gsap.to(
-              [titleRefs.current[i], descRefs.current[i], numRefs.current[i]],
-              { yPercent: 100, opacity: 0, ...animSettings }
-            );
-          }
+          let yDest = 100; // Default: below
+          if (i < stepIndex) yDest = -100; // Above
+          if (i === stepIndex) yDest = 0; // Active
+
+          gsap.to([titleRefs.current[i], descRefs.current[i], numRefs.current[i]], {
+            yPercent: yDest,
+            opacity: i === stepIndex ? 1 : 0,
+            ...animSettings
+          });
         });
 
-        // 3. Animate Lines
-        // Expand lines up to the current step target
-        gsap.to(lineRefs.current.slice(0, (stepIndex + 1) * 10), {
-          width: "2.5rem",
+        // 3. Line Animations (Height for Desktop, Width for Mobile)
+        const activeLines = lineRefs.current.slice(0, (stepIndex + 1) * 10);
+        const inactiveLines = lineRefs.current.slice((stepIndex + 1) * 10);
+
+        gsap.to(activeLines, {
+          [isDesktop ? "width" : "height"]: "2.5rem",
           opacity: 1,
-          duration: 0.4,
-          ease: "back.out(1.5)",
           stagger: 0.02,
-          overwrite: "auto",
+          overwrite: "auto"
         });
-        // Retract lines beyond the current step target (stagger: -0.01 makes them retract from bottom to top)
-        gsap.to(lineRefs.current.slice((stepIndex + 1) * 10), {
-          width: "1rem",
+        gsap.to(inactiveLines, {
+          [isDesktop ? "width" : "height"]: "1rem",
           opacity: 0.2,
-          duration: 0.4,
           stagger: -0.01,
-          overwrite: "auto",
+          overwrite: "auto"
         });
       };
 
-      // THE MASTER PIN
       ScrollTrigger.create({
         trigger: containerRef.current,
         start: "top top",
-        // "+=400%" locks the pin for exactly 4 times the container's height
-        end: "+=400%",
+        end: "+=300%",
         pin: true,
-        // onUpdate tracks the literal progress of the pin (0.0 to 1.0)
+        scrub: true,
         onUpdate: (self) => {
-          let targetStep = 0;
-          if (self.progress >= 0.25) targetStep = 1;
-          if (self.progress >= 0.5) targetStep = 2;
-          if (self.progress >= 0.75) targetStep = 3;
-
-          goToStep(targetStep);
-        },
+          const step = Math.min(Math.floor(self.progress * 4), 3);
+          goToStep(step);
+        }
       });
     });
 
-    return () => ctx.revert();
-  }, [steps]);
+    return () => mm.revert();
+  }, []);
 
   return (
-    <section
-      ref={containerRef}
-      className="w-full h-screen bg-[#949b8e] relative flex overflow-hidden font-sans"
-    >
-      {/* ---------------- LEFT COLUMN (Text) ---------------- */}
-      <div className="w-[45%] h-full flex flex-col justify-between py-[12vh] pl-16 pr-8 relative z-10">
-        <div className="relative w-full h-[12rem] overflow-hidden">
-          {steps.map((step, index) => (
-            <div
-              key={`title-${index}`}
-              ref={addTitle}
-              className="absolute inset-0 w-full h-full flex items-start"
-            >
-              <h1 className="text-6xl font-medium text-white leading-tight whitespace-pre-line tracking-tight">
-                {step.title}
-              </h1>
+    <section ref={containerRef} className="w-full h-screen bg-[#949b8e] flex flex-col md:flex-row overflow-hidden font-sans">
+      
+      {/* TEXT COLUMN */}
+      <div className="w-full md:w-[45%] h-[40%] md:h-full flex flex-col justify-center md:justify-between py-8 md:py-[12vh] px-8 md:pl-16 relative z-10">
+        <div className="relative w-full h-[4rem] md:h-[12rem] overflow-hidden">
+          {steps.map((step, i) => (
+            <div key={`t-${i}`} ref={setRef(titleRefs)} className="absolute inset-0 flex items-center md:items-start">
+              <h1 className="text-3xl md:text-6xl font-medium text-white tracking-tight">{step.title}</h1>
             </div>
           ))}
         </div>
-
-        <div className="relative w-full h-[12rem] overflow-hidden">
-          {steps.map((step, index) => (
-            <div
-              key={`desc-${index}`}
-              ref={addDesc}
-              className="absolute inset-0 w-full h-full flex items-end"
-            >
-              <p className="text-2xl text-white/80 max-w-lg leading-relaxed">
-                {step.desc}
-              </p>
+        <div className="relative w-full h-[6rem] md:h-[12rem] overflow-hidden mt-4">
+          {steps.map((step, i) => (
+            <div key={`d-${i}`} ref={setRef(descRefs)} className="absolute inset-0 flex items-start md:items-end">
+              <p className="text-lg md:text-2xl text-white/80 max-w-lg">{step.desc}</p>
             </div>
           ))}
         </div>
       </div>
 
-      {/* ---------------- CENTER COLUMN (Track & Playhead) ---------------- */}
-      <div className="w-[10%] h-full relative py-[12vh] flex justify-center">
-        <div className="relative w-full h-full flex flex-col justify-between items-center">
+      {/* TRACK COLUMN (Vertical on Desktop, Horizontal on Mobile) */}
+      <div className="w-full md:w-[10%] h-[60px] md:h-full relative px-8 md:py-[12vh] flex items-center justify-center">
+        <div className="relative w-full h-full flex flex-row md:flex-col justify-between items-center">
           {Array.from({ length: 40 }).map((_, i) => (
-            <div
-              key={`line-${i}`}
-              ref={addLine}
-              className="h-[2px] bg-[#1a1a1a]"
-            />
+            <div key={`l-${i}`} ref={setRef(lineRefs)} className="w-[2px] md:w-auto h-4 md:h-[2px] bg-[#1a1a1a]" />
           ))}
-
-          <div
-            ref={playheadRef}
-            className="absolute left-1/2 w-12 h-12 bg-[#1a1a1a] flex items-center justify-center transform -translate-x-1/2 -translate-y-1/2 z-20"
-            style={{ top: "25%" }}
-          >
-            <svg
-              className="w-5 h-5 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="3"
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
+          <div ref={playheadRef} className="absolute top-1/2 md:left-1/2 w-10 h-10 md:w-12 md:h-12 bg-[#1a1a1a] flex items-center justify-center -translate-x-1/2 -translate-y-1/2 z-20" style={{ left: "25%", top: "50%" }}>
+            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7"/></svg>
           </div>
         </div>
       </div>
 
-      {/* ---------------- RIGHT COLUMN (Numbers) ---------------- */}
-      <div className="w-[45%] h-full relative flex items-center justify-end pr-16">
-        <span className="absolute top-[12vh] right-16 text-6xl font-black text-[#1a1a1a] uppercase tracking-tighter">
-          Step
-        </span>
-
-        <div className="relative w-[300px] h-[30vh] overflow-hidden text-right">
-          {steps.map((step, index) => (
-            <div
-              key={`num-${index}`}
-              ref={addNum}
-              className="absolute inset-0 w-full h-full flex items-end justify-end leading-none"
-            >
-              <span className="text-[25vh] font-black text-[#1a1a1a] leading-none tracking-tighter block mb-[-3vh]">
-                {step.num}
-              </span>
+      {/* NUMBERS COLUMN */}
+      <div className="w-full md:w-[45%] h-[30%] md:h-full relative flex flex-row md:flex-col items-center justify-center md:justify-end md:pr-16">
+        <span className="md:absolute top-[12vh] right-16 text-2xl md:text-6xl font-black text-[#1a1a1a] uppercase mr-4 md:mr-0">Step</span>
+        <div className="relative w-[100px] md:w-[300px] h-[100px] md:h-[30vh] overflow-hidden">
+          {steps.map((step, i) => (
+            <div key={`n-${i}`} ref={setRef(numRefs)} className="absolute inset-0 flex items-center md:items-end justify-center md:justify-end">
+              <span className="text-8xl md:text-[25vh] font-black text-[#1a1a1a] leading-none">{step.num}</span>
             </div>
           ))}
         </div>

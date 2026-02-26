@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "./Navbar";
 import Footer from "./components/Footer";
+import FloatingNavbar from "./components/FloatingNavbar";
 
 const hardbop = localFont({
   src: [
@@ -46,7 +47,7 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${hardbop.variable} ${brok.variable} antialiased`}
       >
-        <Navbar/>
+        <FloatingNavbar/>
         {children}
 
                 <Footer/>

@@ -31,7 +31,7 @@ const InfoBuilder = forwardRef(({ text, description, headingText="text-3xl w-ful
 // Set display name for debugging purposes (optional but good practice)
 InfoBuilder.displayName = "InfoBuilder";
 
-export default function InfoSection({ stories, headingText="text-3xl w-[80%]", subtext="text-2xl", overall="border-t-2 border-t-white/40"  }) {
+export default function InfoSection({ stories, headingText="text-3xl w-[80%] ", subtext="text-2xl", overall="border-t-2 border-t-white/40"  }) {
   // Array to hold references to all our story elements
   const storyRefs = useRef([]);
   // Reset the array on each render so it doesn't duplicate

@@ -11,10 +11,10 @@ export default function ApplyNow() {
       <div className="contain !p-0 md:p-8 w-full h-full bg-[#FA9F42] flex flex-col">
         
         {/* 2. TOP SECTION: This div grows to fill all available space */}
-        <div className="grow flex w-full items-center justify-center md:flex-row flex-col  mt-10">
+        <div className="grow flex w-full items-center justify-center md:flex-row flex-col">
           
           {/* LEFT SIDE: READY SVG */}
-          <div className=" md:w-2/5 w-full h-fit border-r-2 md:m-0 mt-10 border-r-black/40 flex items-center justify-center">
+          <div className=" md:w-2/5 w-full h-fit border-r-2 md:m-0  border-r-black/40 flex items-center justify-center">
             <ImageTrail
               className="z-50 bg-[#FA9F42] w-full h-full"
               items={trail}

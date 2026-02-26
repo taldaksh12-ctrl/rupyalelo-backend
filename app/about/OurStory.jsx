@@ -22,18 +22,28 @@ export default function OurStory() {
   const imageRef = useRef(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    // 1. Create a matchMedia instance
+    let mm = gsap.matchMedia();
+
+    // 2. Define your breakpoint (e.g., min-width: 768px for tablet/desktop)
+    mm.add("(min-width: 768px)", () => {
+      
+      // Everything inside here ONLY runs on screens 768px or wider
       ScrollTrigger.create({
-        trigger: containerRef.current, // The whole row dictates start/end
+        trigger: containerRef.current, 
         start: "top 5%",
-        end: "bottom bottom", // Unpin when the bottom of the section hits the bottom of the viewport
-        pin: imageRef.current, // Pin the image
+        end: "bottom bottom", 
+        pin: imageRef.current, 
         pinSpacing: true,
-        pinReparent: true, // Prevents GSAP from breaking your flex layout
+        pinReparent: true, 
       });
+
+      // Optional: return a cleanup function specifically for this breakpoint if needed
+      // (ScrollTrigger kills it automatically, but good to know for custom event listeners)
     });
 
-    return () => ctx.revert();
+    // 3. Revert cleans up everything when the component unmounts
+    return () => mm.revert();
   }, []);
 
   const stories = [
@@ -61,19 +71,19 @@ We aim to make borrowing simple by reducing paperwork, improving processing spee
     <section className="one">
       <div className="contain">
         {/* 3. Attach containerRef to your main flex wrapper */}
-        <div ref={containerRef} className="w-full  h-full relative flex">
-          <div className="w-1/2 border-r-2 border-r-white/40 px-4">
+        <div ref={containerRef} className="w-full  h-full relative flex md:flex-row flex-col-reverse md:m-0">
+          <div className="md:w-1/2 border-r-2 border-r-white/40 px-4">
             <InfoSection stories={stories} />
           </div>
 
           {/* 4. Removed 'self-start' so this column matches the left column's height */}
           <div
             ref={imageRef}
-            className="w-1/2 h-fit  flex justify-end relative"
+            className="md:w-1/2 h-fit  flex justify-end relative"
           >
             <Scene
               fovMap={fovMap}
-              additionalStyle="top-10 w-1/2 h-1/2 left-15 -rotate-15"
+              additionalStyle="md:top-10 top-5 w-1/2 h-1/2 md:left-15 left-0 -rotate-15"
             />
             <img
               className="w-[85%] " // Added a top margin so it doesn't pin flush against the browser edge

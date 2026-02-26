@@ -3,7 +3,7 @@ import React from "react";
 export default function HeroMobiie() {
   return (
     <svg
-      viewBox="0 0 3442 3409"
+      viewBox="0 0 3442 3709"
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
