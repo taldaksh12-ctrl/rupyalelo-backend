@@ -8,6 +8,7 @@ import HelixSvg from "../components/svgComponents/HelixSvg";
 
 export default function VideoSection() {
   const fovMap = {
+      "xs":65,
       "sm": 65,
       "md": 70,
       "lg": 50,
@@ -17,24 +18,24 @@ export default function VideoSection() {
   return (
     <section className="two">
       <div className="contain relative">
-        <div className=" grid grid-cols-2 w-full">
-          <div className=" relative w-full  bg-helix bg-contain bg-no-repeat bg-center">
-            <Scene additionalStyle="w-full h-full" fovMap={fovMap}/>
+        <div className=" md:grid flex flex-col-reverse md:grid-cols-2 w-full">
+          <div className=" relative w-full h-full bg-helix bg-contain bg-no-repeat  bg-center">
+            <Scene additionalStyle="w-full h-full " fovMap={fovMap} zoom={10}/>
           </div>
-          <div className=" w-full border-l border-white/40 mx-10 h-[95%] my-10 grid grid-rows-2">
+          <div className=" w-full md:border-l-2 border-white/40 md:h-[95%] h-fit md:m-10 md:grid md:grid-rows-2 flex flex-col">
             <div className=" w-full h-full relative">
-              <h1 className=" font-brok scrollStretch relative leading-none text-[9vw] m-4 h-fit w-fit">
+              <h1 className=" font-brok scrollStretch relative leading-none text-6xl md:text-[9vw] m-4 h-fit w-fit">
                 WHY RUPYALELO?
-                <div className=" absolute bottom-25 -right-5 w-16 h-16">
+                <div className=" absolute w-6 h-6 bottom-2 -right-5 md:bottom-25 md:-right-5 md:w-16 md:h-16">
                   <StarComponents />
                 </div>
-                <div className=" absolute bottom-30 -right-15 w-14 h-14">
+                <div className=" absolute w-6 h-6 bottom-6 -right-9 md:bottom-30 md:-right-15 md:w-14 md:h-14">
                   <StarComponents val={8} />
                 </div>
               </h1>
             </div>
-            <div className="h-full w-full border-t border-t-white/40 mx-4 flex flex-row-reverse">
-              <ul className="mr-12 font-medium lg:text-xl xl:text-2xl  2xl:text-3xl mt-20">
+            <div className="md:h-full text-white w-full border-t border-t-white/40 md:mx-4 flex md:flex-row-reverse">
+              <ul className="md:mr-12 font-medium lg:text-xl xl:text-2xl  2xl:text-3xl mt-5 md:mt-20">
                 <li className=" flex gap-2">
                   {" "}
                   <FaCheck /> QUICK DIGITAL APPROVALS

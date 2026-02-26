@@ -1,6 +1,7 @@
 import LogoLoop from './LogoLoop';
 import { SiReact, SiNextdotjs, SiTypescript, SiTailwindcss } from 'react-icons/si';
 
+import { useScreenSize } from "@/app/hooks/useScreenSize";
 
 // Alternative with image sources
 const imageLogos = [
@@ -13,15 +14,19 @@ const imageLogos = [
 ];
 
 export default function JoinUsRevolver() {
+  const screenSize = useScreenSize();
+  const fovMap = {
+      "xs":90,
+    }
   return (
-    <div style={{ height: '200px', position: 'relative', overflow: 'hidden'}}>
+    <div className='h-fit w-full'>
       {/* Basic horizontal loop */}
       <LogoLoop
         logos={imageLogos}
         speed={100}
         direction="right"
-        logoHeight={180}
-        gap={60}
+        logoHeight={fovMap[screenSize]||180}
+        gap={screenSize=='xs'?20:60}
         hoverSpeed={2}
         scaleOnHover
         // fadeOut

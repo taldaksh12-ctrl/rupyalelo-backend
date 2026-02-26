@@ -8,7 +8,7 @@ import { useScreenSize } from "@/app/hooks/useScreenSize";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Scene({fovMap,additionalStyle=''}) {
+export default function Scene({fovMap,additionalStyle='',zoom=15}) {
   const containerRef = useRef(null);
   const scrollVal = useRef(0);
   const screenSize = useScreenSize();
@@ -16,24 +16,37 @@ export default function Scene({fovMap,additionalStyle=''}) {
   const [isHovered, setIsHovered] = useState(false);
   ;
   const fov = fovMap[screenSize] || 45;
-  console.log(fov)
-  useGSAP(
-    () => {
-      scrollVal.current = 0;
-      gsap.to(scrollVal, {
-        current: 1.0,
-        ease: "none",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 55%",
-          end: "+=500",
-          scrub: 0.5,
-        },
-      });
-    },
-    { scope: containerRef }
-  );
+  console.log(screenSize)
+  
+  useGSAP(() => {
+  const mm = gsap.matchMedia();
 
+  mm.add("(max-width: 576px)", () => {
+    gsap.to(scrollVal, {
+      current: 1,
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: "top 80%",
+        end: "+=500",
+        scrub: 0.5,
+      },
+    });
+  });
+
+  mm.add("(min-width: 577px)", () => {
+    gsap.to(scrollVal, {
+      current: 1,
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: "top 55%",
+        end: "+=500",
+        scrub: 0.5,
+      },
+    });
+  });
+
+  return () => mm.revert();
+}, { scope: containerRef });
   return (
       <div 
         ref={containerRef} 
@@ -42,7 +55,7 @@ export default function Scene({fovMap,additionalStyle=''}) {
         onPointerEnter={() => setIsHovered(true)}
         onPointerLeave={() => setIsHovered(false)}
       >
-        <Canvas camera={{ position: [0, 0, 15], fov: fovMap[screenSize] || 45 }}>
+        <Canvas camera={{ position: [0, 0, zoom], fov: fovMap[screenSize] || 45 }}>
           <ambientLight intensity={0.5} />
           <Suspense fallback={null}>
             {/* NEW: Pass the boolean down to the Model */}

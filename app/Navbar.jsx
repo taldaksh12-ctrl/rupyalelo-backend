@@ -16,7 +16,7 @@ export default function Navbar() {
             />
           </a>
         </div>
-        <div className=" flex space-x-4">
+        <div className=" md:flex space-x-4 md:static hidden">
           <a href="/about" className="group">
             <BrushStroke
               variant={2}

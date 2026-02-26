@@ -5,17 +5,30 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import MeshImpl1 from "./models/MeshImpl1";
-
+import { useScreenSize } from "@/app/hooks/useScreenSize";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Panel({ image }) {
     const containerRef = useRef();
     const scrollProgress = useRef({ value: 0 });
+    const screenSize = useScreenSize();
+      const fovMap = {
+          "xs":65,
+          "sm": 65,
+          "md": 70,
+          "lg": 50,
+          "xl": 55,
+          "2xl":60
+        }
 
     // Define the start and end coordinates
     const transitionData = {
         start: [-5, -5],
         end: [5, 20],
+    };
+    const transitionData2 = {
+        start: [-4, -5],
+        end: [5, 10],
     };
 
     useGSAP(
@@ -37,7 +50,7 @@ export default function Panel({ image }) {
     return (
         <div
             ref={containerRef}
-            className="absolute top-0 left-0 w-screen h-screen z-30"
+            className="md:absolute top-0 left-0 h-100 md:w-screen md:h-screen z-30"
         >
             {/* <div
         style={{
@@ -49,14 +62,14 @@ export default function Panel({ image }) {
         }}
       > */}
             <Canvas
-                camera={{ position: [0, 0, 20], fov: 72 }}
+                camera={{ position: [0, 0, 20], fov:  fovMap[screenSize] || 20}}
                 style={{ pointerEvents: "auto" }}
             >
                 <Suspense fallback={null}>
                     <MeshImpl1
                         image={image}
                         progressRef={scrollProgress}
-                        scrollTransition={transitionData}
+                        scrollTransition={screenSize=='xs'?transitionData2:transitionData}
                         baseCurve={8}
                         cardWidth={17}
                         cardHeight={10}

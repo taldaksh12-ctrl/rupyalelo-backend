@@ -12,7 +12,7 @@ const InfoBuilder = forwardRef(({ text, description, headingText="text-3xl w-ful
     // Attach the forwarded ref to the main div
     <div
       ref={ref}
-      className={`grid grid-cols-2 p-4 mb-10 ${overall} text-white`}
+      className={`grid md:grid-cols-2 p-4 md:mb-10 ${overall} text-white`}
     >
       <div className="w-fit">
         <h1 className={headingText}>{text}</h1>
@@ -45,32 +45,50 @@ export default function InfoSection({ stories, headingText="text-3xl w-[80%]", s
   };
 
   useEffect(() => {
-    // gsap.context handles safe cleanup for React 18+ strict mode
-    const ctx = gsap.context(() => {
-      storyRefs.current.forEach((storyEl) => {
-        gsap.fromTo(
-          storyEl,
-          {
-            opacity: 0,
-            y: 50, // Start 50px lower
-          },
-          {
-            opacity: 1,
-            y: 0, // Animate back to original position
-            duration: 0.8,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: storyEl,
-              start: "top 85%", // Animation starts when the top of the element hits 85% down the viewport
-              toggleActions: "play none none reverse", // Plays on scroll down, reverses when you scroll back up
-            },
-          }
-        );
-      });
-    });
+  const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
 
-    return () => ctx.revert(); // Cleanup on unmount
-  }, []);
+    mm.add(
+      {
+        isMobile: "(max-width: 576px)",
+        isTablet: "(min-width: 577px) and (max-width: 1024px)",
+        isDesktop: "(min-width: 1025px)",
+      },
+      (context) => {
+        const { isMobile, isTablet } = context.conditions;
+
+        storyRefs.current.forEach((storyEl) => {
+          gsap.fromTo(
+            storyEl,
+            {
+              opacity: 0,
+              y: isMobile ? 30 : 50,
+            },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: storyEl,
+                start: isMobile
+                  ? "top 90%"
+                  : isTablet
+                  ? "top 90%"
+                  : "top 85%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+        });
+      }
+    );
+
+    return () => mm.revert();
+  });
+
+  return () => ctx.revert();
+}, []);
 
   return (
     <div className="w-full h-full">

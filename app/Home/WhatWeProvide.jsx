@@ -27,19 +27,19 @@ export default function WhatWeProvide() {
   ];
   return (
     <section className="four">
-      <div className="contain relative grid grid-rows-2">
+      <div className="contain relative grid grid-rows-2 md:p-8 !p-0">
         <div className="w-full h-full">
-          <div className="w-full h-full relative flex items-center justify-center overflow-visible">
+          <div className="w-full h-full relative flex items-center justify-center overflow-visible md:flex-row flex-col">
             <SvgComponentAnimation className=" w-full h-full overflow-visible py-4">
               <NexusCardSvg />
             </SvgComponentAnimation>
             <TwoPanel image={["/Frame1.png", "/Frame2.png"]} />
           </div>
 
-           <div className="w-full text-wh h-full grid grid-cols-2 border-t font-semibold border-t-white/40 pt-4">
-            <InfoSection stories={stories} headingText="text-xl" subtext="text-xl" overall="" />
+           <div className="w-full text-wh h-full grid md:grid-cols-2 border-t font-semibold border-t-white/40 pt-4">
+            <InfoSection stories={stories} headingText="md:text-xl text-md" subtext="md:text-xl text-sm" overall="" />
 
-            <InfoSection stories={stories2} headingText="text-xl" subtext="text-xl" overall=""/>
+            <InfoSection stories={stories2} headingText="md:text-xl text-md" subtext="md:text-xl text-sm" overall=""/>
           </div>
         </div>
       </div>
