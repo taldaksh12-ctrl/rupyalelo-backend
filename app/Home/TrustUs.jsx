@@ -39,10 +39,10 @@ export default function TrustUs() {
           <div className="w-full text-wh h-full grid md:grid-cols-2 border-t font-semibold border-t-white/40 ">
           <div className="md:border-r-2 border-white/40">
 
-            <InfoSection stories={stories} headingText="md:text-xl text-md" subtext="md:text-xl text-md" overall="" />
+            <InfoSection stories={stories} headingText="md:text-xl text-md" subtext="md:text-xl text-md" overall=" !flex !flex-row gap-4" />
           </div>
             
-            <InfoSection stories={stories2} headingText="md:text-xl text-md" subtext="md:text-xl text-md" overall=""/>
+            <InfoSection stories={stories2} headingText="md:text-xl text-md" subtext="md:text-xl text-md" overall="!flex !flex-row gap-4"/>
           </div>
         </div>
       </div>

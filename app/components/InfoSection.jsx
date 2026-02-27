@@ -75,7 +75,7 @@ export default function InfoSection({ stories, headingText="text-3xl w-[80%] ", 
                   ? "top 90%"
                   : isTablet
                   ? "top 90%"
-                  : "top 85%",
+                  : "top 95%",
                 toggleActions: "play none none reverse",
               },
             }
