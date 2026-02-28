@@ -8,7 +8,7 @@ const Location = () => {
   ];
   return (
     <>
-      <div className="bg-[#2563EB] py-24 my-8">
+      <div className="bg-[#2563EB] py-2 ">
         <div className="container mx-auto lg:max-w-xl md:max-w-screen-md px-4">
           <div className="grid sm:grid-cols-3 grid-cols-1 sm:gap-24 gap-4 border-b border-solid border-white/30 pb-11">
             <div>
@@ -17,7 +17,7 @@ const Location = () => {
               </h2>
             </div>
             <div>
-              <p className="text-lg font-normal leading-10 text-white/50">
+              <p className="text-lg font-normal  text-white/50">
                 276, First Floor, Gagan Vihar, Shahdara,
                 <br />
                   Delhi - 110051
@@ -45,7 +45,7 @@ const Location = () => {
               </h2>
             </div>
             <div>
-              <p className="text-lg text-white/50 font-normal leading-10">
+              <p className="text-lg text-white/50 font-normal ">
                 F 40, Phase 1, Sector 6,
                   <br />
                   Noida Gautambuddha Nagar, Uttar Pradesh

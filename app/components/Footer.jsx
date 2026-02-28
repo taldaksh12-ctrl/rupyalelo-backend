@@ -11,7 +11,7 @@ export default function Footer() {
     router.push(href);
   };
   return (
-    <footer className="fotter w-full text-white">
+    <footer className="fotter w-full text-white py-15">
       <div className="w-full fotter px-6 md:px-16">
         <div className="">
           {/* LOGO TEXT */}
