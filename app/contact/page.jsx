@@ -4,6 +4,8 @@ import HeroSub from "../SharedComponent/HeroSub";
 import ContactInfo from "./ContactInfo";
 import ContactForm from "./Form";
 import Location from "./OfficeLocation";
+import SvgComponentAnimation from "../components/svgComponents/SvgComponentAnimation";
+import Contact from "../components/svgComponents/Contact";
 export const metadata = {
   title: "Contact | SassCandy",
 };
@@ -15,14 +17,16 @@ const page = () => {
   ];
   return (
     <>
-      <HeroSub
-        title="Contact Us"
-        description="Discover a wealth of insightful materials meticulously crafted to provide you with a comprehensive understanding of the latest trends."
-        breadcrumbLinks={breadcrumbLinks}
-      />
+    <div className="bg-[#2563EB]">
+
+
+      <SvgComponentAnimation className=" w-full h-full p-2 relative overflow-visible">
+        <Contact/>
+      </SvgComponentAnimation>
       <ContactInfo />
       <Location />
       <ContactForm />
+          </div>
     </>
   );
 };

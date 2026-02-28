@@ -28,8 +28,8 @@ export default function LoanCalculator() {
           {/* LEFT — CALCULATOR */}
           <div className="space-y-6 sm:space-y-8 animate-fade-in-left w-full">
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-wide sm:tracking-wider font-extrabold leading-tight">
-              CALCULATE<br className="hidden sm:block" /> YOUR LOAN
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-wide sm:tracking-wider font-brok font-extrabold leading-tight">
+              CALCULATE YOUR LOAN
             </h1>
 
             {/* Loan Amount */}
