@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "./Navbar";
 import Footer from "./components/Footer";
 import FloatingNavbar from "./components/FloatingNavbar";
+import ConditionalPopup from "./components/ConditionalPopup";
 
 const hardbop = localFont({
   src: [
@@ -48,6 +49,7 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable} ${hardbop.variable} ${brok.variable} antialiased`}
       >
         <FloatingNavbar/>
+        <ConditionalPopup/>
         {children}
 
                 <Footer/>

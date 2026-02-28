@@ -7,11 +7,13 @@ import LoanCalculator from './LoanCalculator'
 import TrustUs from './TrustUs'
 import Testimonials from './Testimonials'
 import ApplyNow from './ApplyNow'
+import Join from './Join'
 
 export default function HomePage() {
   return (
     <>
     <Hero/>
+    <Join/>
     <VideoSection/>
     <HowItWorks/>
     <WhatWeProvide/>
