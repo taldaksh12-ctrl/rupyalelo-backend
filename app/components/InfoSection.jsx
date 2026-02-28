@@ -12,12 +12,12 @@ const InfoBuilder = forwardRef(({ text, description, headingText="text-3xl w-ful
     // Attach the forwarded ref to the main div
     <div
       ref={ref}
-      className={`grid md:grid-cols-2 p-4 md:mb-10 ${overall} text-white`}
+      className={`grid md:grid-cols-3 md:p-4 py-4 md:mb-10 mt-4 ${overall} text-white`}
     >
-      <div className="w-fit">
+      <div className="w-full md:col-span-1">
         <h1 className={headingText}>{text}</h1>
       </div>
-      <p className={subtext}>
+      <p className={`${subtext} col-span-2`}>
         {description.split('\n').map((line, index) => (
         <React.Fragment key={index}>
           {line}

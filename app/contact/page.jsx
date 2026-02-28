@@ -7,7 +7,7 @@ import Location from "./OfficeLocation";
 import SvgComponentAnimation from "../components/svgComponents/SvgComponentAnimation";
 import Contact from "../components/svgComponents/Contact";
 export const metadata = {
-  title: "Contact | SassCandy",
+  title: "Contact",
 };
 
 const page = () => {

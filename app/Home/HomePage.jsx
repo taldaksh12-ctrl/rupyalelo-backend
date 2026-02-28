@@ -13,7 +13,6 @@ export default function HomePage() {
   return (
     <>
     <Hero/>
-    <Join/>
     <VideoSection/>
     <HowItWorks/>
     <WhatWeProvide/>

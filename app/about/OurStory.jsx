@@ -83,7 +83,8 @@ We aim to make borrowing simple by reducing paperwork, improving processing spee
           >
             <Scene
               fovMap={fovMap}
-              additionalStyle="md:top-10 top-5 w-1/2 h-1/2 md:left-15 left-0 -rotate-15"
+              url = {`https://agrim-notice.s3.ap-south-1.amazonaws.com/images/SL_18)+1080-30+AV1.mp4`}
+              additionalStyle=" top-5 w-1/2 h-1/2 md:left-0 left-0 -rotate-15"
             />
             <img
               className="w-[85%] " // Added a top margin so it doesn't pin flush against the browser edge

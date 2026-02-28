@@ -8,7 +8,7 @@ import { useScreenSize } from "@/app/hooks/useScreenSize";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Scene({fovMap,additionalStyle='',zoom=15}) {
+export default function Scene({fovMap,additionalStyle='',url="",zoom=15}) {
   const containerRef = useRef(null);
   const scrollVal = useRef(0);
   const screenSize = useScreenSize();
@@ -59,7 +59,7 @@ export default function Scene({fovMap,additionalStyle='',zoom=15}) {
           <ambientLight intensity={0.5} />
           <Suspense fallback={null}>
             {/* NEW: Pass the boolean down to the Model */}
-            <Model scrollProgress={scrollVal} isHovered={isHovered} />
+            <Model scrollProgress={scrollVal} url={url} isHovered={isHovered} />
           </Suspense>
         </Canvas>
       </div>

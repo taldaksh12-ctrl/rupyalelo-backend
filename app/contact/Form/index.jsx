@@ -9,7 +9,6 @@ const ContactForm = () => {
     name: "",
     phone: "",
     email: "",
-    Project: "",
     Message: ""
   });
   const [consent, setConsent] = useState(false);
@@ -21,7 +20,6 @@ const ContactForm = () => {
     const isTextValid = 
       formData.name.trim() !== "" && 
       formData.email.trim() !== "" && 
-      formData.Project.trim() !== "" && 
       formData.Message.trim() !== "";
     const isPhoneValid = formData.phone ? isValidPhoneNumber(formData.phone) : false;
     setIsFormValid(isTextValid && isPhoneValid && consent);
@@ -39,11 +37,25 @@ const ContactForm = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoader(true);
-    // ... your fetch logic ...
+
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData),
+    });
+
+    const data = await res.json();
+
+    
+  } catch {
+    setStatus('error');
+    setErrorMessage('Network error. Please try again.');
+  }
     setTimeout(() => { // Simulating success for demo
        setLoader(false);
        setShowThanks(true);
-       setFormData({ name: "", phone: "", email: "", Project: "", Message: "" });
+       setFormData({ name: "", phone: "", email: "", Message: "" });
        setConsent(false);
     }, 1500);
   };
@@ -63,7 +75,7 @@ const ContactForm = () => {
           <div className="md:col-span-6 order-1 md:order-2 flex justify-center">
             <div className="w-full max-w-[450px] lg:max-w-full">
               <Image
-                src="/contact.webp"
+                src="/Agrim.png"
                 alt="Contact Us"
                 width={1300}
                 height={1300}
@@ -110,7 +122,7 @@ const ContactForm = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1  gap-4">
                 <div className="flex flex-col">
                   <label className="text-sm font-medium mb-1">Email address*</label>
                   <input
@@ -122,7 +134,7 @@ const ContactForm = () => {
                     className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary outline-none"
                   />
                 </div>
-                <div className="flex flex-col">
+                {/* <div className="flex flex-col">
                   <label className="text-sm font-medium mb-1">Select Service</label>
                   <select 
                     name="Project"
@@ -135,7 +147,7 @@ const ContactForm = () => {
                     <option value="eCommerce Apps">eCommerce Apps</option>
                     <option value="CRM Apps">CRM Apps</option>
                   </select>
-                </div>
+                </div> */}
               </div>
 
               <div className="flex flex-col">

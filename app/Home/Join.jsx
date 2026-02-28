@@ -2,39 +2,47 @@ import React from 'react';
 import Link from 'next/link';
 import { MdArrowForward } from "react-icons/md";
 
-function Join() {
+function Join({ position = "", text = "JOIN", link="" }) {
   return (
-    <div className="fixed bottom-25 right-5 md:bottom-10 md:right-10 z-50">
-      <Link href="/contact" className="block outline-none">
+    <div className={`${position}`}>
+      <Link href={link} className="block outline-none">
         <button className="
           group relative flex flex-col justify-between items-start 
           bg-black text-white transition-all duration-300 shadow-2xl
-          /* Mobile Sizes (Increased by 50%) */
-          w-[270px] h-[90px] p-4
-          /* Tablet/Desktop Sizes (Increased by 50% from 240px to 360px) */
-          md:w-[360px] md:h-[120px] md:p-6
+          border border-white/10 overflow-hidden
+          
+          /* Mobile Sizing (Approx. half of original) */
+          w-[135px] h-[55px] p-2
+          
+          /* Desktop Sizing (Locked 200x90) */
+          md:w-[200px] md:h-[90px] md:p-4
+          
           /* Interactivity */
-          hover:bg-[#1a1a1a] hover:scale-[1.02] active:scale-95 cursor-pointer
+          hover:bg-[#111] hover:border-white/30 active:scale-95 cursor-pointer
         ">
           
-          {/* Top Right Icon */}
+          {/* Top Right Icon Container */}
           <div className="w-full flex justify-end">
             <div className="
               border border-white/40 rounded-full flex items-center justify-center 
               transition-all duration-300 group-hover:bg-white group-hover:text-black
-              p-1.5 md:p-2 
+              /* Circle size: tiny on mobile, standard on desktop */
+              w-4 h-4 md:w-8 md:h-8
             ">
-              <MdArrowForward className="text-base md:text-2xl" />
+              <MdArrowForward className="text-[10px] md:text-xl -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
             </div>
           </div>
 
           {/* Bottom Left Text */}
-          <span className="
-            font-normal tracking-tight font-brok leading-none
-            text-3xl md:text-5xl
-          ">
-            JOIN
-          </span>
+          <div className="w-full text-left">
+            <span className="
+              block font-normal tracking-tighter font-brok leading-[0.7] uppercase
+              /* Font size: 2xl on mobile fits the 55px height, 5xl for desktop */
+              text-2xl md:text-5xl
+            ">
+              {text}
+            </span>
+          </div>
           
         </button>
       </Link>

@@ -14,7 +14,7 @@ const ContactInfo = () => {
               <div className="flex flex-col h-full justify-center ">
                 <div className=" flex-col flex h-full justify-center">
                   <span className="text-white text-xl font-bold">Email Us</span>
-                  <p className="text-white font-normal text-lg max-w-80 ">
+                  <p className="text-white font-normal text-lg max-w-80 hover:underline">
                     Feel free to contact us at info@rupyalelo.com we’ll respond
                     promptly
                   </p>
@@ -27,9 +27,11 @@ const ContactInfo = () => {
               </div>
               <div className="flex flex-col h-full justify-center ">
                 <div className=" ">
-                  <span className="text-white text-xl font-bold">Address</span>
+                  <span className="text-white text-xl font-bold">Contact us</span>
                   <p className="text-white font-normal text-lg max-w-80 ">
-                    221b Baker St, London NW1 6XE, United Kingdom
+                    <a href="tel:18003092745" className="hover:underline">
+                      Feel free to contact us at Toll Free Number 18003092745 we'll respond promptly
+                </a>
                   </p>
                 </div>
               </div>
@@ -40,7 +42,7 @@ const ContactInfo = () => {
           </h1>
           <div className="pt-3 md:pb-6.75 pb-8">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d938779.7831767448!2d71.05098621661072!3d23.20271516446136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e82dd003ff749%3A0x359e803f537cea25!2sGANESH%20GLORY%2C%20Gota%2C%20Ahmedabad%2C%20Gujarat%20382481!5e0!3m2!1sen!2sin!4v1715676641521!5m2!1sen!2sin"
+              src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3503.2672964599064!2d77.31742507549933!3d28.59175697568707!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDM1JzMwLjMiTiA3N8KwMTknMTIuMCJF!5e0!3m2!1sen!2sin!4v1772281967199!5m2!1sen!2sin"
               width="1114"
               height="477"
               loading="lazy"

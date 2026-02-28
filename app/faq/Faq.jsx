@@ -4,194 +4,191 @@ import FaqSection from "./FaqSection";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CrossComponent from "../components/svgComponents/CrossComponent";
+
 gsap.registerPlugin(ScrollTrigger);
+
 export default function Faq() {
-  // 1. Create a ref for the entire row (our track)
   const containerRef = useRef(null);
-  // 2. Create a ref for the image (the item to pin)
   const imageRef = useRef(null);
+
   useEffect(() => {
-  const mm = gsap.matchMedia();
+    const mm = gsap.matchMedia();
 
-  // This code ONLY runs if the screen is wider than 768px
-  mm.add("(min-width: 768px)", () => {
-    ScrollTrigger.create({
-      trigger: containerRef.current,
-      start: "top 5%",
-      end: "bottom bottom",
-      pin: imageRef.current,
-      pinSpacing: true,
-      pinReparent: true,
+    // This code ONLY runs if the screen is wider than 768px
+    mm.add("(min-width: 768px)", () => {
+      ScrollTrigger.create({
+        trigger: containerRef.current,
+        start: "top 5%",
+        end: "bottom bottom",
+        pin: imageRef.current,
+        pinSpacing: true,
+        pinReparent: true,
+      });
     });
-  });
 
-  // Cleanup: Reverts all animations/ScrollTriggers created inside the mm
-  return () => mm.revert();
-}, []);
+    return () => mm.revert();
+  }, []);
+
   const s1 = [
     {
-      heading: "For Artists",
+      heading: "General",
       accordion: [
         {
-          value: "Getting Started",
+          value: " What services does your company provide?",
           content: [
             {
-              que: "How do I get started on RUPELELO?1",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
-            },
-            {
-              que: "How do I get started on RUPELELO?1",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
-            },
-            {
-              que: "How do I get started on RUPELELO?1",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
+              que: "",
+              ans: `We provide quick personal loans / salary advance loans to salaried professionals with minimal documentation and fast approval.`,
             },
           ],
         },
         {
-          value: "Getting Started2",
+          value: "How long does loan approval take?",
           content: [
             {
-              que: "How do I get started on RUPELELO?2",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
-            },
-            {
-              que: "How do I get started on RUPELELO?2",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
-            },
-            {
-              que: "How do I get started on RUPELELO?2",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
+              que: "",
+              ans: `Once eligibility and documents are verified, approval is usually granted within minutes.`,
             },
           ],
         },
         {
-          value: "Getting Started3",
+          value: "Is the process completely online?",
           content: [
             {
-              que: "How do I get started on RUPELELO?3",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
+              que: "",
+              ans: `Yes, the entire process is digital No branch visit is required`,
             },
+          ],
+        },
+        {
+          value: "Are there any hidden charges?",
+          content: [
             {
-              que: "How do I get started on RUPELELO?3",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
-            },
-            {
-              que: "How do I get started on RUPELELO?3",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
+              que: "",
+              ans: `No, All charges are clearly disclosed before you confirm the loan.`,
             },
           ],
         },
       ],
     },
     {
-      heading: "For Artists",
+      heading: "Eligibility",
       accordion: [
         {
-          value: "Getting Started",
+          value: "Who can apply for a loan?",
           content: [
             {
-              que: "How do I get started on RUPELELO?1",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
-            },
-            {
-              que: "How do I get started on RUPELELO?1",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
-            },
-            {
-              que: "How do I get started on RUPELELO?1",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
+              que: "",
+              ans: `Salaried individuals with a regular monthly income can apply.`,
             },
           ],
         },
         {
-          value: "Getting Started2",
+          value: "What is the minimum salary requirement?",
           content: [
             {
-              que: "How do I get started on RUPELELO?2",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
-            },
-            {
-              que: "How do I get started on RUPELELO?2",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
-            },
-            {
-              que: "How do I get started on RUPELELO?2",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
+              que: "",
+              ans: `The minimum salary requirement depends on the company’s policy, but generally, applicants must earn at least ₹40,000 per month.`,
             },
           ],
         },
         {
-          value: "Getting Started3",
+          value: "What is the eligible age range?",
           content: [
             {
-              que: "How do I get started on RUPELELO?3",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
+              que: "",
+              ans: `Applicants generally between 21 and 50 years of age are eligible.`,
             },
+          ],
+        },
+        {
+          value: "Is a CIBIL score required?",
+          content: [
             {
-              que: "How do I get started on RUPELELO?3",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
-            },
-            {
-              que: "How do I get started on RUPELELO?3",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
+              que: "",
+              ans: `Yes, a basic credit assessment is conducted The exact credit score requirement depends on internal policy`,
             },
           ],
         },
       ],
     },
     {
-      heading: "For Artists",
+      heading: "Application & Documentation",
       accordion: [
         {
-          value: "Getting Started",
+          value: "What documents are required?",
           content: [
             {
-              que: "How do I get started on RUPELELO?1",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
-            },
-            {
-              que: "How do I get started on RUPELELO?1",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
-            },
-            {
-              que: "How do I get started on RUPELELO?1",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
+              que: "",
+              ans: `PAN card, Aadhaar card, salary proof, and recent bank statements are required.`,
             },
           ],
         },
         {
-          value: "Getting Started2",
+          value: "Do I need to submit physical documents?",
           content: [
             {
-              que: "How do I get started on RUPELELO?2",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
-            },
-            {
-              que: "How do I get started on RUPELELO?2",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
-            },
-            {
-              que: "How do I get started on RUPELELO?2",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
+              que: "",
+              ans: `No. All documents can be uploaded online.`,
             },
           ],
         },
         {
-          value: "Getting Started3",
+          value: "How does the KYC process work?",
           content: [
             {
-              que: "How do I get started on RUPELELO?3",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
+              que: "",
+              ans: `We follow a secure digital KYC process for quick verification.`,
             },
+          ],
+        },
+        {
+          value: "Why can a loan application be rejected?",
+          content: [
             {
-              que: "How do I get started on RUPELELO?3",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
+              que: "",
+              ans: `Applications may be rejected due to incomplete documents, low credit score, or not meeting eligibility criteria`,
             },
+          ],
+        },
+      ],
+    },
+    {
+      heading: "Loan Disbursal & Repayment",
+      accordion: [
+        {
+          value: "How will I receive the loan amount?",
+          content: [
             {
-              que: "How do I get started on RUPELELO?3",
-              ans: `just head to follow.art/signup. it takes a minute to sign up and a few more to set up your nexus card.`,
+              que: "",
+              ans: `The approved loan amount is directly transferred to your registered bank account.`,
+            },
+          ],
+        },
+        {
+          value: "How do I repay the loan?",
+          content: [
+            {
+              que: "",
+              ans: `Repayment is done through EMI auto-debit or online payment options.`,
+            },
+          ],
+        },
+        {
+          value: "What happens if I miss a payment?",
+          content: [
+            {
+              que: "",
+              ans: `Late payments may attract penalty charges and can impact your credit score.`,
+            },
+          ],
+        },
+        {
+          value: "Can I repay the loan early?",
+          content: [
+            {
+              que: "",
+              ans: `Yes, prepayment is allowed however charges may apply as per company policy`,
             },
           ],
         },
@@ -199,42 +196,34 @@ export default function Faq() {
     },
   ];
 
-  // useEffect(() => {
-  //   const ctx = gsap.context(() => {
-  //     ScrollTrigger.create({
-  //       trigger: containerRef.current, // The whole row dictates start/end
-  //       start: "top 5%",
-  //       end: "bottom bottom", // Unpin when the bottom of the section hits the bottom of the viewport
-  //       pin: imageRef.current, // Pin the image
-  //       pinSpacing: true,
-  //       pinReparent: true, // Prevents GSAP from breaking your flex layout
-  //     });
-  //   });
-
-  //   return () => ctx.revert();
-  // }, []);
-
   return (
-    <section className="one">
-      <div className="contain">
-        {/* 3. Attach containerRef to your main flex wrapper */}
-        <div ref={containerRef} className="w-full  h-full relative flex md:flex-row flex-col">
+    <section className="!bg-[#2563EB] one">
+      <div className="contain overflow-hidden">
+        <div
+          ref={containerRef}
+          /* Added a gap for mobile spacing between title and FAQs */
+          className="w-full h-full relative flex md:flex-row flex-col gap-12 md:gap-0 pt-12 md:pt-0"
+        >
+          {/* LEFT: Title Column */}
           <div
             ref={imageRef}
-            className="md:w-1/2 flex items-start sticky top-0"
+            /* Changed to center the title on mobile, removed 'sticky' to prevent GSAP conflicts */
+            className="w-full md:w-1/2 flex items-center justify-center md:items-start relative md:mt-36 py-8 md:py-0"
           >
-            {/* The Text */}
-            <div className="flex flex-col leading-none font-brok text-white text-[200px] z-10">
+            {/* The Text - Adjusted font sizing for better scaling across devices */}
+            <div className="flex flex-col leading-none font-brok text-white text-[25vw] md:text-[15vw] lg:text-[12vw] z-10 text-center md:text-left">
               <h1>FAQ</h1>
             </div>
 
-            {/* 2. The Cross Component is now inside the same pinned container */}
-            <CrossComponent className="absolute top-0 rigth-0 -z-10 w-full h-full opacity-20" />
+            {/* Background Graphic - Centered on mobile, aligned correctly on desktop */}
+            <div className="absolute inset-0 flex items-center justify-center md:justify-end -z-10 w-full h-full opacity-80 right-0">
+              <CrossComponent className="w-[80%] md:w-full h-auto" />
+            </div>
           </div>
 
-          {/* The FAQ Column */}
-          <div className="md:w-1/2 md:top-20 h-fit relative px-4">
-            <div className="flex flex-col items-center">
+          {/* RIGHT: The FAQ Column */}
+          <div className="w-full md:w-1/2 md:top-20 h-fit relative px-4 pb-16 md:pb-0">
+            <div className="flex flex-col items-center gap-4">
               {s1.map((item, key) => (
                 <FaqSection
                   key={key}
@@ -244,7 +233,6 @@ export default function Faq() {
               ))}
             </div>
           </div>
-          {/* 4. Removed 'self-start' so this column matches the left column's height */}
         </div>
       </div>
     </section>

@@ -24,7 +24,7 @@ export default function AccordionCard({items, heading=''}) {
         <Accordion type="multiple" collapsible="true" defaultValue="plans">
           {items.map((item,key) => (
             <AccordionItem  key={key} value={item.value}>
-              <AccordionTrigger className={'text-[#FFFFFF99] hover:no-underline cursor-pointer'}>{item.value}</AccordionTrigger>
+              <AccordionTrigger className={'text-white hover:no-underline cursor-pointer'}>{item.value}</AccordionTrigger>
               <AccordionContent>{
             item.content.map((faq, faqIdx) => (
               <ContentAccordion

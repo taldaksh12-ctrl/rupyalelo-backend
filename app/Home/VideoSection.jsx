@@ -20,7 +20,7 @@ export default function VideoSection() {
       <div className="contain relative">
         <div className=" md:grid flex flex-col-reverse md:grid-cols-2 w-full">
           <div className=" relative w-full h-full bg-helix bg-contain bg-no-repeat  bg-center">
-            <Scene additionalStyle="w-full h-full " fovMap={fovMap} zoom={10}/>
+            <Scene additionalStyle="w-full h-full " fovMap={fovMap} zoom={10} url="https://agrim-notice.s3.ap-south-1.amazonaws.com/images/SL_3)+Rupay+lelo(2.2).mp4"/>
           </div>
           <div className=" w-full md:border-l-2 border-white/40 md:h-[95%] h-fit md:m-10 md:grid md:grid-rows-2 flex flex-col">
             <div className=" w-full h-full relative">

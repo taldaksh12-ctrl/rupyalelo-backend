@@ -9,7 +9,7 @@ const imageLogos = [
   { src: "/emp/e2.webp", alt: "Company 2", href: "/", name:"Anil Verma", designation:"SALES-HEAD" },
   { src: "/emp/e3.webp", alt: "Company 3", href: "/" , name:"Rajiv Mohan", designation:"VP-PROJECTS"},
   { src: "/emp/e4.jpg", alt: "Company 4", href: "/" , name:"Ajeet Srivastav", designation:"MARKETING-HEAD"},
-  { src: "/emp/e5.webp", alt: "Company 5", href: "/" , name:"Amit Mittal", designation:"MD/CEO"},
+  { src: "/emp/e5.webp", alt: "Company 5", href: "/" , name:"Amit Mittal", designation:"FOUNDER"},
   { src: "/emp/e7.jpeg", alt: "Company 7", href: "/" , name:"Pradeep Arora", designation:"CXO"},
 ];
 
