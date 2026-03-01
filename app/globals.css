@@ -206,6 +206,15 @@ transform: rotate(0deg);
 .fotter {
   background-color: var(--c-blue);
 }
+/* Hide all video controls and play indicators in Safari/iOS */
+video::-webkit-media-controls {
+    display: none !important;
+}
+
+video::-webkit-media-controls-start-playback-button {
+    display: none !important;
+    -webkit-appearance: none;
+}
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
