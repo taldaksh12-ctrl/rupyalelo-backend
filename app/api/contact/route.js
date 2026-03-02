@@ -4,7 +4,7 @@ import { NextResponse } from 'next/server';
 export async function POST(req) {
   try {
     const { name, email, phone, Message } = await req.json();
-    console.log(name,phone,email,Message)
+    console.log("Received contact form submission:", { name, email, phone, Message });
     if (!name || !email || !phone || !Message) {
       return NextResponse.json(
         { error: 'Missing fields' },
@@ -17,25 +17,26 @@ export async function POST(req) {
       port: 587,
       secure: false,
       auth: {
-        user: "care@speedoloan.com", // your email
-        pass: "", // app password
+        user: process.env.MAIL_USER,
+        pass: process.env.MAIL_PASS,
       },
     });
+    console.log(process.env.MAIL_USER)
 
-    // await transporter.sendMail({
-    //   from: `"${name}" <"care@speedoloan.com">`, // MUST be your email
-    //   to: "care@speedoloan.com",               // your inbox
-    //   replyTo: email,                               // USER email here 
-    //   subject: 'New Contact Form Submission',
-    //   html: `
-    //     <h2>New Contact Request</h2>
-    //     <p><strong>Name:</strong> ${name}</p>
-    //     <p><strong>Email:</strong> ${email}</p>
-    //     <p><strong>Phone:</strong> ${phone}</p>
-    //     <p><strong>Message:</strong></p>
-    //     <p>${message}</p>
-    //   `,
-    // });
+    await transporter.sendMail({
+      from: `"${name}" <${process.env.MAIL_USER}>`,
+      to: process.env.MAIL_USER,
+      replyTo: email,
+      subject: 'New Contact Form Submission',
+      html: `
+        <h2>New Contact Request</h2>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Phone:</strong> ${phone}</p>
+        <p><strong>Message:</strong></p>
+        <p>${Message}</p>
+      `,
+    });
 
     return NextResponse.json({ success: true });
   } catch (err) {

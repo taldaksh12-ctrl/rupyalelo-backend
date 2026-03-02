@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import PhoneInput, { isValidPhoneNumber } from "react-phone-number-input";
-import "react-phone-number-input/style.css"; 
+import "react-phone-number-input/style.css";
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -13,13 +13,14 @@ const ContactForm = () => {
   });
   const [consent, setConsent] = useState(false);
   const [loader, setLoader] = useState(false);
-  const [showThanks, setShowThanks] = useState(false);
+  const [status, setStatus] = useState(null); // null | 'success' | 'error'
+  const [errorMessage, setErrorMessage] = useState("");
   const [isFormValid, setIsFormValid] = useState(false);
 
   useEffect(() => {
-    const isTextValid = 
-      formData.name.trim() !== "" && 
-      formData.email.trim() !== "" && 
+    const isTextValid =
+      formData.name.trim() !== "" &&
+      formData.email.trim() !== "" &&
       formData.Message.trim() !== "";
     const isPhoneValid = formData.phone ? isValidPhoneNumber(formData.phone) : false;
     setIsFormValid(isTextValid && isPhoneValid && consent);
@@ -31,47 +32,49 @@ const ContactForm = () => {
   };
 
   const handlePhoneChange = (value) => {
-    setFormData(prev => ({ ...prev, phone: value }));
+    setFormData(prev => ({ ...prev, phone: value || "" }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoader(true);
+    setStatus(null);
+    setErrorMessage("");
 
-  try {
-    const res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData),
-    });
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
 
-    const data = await res.json();
+      const data = await res.json();
 
-    
-  } catch {
-    setStatus('error');
-    setErrorMessage('Network error. Please try again.');
-  }
-    setTimeout(() => { // Simulating success for demo
-       setLoader(false);
-       setShowThanks(true);
-       setFormData({ name: "", phone: "", email: "", Message: "" });
-       setConsent(false);
-    }, 1500);
+      if (res.ok && data.success) {
+        // ✅ Backend confirmed success
+        setStatus("success");
+        setFormData({ name: "", phone: "", email: "", Message: "" });
+        setConsent(false);
+      } else {
+        // ❌ Backend returned an error (4xx / 5xx)
+        setStatus("error");
+        setErrorMessage(data.error || "Something went wrong. Please try again.");
+      }
+    } catch {
+      // ❌ Network failure — couldn't reach the server at all
+      setStatus("error");
+      setErrorMessage("Network error. Please check your connection and try again.");
+    } finally {
+      setLoader(false);
+    }
   };
 
   return (
     <section className="bg-white py-12 md:py-20 lg:py-28">
       <div className="container mx-auto px-4 max-w-7xl">
-        {/* - grid-cols-1 for mobile, md:grid-cols-12 for desktop
-            - items-center ensures vertical centering on desktop 
-        */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-center">
-          
-          {/* IMAGE COLUMN: 
-              - order-1: Comes first on mobile
-              - md:order-2: Moves to the right on desktop
-          */}
+
+          {/* IMAGE */}
           <div className="md:col-span-6 order-1 md:order-2 flex justify-center">
             <div className="w-full max-w-[450px] lg:max-w-full">
               <Image
@@ -85,29 +88,26 @@ const ContactForm = () => {
             </div>
           </div>
 
-          {/* FORM COLUMN:
-              - order-2: Comes second on mobile
-              - md:order-1: Moves to the left on desktop
-          */}
+          {/* FORM */}
           <div className="md:col-span-6 order-2 md:order-1">
             <h2 className="text-5xl sm:text-6xl lg:text-8xl font-brok mb-5 leading-none text-black">
-              CONTACT  US
+              CONTACT US
             </h2>
-            
+
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col">
                   <label className="text-sm font-medium mb-1">User Name*</label>
                   <input
-                    type='text'
-                    name='name'
+                    type="text"
+                    name="name"
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="John Doe"
                     className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
                   />
                 </div>
-                
+
                 <div className="flex flex-col">
                   <label className="text-sm font-medium mb-1">Phone Number*</label>
                   <div className="px-4 py-3 rounded-lg border border-gray-200 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
@@ -122,44 +122,28 @@ const ContactForm = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1  gap-4">
-                <div className="flex flex-col">
-                  <label className="text-sm font-medium mb-1">Email address*</label>
-                  <input
-                    type='email'
-                    name='email'
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="email@example.com"
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary outline-none"
-                  />
-                </div>
-                {/* <div className="flex flex-col">
-                  <label className="text-sm font-medium mb-1">Select Service</label>
-                  <select 
-                    name="Project"
-                    value={formData.Project}
-                    onChange={handleChange} 
-                    className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary outline-none bg-transparent"
-                  >
-                    <option value="">Choose service</option>
-                    <option value="EdTech App">EdTech App</option>
-                    <option value="eCommerce Apps">eCommerce Apps</option>
-                    <option value="CRM Apps">CRM Apps</option>
-                  </select>
-                </div> */}
+              <div className="flex flex-col">
+                <label className="text-sm font-medium mb-1">Email address*</label>
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="email@example.com"
+                  className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary outline-none"
+                />
               </div>
 
               <div className="flex flex-col">
                 <label className="text-sm font-medium mb-1">Message</label>
                 <textarea
-                  name='Message'
+                  name="Message"
                   rows="4"
                   value={formData.Message}
                   onChange={handleChange}
-                  className='w-full border border-gray-200 px-4 py-3 rounded-lg focus:border-primary outline-none'
-                  placeholder='How can we help?'
-                ></textarea>
+                  className="w-full border border-gray-200 px-4 py-3 rounded-lg focus:border-primary outline-none"
+                  placeholder="How can we help?"
+                />
               </div>
 
               <div className="flex items-start gap-3 py-2">
@@ -179,25 +163,30 @@ const ContactForm = () => {
                 type="submit"
                 disabled={!isFormValid || loader}
                 className={`w-full md:w-auto px-10 py-4 rounded-full font-bold transition-all duration-300
-                  ${!isFormValid || loader 
-                    ? 'bg-gray-200 text-gray-400 cursor-not-allowed' 
-                    : 'bg-black text-white hover:bg-primary hover:scale-105 active:scale-95'}`}
+                  ${!isFormValid || loader
+                    ? "bg-gray-200 text-gray-400 cursor-not-allowed"
+                    : "bg-black text-white hover:bg-primary hover:scale-105 active:scale-95"}`}
               >
                 {loader ? "Submitting..." : "SEND MESSAGE"}
               </button>
             </form>
 
-            {showThanks && (
+            {/* Backend-driven feedback */}
+            {status === "success" && (
               <p className="mt-4 text-green-600 font-medium animate-bounce">
-                ✓ Success! We'll be in touch soon.
+                ✓ Success! We&apos;ll be in touch soon.
+              </p>
+            )}
+            {status === "error" && (
+              <p className="mt-4 text-red-500 font-medium">
+                ✗ {errorMessage}
               </p>
             )}
           </div>
 
         </div>
       </div>
-      
-      {/* Global CSS for PhoneInput cleanup */}
+
       <style jsx global>{`
         .phone-input-custom .PhoneInputInput {
           outline: none;

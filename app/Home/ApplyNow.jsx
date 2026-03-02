@@ -20,7 +20,7 @@ export default function ApplyNow() {
               items={trail}
               variant="1"
             >
-              <SvgComponentAnimation className="w-full px-4 h-full flex items-center justify-center">
+              <SvgComponentAnimation className=" w-full h-full mt-8 px-4 relative overflow-visible">
                 <Ready />
               </SvgComponentAnimation>
             </ImageTrail>
@@ -36,7 +36,7 @@ export default function ApplyNow() {
                 it.
               </h1>
 
-              <a href="/contact-us" className="mt-8">
+              <a href="/contact" className="mt-8">
                 <button className="border-2 border-black px-10 py-2 rounded-full font-semibold hover:bg-[#F57C00] hover:text-white transition-all duration-300 cursor-pointer">
                   Contact us
                 </button>

@@ -14,7 +14,7 @@ const OFFICES = [
     label: "Registered Office",
     city: "Delhi",
     address: "276, First Floor, Gagan Vihar,\nShahdara, Delhi – 110051",
-    email: "headoffice@rupyalelo.com",
+    email: "info@rupyalelo.com",
     phone: "18003092745",
     coords: { lat: "28.6717° N", lng: "77.2785° E" },
     mapUrl:
@@ -25,7 +25,7 @@ const OFFICES = [
     label: "Corporate Office",
     city: "Noida",
     address: "F 40, Phase 1, Sector 6,\nNoida, Uttar Pradesh – 201301",
-    email: "office@rupyalelo.com",
+    email: "info@rupyalelo.com",
     phone: "18003092745",
     coords: { lat: "28.5921° N", lng: "77.3174° E" },
     mapUrl:
@@ -325,7 +325,7 @@ export default function OfficeLocation() {
                 border: `1.5px solid ${activeOffice === i ? "#ffffff" : "rgba(255,255,255,0.3)"}`,
                 background: activeOffice === i ? "rgba(255,255,255,0.18)" : "transparent",
                 color: activeOffice === i ? "#ffffff" : "rgba(255,255,255,0.55)",
-                fontSize: 13,
+                fontSize: 17,
                 letterSpacing: "2px",
                 textTransform: "uppercase",
                 cursor: "pointer",

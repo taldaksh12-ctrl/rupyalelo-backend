@@ -25,10 +25,10 @@ const Location = () => {
             </div>
             <div>
               <Link
-                href="mailto:headoffice@rupyalelo.com"
+                href="mailto:info@rupyalelo.com"
                 className="text-lg text-white font-medium underline hover:text-white/80"
               >
-                headoffice@rupyalelo.com
+                info@rupyalelo.com
               </Link>
               <Link
                 href="tel:18003092745"
@@ -55,10 +55,10 @@ const Location = () => {
             </div>
             <div>
               <Link
-                href="mailto:Office@rupyalelo.com"
+                href="mailto:info@rupyalelo.com"
                 className="text-lg text-white hover:text-white/80 font-medium underline"
               >
-                Office@rupyalelo.com
+                info@rupyalelo.com
               </Link>
               <Link
                 href="tel:18003092745"
