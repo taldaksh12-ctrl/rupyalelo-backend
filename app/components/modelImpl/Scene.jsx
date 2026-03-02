@@ -12,7 +12,6 @@ export default function Scene({fovMap,additionalStyle='',url="",zoom=15}) {
   const containerRef = useRef(null);
   const scrollVal = useRef(0);
   const screenSize = useScreenSize();
-  // NEW: Track the DOM-level hover state
   const [isHovered, setIsHovered] = useState(false);
   ;
   const fov = fovMap[screenSize] || 45;
@@ -51,14 +50,13 @@ export default function Scene({fovMap,additionalStyle='',url="",zoom=15}) {
       <div 
         ref={containerRef} 
         className={` absolute ${additionalStyle}`}
-        // NEW: Attach standard DOM pointer events here
         onPointerEnter={() => setIsHovered(true)}
         onPointerLeave={() => setIsHovered(false)}
       >
         <Canvas camera={{ position: [0, 0, zoom], fov: fovMap[screenSize] || 45 }}>
           <ambientLight intensity={0.5} />
           <Suspense fallback={null}>
-            {/* NEW: Pass the boolean down to the Model */}
+         
             <Model scrollProgress={scrollVal} url={url} isHovered={isHovered} />
           </Suspense>
         </Canvas>
@@ -66,4 +64,3 @@ export default function Scene({fovMap,additionalStyle='',url="",zoom=15}) {
   );
 }
 
-// lg:-top-1/20 xl:-top-1/6 xl:-left-50 2xl:-left-1/6

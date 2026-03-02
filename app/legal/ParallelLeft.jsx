@@ -14,16 +14,16 @@ export default function ParalledLeft({
 }) {
   const containerRef = useRef(null);
   const imageRef = useRef(null);
-  const hasInitialized = useRef(false); // prevents double init
+  const hasInitialized = useRef(false); 
 useEffect(() => {
     if (!containerRef.current) return;
 
-    // 1. Initialize matchMedia
+    
     let mm = gsap.matchMedia();
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // 2. Wrap the logic in a desktop-only query (min-width: 1024px)
+        
         mm.add("(min-width: 1024px)", () => {
           if (entry.isIntersecting && !hasInitialized.current) {
             hasInitialized.current = true;
@@ -52,7 +52,7 @@ useEffect(() => {
 
     return () => {
       observer.disconnect();
-      mm.revert(); // 3. Clean up GSAP media queries
+      mm.revert(); 
     };
   }, []);
 

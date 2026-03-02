@@ -21,7 +21,6 @@ export default function Panel({ image }) {
           "2xl":60
         }
 
-    // Define the start and end coordinates
     const transitionData = {
         start: [-5, -5],
         end: [5, 20],
@@ -52,15 +51,7 @@ export default function Panel({ image }) {
             ref={containerRef}
             className="md:absolute top-0 left-0 h-100 md:w-screen md:h-screen z-30"
         >
-            {/* <div
-        style={{
-          position: "sticky",
-          top: 0,
-          height: "100vh",
-          width: "100%",
-          pointerEvents: "none",
-        }}
-      > */}
+           
             <Canvas
                 camera={{ position: [0, 0, 20], fov:  fovMap[screenSize] || 20}}
                 style={{ pointerEvents: "auto" }}

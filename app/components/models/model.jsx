@@ -21,7 +21,6 @@ export default function Model({ scrollProgress, isHovered,url=`https://agrim-not
   const EDGE_FALLOFF = 2;
   const SNAP_SPEED = 0.2;
 
-  // 1. Separate Uniforms for better stability
   const uniforms = useMemo(() => ({
     uTexture: { value: texture },
     uProgress: { value: 0.0 },
@@ -33,7 +32,7 @@ export default function Model({ scrollProgress, isHovered,url=`https://agrim-not
     uHover: { value: 0.0 },
   }), [texture]);
 
-  // 2. Separate Shaders
+
   const vertexShader = `
     varying vec2 vUv;
     uniform float uProgress;
@@ -106,7 +105,6 @@ export default function Model({ scrollProgress, isHovered,url=`https://agrim-not
   `;
 
   useFrame((state) => {
-    // 3. Add strict safety checks for the uniforms
     if (materialRef.current?.uniforms?.uProgress) {
       const val = scrollProgress.current || 0;
       materialRef.current.uniforms.uProgress.value = val;
@@ -142,7 +140,6 @@ export default function Model({ scrollProgress, isHovered,url=`https://agrim-not
   return (
     <mesh ref={meshRef} style={{ pointerEvents: "pointer" }}>
       <planeGeometry args={[6.5, 12, 128, 128]} />
-      {/* 4. Use direct props instead of args array */}
       <shaderMaterial
         ref={materialRef}
         uniforms={uniforms}

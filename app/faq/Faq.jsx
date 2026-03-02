@@ -14,7 +14,6 @@ export default function Faq() {
   useEffect(() => {
     const mm = gsap.matchMedia();
 
-    // This code ONLY runs if the screen is wider than 768px
     mm.add("(min-width: 768px)", () => {
       ScrollTrigger.create({
         trigger: containerRef.current,
@@ -201,27 +200,26 @@ export default function Faq() {
       <div className="contain overflow-hidden">
         <div
           ref={containerRef}
-          /* Added a gap for mobile spacing between title and FAQs */
+          
           className="w-full h-full relative flex md:flex-row flex-col gap-12 md:gap-0 pt-12 md:pt-0"
         >
-          {/* LEFT: Title Column */}
+          
           <div
             ref={imageRef}
-            /* Changed to center the title on mobile, removed 'sticky' to prevent GSAP conflicts */
             className="w-full md:w-1/2 flex items-center justify-center md:items-start relative md:mt-36 py-8 md:py-0"
           >
-            {/* The Text - Adjusted font sizing for better scaling across devices */}
+            
             <div className="flex flex-col leading-none font-brok text-white text-[25vw] md:text-[15vw] lg:text-[12vw] z-10 text-center md:text-left">
               <h1>FAQ</h1>
             </div>
 
-            {/* Background Graphic - Centered on mobile, aligned correctly on desktop */}
+            
             <div className="absolute inset-0 flex items-center justify-center md:justify-end -z-10 w-full h-full opacity-80 right-0">
               <CrossComponent className="w-[80%] md:w-full h-auto" />
             </div>
           </div>
 
-          {/* RIGHT: The FAQ Column */}
+          
           <div className="w-full md:w-1/2 md:top-20 h-fit relative px-4 pb-16 md:pb-0">
             <div className="flex flex-col items-center gap-4">
               {s1.map((item, key) => (

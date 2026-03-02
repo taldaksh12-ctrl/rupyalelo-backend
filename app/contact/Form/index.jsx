@@ -13,7 +13,7 @@ const ContactForm = () => {
   });
   const [consent, setConsent] = useState(false);
   const [loader, setLoader] = useState(false);
-  const [status, setStatus] = useState(null); // null | 'success' | 'error'
+  const [status, setStatus] = useState(null); 
   const [errorMessage, setErrorMessage] = useState("");
   const [isFormValid, setIsFormValid] = useState(false);
 
@@ -51,17 +51,17 @@ const ContactForm = () => {
       const data = await res.json();
 
       if (res.ok && data.success) {
-        // ✅ Backend confirmed success
+        
         setStatus("success");
         setFormData({ name: "", phone: "", email: "", Message: "" });
         setConsent(false);
       } else {
-        // ❌ Backend returned an error (4xx / 5xx)
+        
         setStatus("error");
         setErrorMessage(data.error || "Something went wrong. Please try again.");
       }
     } catch {
-      // ❌ Network failure — couldn't reach the server at all
+      
       setStatus("error");
       setErrorMessage("Network error. Please check your connection and try again.");
     } finally {
@@ -74,7 +74,7 @@ const ContactForm = () => {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-center">
 
-          {/* IMAGE */}
+          
           <div className="md:col-span-6 order-1 md:order-2 flex justify-center">
             <div className="w-full max-w-[450px] lg:max-w-full">
               <Image
@@ -88,7 +88,7 @@ const ContactForm = () => {
             </div>
           </div>
 
-          {/* FORM */}
+          
           <div className="md:col-span-6 order-2 md:order-1">
             <h2 className="text-5xl sm:text-6xl lg:text-8xl font-brok mb-5 leading-none text-black">
               CONTACT US
@@ -171,7 +171,7 @@ const ContactForm = () => {
               </button>
             </form>
 
-            {/* Backend-driven feedback */}
+            
             {status === "success" && (
               <p className="mt-4 text-green-600 font-medium animate-bounce">
                 ✓ Success! We&apos;ll be in touch soon.

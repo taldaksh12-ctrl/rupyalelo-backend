@@ -6,7 +6,7 @@ export default function StarSvg({val = -8,fill="#fff",size=70}) {
     useEffect(() => {
       const interval = setInterval(() => {
         setRotate((prev) => (prev + val) % 20);
-      }, 150); // ~60fps
+      }, 150); 
       return () => clearInterval(interval);
     }, []);
   return (

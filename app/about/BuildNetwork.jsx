@@ -14,7 +14,7 @@ export default function BuildNetwork() {
   const numRefs = useRef([]);
   const lineRefs = useRef([]);
 
-  // Helper to reset refs on re-render
+  
   const setRef = (refsArray) => (el) => {
     if (el && !refsArray.current.includes(el)) refsArray.current.push(el);
   };
@@ -29,7 +29,7 @@ export default function BuildNetwork() {
   useEffect(() => {
     const mm = gsap.matchMedia();
 
-    // Default hidden states
+    
     gsap.set([titleRefs.current.slice(1), descRefs.current.slice(1), numRefs.current.slice(1)], { 
       yPercent: 100, 
       opacity: 0 
@@ -49,17 +49,17 @@ export default function BuildNetwork() {
 
         const animSettings = { duration: 0.5, ease: "power2.out", overwrite: "auto" };
 
-        // 1. Move Playhead (Top for Desktop, Left for Mobile)
+        
         gsap.to(playheadRef.current, {
           [isDesktop ? "top" : "left"]: positions[stepIndex],
           ...animSettings
         });
 
-        // 2. Text/Numbers Transition
+        
         steps.forEach((_, i) => {
-          let yDest = 100; // Default: below
-          if (i < stepIndex) yDest = -100; // Above
-          if (i === stepIndex) yDest = 0; // Active
+          let yDest = 100; 
+          if (i < stepIndex) yDest = -100; 
+          if (i === stepIndex) yDest = 0; 
 
           gsap.to([titleRefs.current[i], descRefs.current[i], numRefs.current[i]], {
             yPercent: yDest,
@@ -68,7 +68,7 @@ export default function BuildNetwork() {
           });
         });
 
-        // 3. Line Animations (Height for Desktop, Width for Mobile)
+        
         const activeLines = lineRefs.current.slice(0, (stepIndex + 1) * 10);
         const inactiveLines = lineRefs.current.slice((stepIndex + 1) * 10);
 
@@ -105,7 +105,7 @@ export default function BuildNetwork() {
   return (
     <section ref={containerRef} className="w-full h-screen bg-[#949b8e] flex flex-col md:flex-row overflow-hidden font-sans">
       
-      {/* TEXT COLUMN */}
+
       <div className="w-full md:w-[45%] h-[40%] md:h-full flex flex-col justify-center md:justify-between py-8 md:py-[12vh] px-8 md:pl-16 relative z-10">
         <div className="relative w-full h-[4rem] md:h-[12rem] overflow-hidden">
           {steps.map((step, i) => (
@@ -123,7 +123,6 @@ export default function BuildNetwork() {
         </div>
       </div>
 
-      {/* TRACK COLUMN (Vertical on Desktop, Horizontal on Mobile) */}
       <div className="w-full md:w-[10%] h-[60px] md:h-full relative px-8 md:py-[12vh] flex items-center justify-center">
         <div className="relative w-full h-full flex flex-row md:flex-col justify-between items-center">
           {Array.from({ length: 40 }).map((_, i) => (
@@ -135,7 +134,7 @@ export default function BuildNetwork() {
         </div>
       </div>
 
-      {/* NUMBERS COLUMN */}
+
       <div className="w-full md:w-[45%] h-[30%] md:h-full relative flex flex-row md:flex-col items-center justify-center md:justify-end md:pr-16">
         <span className="md:absolute top-[12vh] right-16 text-2xl md:text-6xl font-black text-[#1a1a1a] uppercase mr-4 md:mr-0">Step</span>
         <div className="relative w-[100px] md:w-[300px] h-[100px] md:h-[30vh] overflow-hidden">

@@ -14,7 +14,6 @@ export default function Footer() {
     <footer className="fotter w-full text-white py-15">
       <div className="w-full fotter px-6 md:px-16">
         <div className="">
-          {/* LOGO TEXT */}
           <div className="flex justify-center ">
             <div className=" font-brok leading-none tracking-tight px-4 sm:px-8 md:px-10 text-center md:text-right mx-auto">
               <h1
@@ -35,7 +34,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* DESCRIPTION */}
+      
           <p className="mt-10 text-center  text-base mb-10 md:text-lg leading-relaxed font-medium">
             Rupyalelo is a trusted digital lending platform designed to provide
             fast, transparent, and secure personal loans. With a paperless
@@ -44,10 +43,10 @@ export default function Footer() {
           </p>
         </div>
       </div>
-      {/* Main fotter Content */}
+  
       <div className="max-w-7xl mx-auto p-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Quick Links */}
+      
           <div
             className={`transition-all duration-1000 ease-out translate-y-0 `}
           >
@@ -98,7 +97,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Legal */}
+      
           <div
             className={`transition-all duration-1000 delay-200 ease-out translate-y-0`}
           >
@@ -152,7 +151,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Social Media Links */}
+      
           <div
             className={`transition-all duration-1000 delay-300 ease-out translate-y-0`}
           >
@@ -203,7 +202,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact Us */}
+      
           <div
             className={`transition-all duration-1000 delay-400 ease-out translate-y-0`}
           >
@@ -247,7 +246,7 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Copyright Section */}
+  
       <div className="fotter py-4 px-6">
         <p className=" text-sm text-center">
           Copyright RBI Registered NBFC Agrim Fincap Private Limited

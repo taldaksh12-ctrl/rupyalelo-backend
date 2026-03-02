@@ -3,13 +3,13 @@ import React, { useEffect, useRef, forwardRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-// Register the plugin
+
 gsap.registerPlugin(ScrollTrigger);
 
-// 1. Wrap InfoBuilder in forwardRef
+
 const InfoBuilder = forwardRef(({ text, description, headingText="text-3xl w-full", subtext="text-2xl", overall="border-t-2 border-t-white/40" }, ref) => {
   return (
-    // Attach the forwarded ref to the main div
+    
     <div
       ref={ref}
       className={`grid md:grid-cols-3 md:p-4 py-4 md:mb-10 mt-4 ${overall} text-white`}
@@ -28,16 +28,16 @@ const InfoBuilder = forwardRef(({ text, description, headingText="text-3xl w-ful
   );
 });
 
-// Set display name for debugging purposes (optional but good practice)
+
 InfoBuilder.displayName = "InfoBuilder";
 
 export default function InfoSection({ stories, headingText="text-3xl w-[80%] ", subtext="text-2xl", overall="border-t-2 border-t-white/40"  }) {
-  // Array to hold references to all our story elements
+  
   const storyRefs = useRef([]);
-  // Reset the array on each render so it doesn't duplicate
+  
   storyRefs.current = [];
 
-  // Helper function to push elements to our refs array
+  
   const addToRefs = (el) => {
     if (el && !storyRefs.current.includes(el)) {
       storyRefs.current.push(el);
@@ -95,7 +95,7 @@ export default function InfoSection({ stories, headingText="text-3xl w-[80%] ", 
       {stories.map((story, index) => (
         <InfoBuilder
           key={index}
-          ref={addToRefs} // Add this element to our refs array
+          ref={addToRefs} 
           text={story.text}
           description={story.description}
           subtext={subtext}

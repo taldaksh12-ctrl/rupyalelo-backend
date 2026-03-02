@@ -43,29 +43,3 @@ export default function AccordionCard({items, heading=''}) {
   )
 }
 
-
-// export function AccordionMultiple({items=[]}) {
-//   return (
-//     <Accordion
-//       type="multiple"
-//       className="max-w-lg"
-//       defaultValue={["notifications"]}
-//     >
-//       {items.map((item,key) => (
-//         <AccordionItem key={key} value={item.value}>
-//           <AccordionTrigger>{item.trigger}</AccordionTrigger>
-//           <AccordionContent>{
-//             item.content.map((faq, faqIdx) => (
-//               <ContentAccordion 
-//                 key={faqIdx} 
-//                 index={faqIdx + 1} 
-//                 que={faq.que} 
-//                 ans={faq.ans} 
-//               />
-//             ))
-//           }</AccordionContent>
-//         </AccordionItem>
-//       ))}
-//     </Accordion>
-//   )
-// }

@@ -5,7 +5,7 @@ import CurrencyView from "./CurrencyView";
 import { useScreenSize } from "@/app/hooks/useScreenSize";
 import MobileBanner from "../components/svgComponents/MobileBanner";
 import DesktopBanner from "../components/svgComponents/DesktopBanner";
-// import Currency from './models/Currency'
+
 export default function Hero() {
   const screenSize = useScreenSize();
 

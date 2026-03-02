@@ -21,7 +21,7 @@ function Join({ position = "", text = "JOIN", link="" }) {
           hover:bg-[#111] hover:border-white/30 active:scale-95 cursor-pointer
         ">
           
-          {/* Top Right Icon Container */}
+
           <div className="w-full flex justify-end">
             <div className="
               border border-white/40 rounded-full flex items-center justify-center 
@@ -33,7 +33,6 @@ function Join({ position = "", text = "JOIN", link="" }) {
             </div>
           </div>
 
-          {/* Bottom Left Text */}
           <div className="w-full text-left">
             <span className="
               block font-normal tracking-tighter font-brok leading-[0.7] uppercase

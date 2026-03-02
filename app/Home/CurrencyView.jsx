@@ -2,8 +2,6 @@
 
 import { useEffect, useRef } from 'react'
 
-// Detect Safari 13+ with HEVC alpha support
-// Must run client-side only (accesses window/navigator)
 function supportsHEVCAlpha() {
   if (typeof window === 'undefined') return false
   const ua = window.navigator.userAgent.toLowerCase()
@@ -22,12 +20,12 @@ function TransparentVideo({ webm, mov, className }) {
 
   useEffect(() => {
     if (!videoRef.current) return
-    // Set src via JS so the browser never tries the wrong format
+  
     videoRef.current.src = supportsHEVCAlpha() ? mov : webm
-    // Manually trigger play after src is set (needed in some Safari versions)
+  
     videoRef.current.load()
     videoRef.current.play().catch(() => {
-      // Autoplay was blocked — silently ignore (requires user gesture)
+    
     })
   }, [mov, webm])
 
@@ -41,7 +39,7 @@ function TransparentVideo({ webm, mov, className }) {
       preload="auto"
       disablePictureInPicture
       className={className}
-      // Transparent background in all browsers
+      
       style={{ background: 'transparent' }}
     />
   )
@@ -51,14 +49,14 @@ function CurrencyView({ className }) {
   return (
     <div className={`${className} absolute`}>
 
-      {/* Front Video */}
+     
       <TransparentVideo
         mov="/currency.mov"
         webm="/currency.webm"
         className="absolute outline-none"
       />
 
-      {/* Background Video */}
+
       <TransparentVideo
         mov="/currencyFull.mov"
         webm="/currencyFull.webm"

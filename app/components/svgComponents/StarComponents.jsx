@@ -6,7 +6,7 @@ export default function StarComponents({val = -8}) {
   useEffect(() => {
     const interval = setInterval(() => {
       setRotate((prev) => (prev + val) % 20);
-    }, 150); // ~60fps
+    }, 150);
     return () => clearInterval(interval);
   }, []);
   return (

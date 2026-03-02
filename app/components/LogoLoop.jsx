@@ -361,13 +361,13 @@ export const LogoLoop = memo(
             <BrushStroke
               className={cx(
                 "bg-cover",
-                // 1. Animation properties
+                
                 "transition-all duration-300 ease-out",
-                // 2. Initial State: Background is at the right, 0 width
+                
                 "bg-right bg-[length:0%_100%] opacity-0 invisible",
-                // 3. Hover State: Triggered by the parent group
+                
                 "group-hover/item:bg-[length:100%_100%] group-hover/item:opacity-100 group-hover/item:visible",
-                // 4. Positioning
+                
                 "absolute bottom-2 -right-5 w-auto p-4 z-50",
                 scaleOnHover &&
                   "transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
@@ -380,9 +380,9 @@ export const LogoLoop = memo(
   className={cx(
     "absolute top-0 -left-5 p-4 z-50 bg-cover",
     "opacity-0 invisible transition-all duration-500 ease-out",
-    // 1. Set background to start at 0 width on the right
+    
     "bg-right bg-no-repeat", 
-    // 2. On group hover: fade in, make visible, and expand background to 100%
+    
     "group-hover/item:opacity-100 group-hover/item:visible ",
     scaleOnHover && "transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]"
   )}

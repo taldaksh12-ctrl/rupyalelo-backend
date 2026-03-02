@@ -2,12 +2,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
-/* ─────────────────────────────────────────────
-   OfficeLocation — replaces the iframe map with
-   a GSAP-powered, mouse-reactive location section
-   Brand: #2563EB blue, white text, font-brok display
-───────────────────────────────────────────────*/
-
 const OFFICES = [
   {
     id: "registered",
@@ -33,7 +27,7 @@ const OFFICES = [
   },
 ];
 
-/* Small animated SVG map pin */
+
 function MapPin({ active }) {
   return (
     <svg
@@ -71,7 +65,7 @@ export default function OfficeLocation() {
   const [gsapLoaded, setGsapLoaded] = useState(false);
   const [revealed, setRevealed] = useState(false);
 
-  /* ── Load GSAP from CDN ── */
+
   useEffect(() => {
     const existing = document.getElementById("gsap-cdn");
     if (existing) { setGsapLoaded(true); return; }
@@ -82,7 +76,6 @@ export default function OfficeLocation() {
     document.head.appendChild(script);
   }, []);
 
-  /* ── GSAP entrance animations ── */
   useEffect(() => {
     if (!gsapLoaded || !window.gsap) return;
     const gsap = window.gsap;
@@ -92,7 +85,7 @@ export default function OfficeLocation() {
         if (entry.isIntersecting && !revealed) {
           setRevealed(true);
 
-          // Title word-by-word reveal
+         
           if (titleRef.current) {
             const words = titleRef.current.querySelectorAll(".word");
             gsap.fromTo(
@@ -106,7 +99,6 @@ export default function OfficeLocation() {
             );
           }
 
-          // Cards slide up
           cardsRef.current.forEach((card, i) => {
             if (!card) return;
             gsap.fromTo(
@@ -123,7 +115,7 @@ export default function OfficeLocation() {
     return () => observer.disconnect();
   }, [gsapLoaded]);
 
-  /* ── Mouse-tracking orb ── */
+
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -152,7 +144,7 @@ export default function OfficeLocation() {
     };
   }, []);
 
-  /* ── Card tilt on mouse move ── */
+
   const handleCardMouseMove = (e, idx) => {
     const card = cardsRef.current[idx];
     if (!card || !window.gsap) return;
@@ -177,7 +169,6 @@ export default function OfficeLocation() {
     });
   };
 
-  /* ── Pin bounce on office switch ── */
   const switchOffice = (idx) => {
     if (idx === activeOffice) return;
     setActiveOffice(idx);
@@ -233,7 +224,7 @@ export default function OfficeLocation() {
         .contact-link:hover { color: #ffffff !important; letter-spacing: 0.5px; }
       `}</style>
 
-      {/* ── Mouse-following glow orb ── */}
+      
       <div
         ref={orbRef}
         style={{
@@ -250,7 +241,7 @@ export default function OfficeLocation() {
         }}
       />
 
-      {/* ── Subtle dot grid ── */}
+      
       <div
         ref={gridRef}
         style={{
@@ -262,7 +253,7 @@ export default function OfficeLocation() {
         }}
       />
 
-      {/* ── Diagonal accent lines ── */}
+      
       <svg
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", zIndex: 0, opacity: 0.07 }}
         preserveAspectRatio="none"
@@ -275,7 +266,7 @@ export default function OfficeLocation() {
 
       <div className="container mx-auto px-4 max-w-6xl relative" style={{ zIndex: 1 }}>
 
-        {/* ── Eyebrow ── */}
+        
         <div className="flex items-center justify-center gap-4 mb-6">
           <div style={{ width: 48, height: 1, background: "rgba(255,255,255,0.4)" }} />
           <span style={{ fontFamily: "inherit", fontSize: 11, letterSpacing: "3px", color: "rgba(255,255,255,0.6)", textTransform: "uppercase" }}>
@@ -284,7 +275,7 @@ export default function OfficeLocation() {
           <div style={{ width: 48, height: 1, background: "rgba(255,255,255,0.4)" }} />
         </div>
 
-        {/* ── Main title with word reveal ── */}
+        
         <h1
           ref={titleRef}
           className="font-brok text-center mb-12"
@@ -312,7 +303,7 @@ export default function OfficeLocation() {
           ))}
         </h1>
 
-        {/* ── Office toggle tabs ── */}
+        
         <div className="flex justify-center gap-3 mb-10">
           {OFFICES.map((o, i) => (
             <button
@@ -336,10 +327,10 @@ export default function OfficeLocation() {
           ))}
         </div>
 
-        {/* ── Cards grid ── */}
+        
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-          {/* LEFT — Animated pin card with map background */}
+          
           <div
             ref={(el) => (cardsRef.current[0] = el)}
             className="loc-card"
@@ -359,7 +350,7 @@ export default function OfficeLocation() {
               opacity: 0,
             }}
           >
-            {/* ── SVG Map Background ── */}
+            
             <svg
               viewBox="0 0 400 340"
               preserveAspectRatio="xMidYMid slice"
@@ -370,12 +361,12 @@ export default function OfficeLocation() {
               }}
             >
               <defs>
-                {/* Card background gradient */}
+                
                 <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#1d4ed8" stopOpacity="1" />
                   <stop offset="100%" stopColor="#1e3a8a" stopOpacity="1" />
                 </linearGradient>
-                {/* Route dash animation */}
+                
                 <style>{`
                   @keyframes routeDash {
                     from { stroke-dashoffset: 300; }
@@ -410,11 +401,11 @@ export default function OfficeLocation() {
                 </radialGradient>
               </defs>
 
-              {/* Base fill */}
+              
               <rect width="400" height="340" fill="url(#cardBg)" />
 
-              {/* ── City blocks / building footprints ── */}
-              {/* Top-left cluster */}
+              
+              
               <rect x="20" y="18" width="52" height="34" rx="3" fill="rgba(255,255,255,0.05)" />
               <rect x="24" y="22" width="22" height="14" rx="2" fill="rgba(255,255,255,0.07)" />
               <rect x="50" y="22" width="18" height="14" rx="2" fill="rgba(255,255,255,0.06)" />
@@ -424,7 +415,7 @@ export default function OfficeLocation() {
               <rect x="24" y="63" width="20" height="10" rx="2" fill="rgba(255,255,255,0.07)" />
               <rect x="48" y="63" width="20" height="10" rx="2" fill="rgba(255,255,255,0.05)" />
 
-              {/* Top-right cluster */}
+              
               <rect x="300" y="15" width="80" height="42" rx="3" fill="rgba(255,255,255,0.05)" />
               <rect x="304" y="19" width="34" height="16" rx="2" fill="rgba(255,255,255,0.07)" />
               <rect x="342" y="19" width="34" height="16" rx="2" fill="rgba(255,255,255,0.06)" />
@@ -434,7 +425,7 @@ export default function OfficeLocation() {
               <rect x="314" y="69" width="24" height="12" rx="2" fill="rgba(255,255,255,0.07)" />
               <rect x="342" y="69" width="24" height="12" rx="2" fill="rgba(255,255,255,0.05)" />
 
-              {/* Bottom-left cluster */}
+              
               <rect x="15" y="240" width="70" height="50" rx="3" fill="rgba(255,255,255,0.04)" />
               <rect x="19" y="244" width="28" height="18" rx="2" fill="rgba(255,255,255,0.07)" />
               <rect x="51" y="244" width="30" height="18" rx="2" fill="rgba(255,255,255,0.06)" />
@@ -444,7 +435,7 @@ export default function OfficeLocation() {
               <rect x="24" y="302" width="22" height="14" rx="2" fill="rgba(255,255,255,0.06)" />
               <rect x="50" y="302" width="21" height="14" rx="2" fill="rgba(255,255,255,0.05)" />
 
-              {/* Bottom-right cluster */}
+              
               <rect x="305" y="245" width="75" height="45" rx="3" fill="rgba(255,255,255,0.04)" />
               <rect x="309" y="249" width="30" height="16" rx="2" fill="rgba(255,255,255,0.07)" />
               <rect x="343" y="249" width="33" height="16" rx="2" fill="rgba(255,255,255,0.06)" />
@@ -454,32 +445,32 @@ export default function OfficeLocation() {
               <rect x="312" y="302" width="28" height="14" rx="2" fill="rgba(255,255,255,0.06)" />
               <rect x="344" y="302" width="32" height="14" rx="2" fill="rgba(255,255,255,0.05)" />
 
-              {/* Mid-left strip */}
+              
               <rect x="18" y="135" width="56" height="60" rx="3" fill="rgba(255,255,255,0.04)" />
               <rect x="22" y="139" width="22" height="20" rx="2" fill="rgba(255,255,255,0.06)" />
               <rect x="48" y="139" width="22" height="20" rx="2" fill="rgba(255,255,255,0.05)" />
               <rect x="22" y="163" width="48" height="28" rx="2" fill="rgba(255,255,255,0.04)" />
 
-              {/* Mid-right strip */}
+              
               <rect x="325" y="138" width="58" height="58" rx="3" fill="rgba(255,255,255,0.04)" />
               <rect x="329" y="142" width="22" height="20" rx="2" fill="rgba(255,255,255,0.06)" />
               <rect x="355" y="142" width="24" height="20" rx="2" fill="rgba(255,255,255,0.05)" />
               <rect x="329" y="166" width="50" height="26" rx="2" fill="rgba(255,255,255,0.04)" />
 
-              {/* ── Main road grid ── */}
-              {/* Horizontal major roads */}
+              
+              
               <rect x="0" y="98" width="400" height="10" rx="0" fill="rgba(255,255,255,0.1)" />
               <rect x="0" y="225" width="400" height="10" rx="0" fill="rgba(255,255,255,0.1)" />
-              {/* Horizontal minor roads */}
+              
               <rect x="0" y="56" width="90" height="5" fill="rgba(255,255,255,0.06)" />
               <rect x="310" y="56" width="90" height="5" fill="rgba(255,255,255,0.06)" />
               <rect x="0" y="270" width="90" height="5" fill="rgba(255,255,255,0.06)" />
               <rect x="310" y="270" width="90" height="5" fill="rgba(255,255,255,0.06)" />
 
-              {/* Vertical major roads */}
+              
               <rect x="92" y="0" width="10" height="340" rx="0" fill="rgba(255,255,255,0.1)" />
               <rect x="298" y="0" width="10" height="340" rx="0" fill="rgba(255,255,255,0.1)" />
-              {/* Vertical minor roads */}
+              
               <rect x="170" y="0" width="5" height="92" fill="rgba(255,255,255,0.06)" />
               <rect x="220" y="0" width="5" height="92" fill="rgba(255,255,255,0.06)" />
               <rect x="170" y="110" width="5" height="108" fill="rgba(255,255,255,0.06)" />
@@ -487,7 +478,7 @@ export default function OfficeLocation() {
               <rect x="170" y="238" width="5" height="102" fill="rgba(255,255,255,0.06)" />
               <rect x="220" y="238" width="5" height="102" fill="rgba(255,255,255,0.06)" />
 
-              {/* Road center dashes (white dashes on major roads) */}
+              
               {[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].map(i => (
                 <rect key={`hd-${i}`} x={i * 22} y="102.5" width="12" height="2" rx="1" fill="rgba(255,255,255,0.18)" />
               ))}
@@ -501,8 +492,8 @@ export default function OfficeLocation() {
                 <rect key={`vd2-${i}`} x="302.5" y={i * 22} width="2" height="12" rx="1" fill="rgba(255,255,255,0.18)" />
               ))}
 
-              {/* ── Highlighted route path (animated) ── */}
-              {/* Route: from bottom-left corner → along road → to center pin */}
+              
+              
               <path
                 d="M 20 300 L 20 230 L 97 230 L 97 170 L 200 170"
                 fill="none"
@@ -523,11 +514,11 @@ export default function OfficeLocation() {
                 filter="url(#streetGlow)"
               />
 
-              {/* Route start dot */}
+              
               <circle cx="20" cy="300" r="5" fill="rgba(255,255,255,0.5)" />
               <circle cx="20" cy="300" r="3" fill="white" />
 
-              {/* Intersection dots (road nodes) */}
+              
               {[
                 [97, 103], [97, 230], [303, 103], [303, 230],
                 [97, 170], [200, 103], [200, 230],
@@ -535,11 +526,11 @@ export default function OfficeLocation() {
                 <circle key={i} cx={x} cy={y} r="3.5" fill="rgba(255,255,255,0.2)" />
               ))}
 
-              {/* ── Central pin glow halo ── */}
+              
               <circle cx="200" cy="170" r="55" fill="url(#pinGlow)" />
             </svg>
 
-            {/* ── Pin with rings (sits above SVG) ── */}
+            
             <div style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", gap: 20, padding: "36px 36px 32px" }}>
               <div style={{ position: "relative", width: 80, height: 100, display: "flex", alignItems: "center", justifyContent: "center" }}>
                 {[0, 1, 2].map((i) => (
@@ -566,7 +557,7 @@ export default function OfficeLocation() {
                 </div>
               </div>
 
-              {/* Coords */}
+              
               <div style={{ textAlign: "center" }}>
                 <p className="font-brok" style={{ fontSize: 22, color: "#fff", marginBottom: 6, letterSpacing: "1px" }}>
                   {office.city}
@@ -576,7 +567,7 @@ export default function OfficeLocation() {
                 </p>
               </div>
 
-              {/* Get Directions CTA */}
+              
               <Link
                 href={office.mapUrl}
                 target="_blank"
@@ -603,7 +594,7 @@ export default function OfficeLocation() {
             </div>
           </div>
 
-          {/* RIGHT — Office details card */}
+          
           <div
             ref={(el) => (cardsRef.current[1] = el)}
             className="loc-card"
@@ -622,7 +613,7 @@ export default function OfficeLocation() {
               opacity: 0,
             }}
           >
-            {/* Label */}
+            
             <div style={{ marginBottom: 24 }}>
               <span style={{
                 fontFamily: "inherit", fontSize: 11, letterSpacing: "3px",
@@ -632,7 +623,7 @@ export default function OfficeLocation() {
               </span>
             </div>
 
-            {/* Address */}
+            
             <div style={{ flex: 1 }}>
               <p
                 className="font-brok"
@@ -648,10 +639,10 @@ export default function OfficeLocation() {
               </p>
             </div>
 
-            {/* Divider */}
+            
             <div style={{ height: 1, background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)", margin: "20px 0" }} />
 
-            {/* Contact details */}
+            
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               {[
                 { icon: "✉", label: "Email", val: office.email, href: `mailto:${office.email}` },
@@ -675,7 +666,7 @@ export default function OfficeLocation() {
               ))}
             </div>
 
-            {/* Bottom accent */}
+            
             <div style={{
               marginTop: 28,
               padding: "14px 18px",
@@ -692,7 +683,7 @@ export default function OfficeLocation() {
           </div>
         </div>
 
-        {/* ── Bottom note ── */}
+        
         <p
           style={{
             textAlign: "center",

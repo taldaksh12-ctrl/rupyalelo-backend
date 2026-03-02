@@ -55,7 +55,7 @@ export default function Slim({ children, scrub = 1 }) {
       <div
         ref={boxRef}
         className=" h-fit w-fit flex items-center justify-center"
-        style={{ transform: "scaleX(0.3)" }} // Initial state
+        style={{ transform: "scaleX(0.3)" }} 
       >
         {children}
       </div>

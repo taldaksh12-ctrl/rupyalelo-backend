@@ -19,12 +19,12 @@ export default function ParallelRight({
   useEffect(() => {
     if (!containerRef.current) return;
 
-    // 1. Initialize GSAP matchMedia
+    
     let mm = gsap.matchMedia();
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // 2. Only run if the screen is 1024px or wider
+        
         mm.add("(min-width: 1024px)", () => {
           if (entry.isIntersecting && !hasInitialized.current) {
             hasInitialized.current = true;
@@ -49,7 +49,7 @@ export default function ParallelRight({
 
     return () => {
       observer.disconnect();
-      mm.revert(); // 3. Clean up GSAP memory and triggers
+      mm.revert(); 
     };
   }, []);
 

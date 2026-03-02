@@ -29,7 +29,7 @@ const fragmentShader = `
 export default function MeshImpl1({
   image,
   progressRef,
-  scrollTransition, // Expected: { start: [x,y], end: [x,y] }
+  scrollTransition, 
   baseCurve = 5.0,
   cardWidth = 5,
   cardHeight = 9,
@@ -56,14 +56,14 @@ export default function MeshImpl1({
     const p = progressRef.current.value;
     const { start, end } = scrollTransition;
 
-    // Linear Interpolation for X and Y based on progress (0 to 1)
+    
     const targetX = start[0] + (end[0] - start[0]) * p;
     const targetY = start[1] + (end[1] - start[1]) * p;
 
-    // Maintain curve logic
+    
     const currentCurve = baseCurve - p * (baseCurve - 2.0);
 
-    // Mouse drift calculation
+    
     const mX = ((state.pointer.x * viewport.width) / 2) * followStrength;
     const mY = ((state.pointer.y * viewport.height) / 2) * followStrength;
 

@@ -1,5 +1,5 @@
-// Component created by Dominik Koch
-// https://x.com/dominikkoch
+
+
 
 import { useMemo, useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useTransform, animate } from 'motion/react';

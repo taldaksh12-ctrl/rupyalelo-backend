@@ -4,10 +4,10 @@ import React, { useEffect, useRef } from "react";
 
 const SvgComponentAnimation = ({
   children,
-  maxStretch = 0.2,        // 0.3 = 30% maximum extra height
-  proximityRadius = 400,  // Distance (px) where stretching starts
+  maxStretch = 0.2,        
+  proximityRadius = 400,  
   svgSelector = "svg",
-  smoothing = 0.08,       // How "heavy" or "light" the animation feels
+  smoothing = 0.08,       
   className = "",
 }) => {
   const wrapperRef = useRef(null);
@@ -29,7 +29,7 @@ const SvgComponentAnimation = ({
     pathDataRef.current = Array.from(paths).map((path) => {
       const baseScale = parseFloat(path.getAttribute("data-scale-y")) || 1;
       
-      // Ensure they anchor at the top to stretch ONLY downwards
+      
       path.style.transformOrigin = "top"; 
       
       return { path, baseScale, currentScale: baseScale };
@@ -43,7 +43,7 @@ const SvgComponentAnimation = ({
       pathDataRef.current.forEach((item) => {
         const { path, baseScale } = item;
         
-        // If mouse is off-screen, target is just the base scale
+        
         let targetScale = baseScale;
 
         if (currentMouseX !== -Infinity) {
@@ -51,14 +51,14 @@ const SvgComponentAnimation = ({
           const centerX = rect.left + rect.width / 2;
           const distanceX = Math.abs(currentMouseX - centerX);
           
-          // Normalized proximity (0.0 to 1.0)
+          
           const proximity = Math.max(0, 1 - distanceX / proximityRadius);
 
-          // Logic: Natural Scale (1.0) + (30% * how close we are)
+          
           targetScale = baseScale + (maxStretch * proximity);
         }
 
-        // Interpolation for that "buttery" smooth feel
+        
         item.currentScale += (targetScale - item.currentScale) * smoothing;
 
         path.style.transform = `scaleY(${item.currentScale})`;
@@ -72,7 +72,7 @@ const SvgComponentAnimation = ({
     };
 
     const handleMouseLeave = () => {
-      mouseXRef.current = -Infinity; // Triggers reset to base scale
+      mouseXRef.current = -Infinity; 
     };
 
     const intersectionObserver = new IntersectionObserver(

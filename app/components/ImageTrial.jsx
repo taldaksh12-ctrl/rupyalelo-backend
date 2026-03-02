@@ -21,17 +21,17 @@ function getMouseDistance(p1, p2) {
   return Math.hypot(p1.x - p2.x, p1.y - p2.y);
 }
 
-// Safari fix: force GPU compositing by initialising with a
-// tiny non-zero transform instead of bare opacity:0.
-// Without this Safari never promotes the element to its own
-// compositing layer and GSAP x/y transforms are ignored.
+
+
+
+
 function safariGpuInit(el) {
   gsap.set(el, {
     opacity: 0,
     x: 0,
     y: 0,
     scale: 1,
-    // translateZ(0) forces layer promotion on Safari
+    
     force3D: true,
   });
 }
@@ -56,7 +56,7 @@ class ImageItem {
   }
 }
 
-// Shared base class — handles event wiring and the render loop
+
 class ImageTrailBase {
   constructor(container) {
     this.container = container;
@@ -80,7 +80,7 @@ class ImageTrailBase {
     };
 
     container.addEventListener('mousemove', move);
-    // passive:false lets us call preventDefault on touchmove if needed
+    
     container.addEventListener('touchmove', move, { passive: false });
 
     const initRender = ev => {
@@ -120,11 +120,11 @@ class ImageTrailBase {
     if (this.activeImagesCount === 0) this.isIdle = true;
   }
 
-  // Safari fix: apply both filter and -webkit-filter
+  
   setFilter(target, filterStr) {
     gsap.set(target, {
       filter: filterStr,
-      webkitFilter: filterStr,   // <-- Safari prefix required
+      webkitFilter: filterStr,   
     });
   }
 
@@ -288,7 +288,7 @@ class ImageTrailVariant5 extends ImageTrailBase {
 class ImageTrailVariant6 extends ImageTrailBase {
   constructor(container) {
     super(container);
-    // Override lerp factor
+    
     this._lerpFactor = 0.3;
   }
 
@@ -349,13 +349,13 @@ const variantMap = {
 export default function ImageTrail({ items = [], variant = 1, children, className }) {
   const containerRef = useRef(null);
 
-  // Detect touch/mobile — disable trail entirely on touch devices
+  
   const isTouchDevice =
     typeof window !== 'undefined' &&
     ('ontouchstart' in window || navigator.maxTouchPoints > 0);
 
   useEffect(() => {
-    // Don't initialise on mobile — trail is cursor-based only
+    
     if (isTouchDevice) return;
     if (!containerRef.current) return;
 
@@ -370,23 +370,23 @@ export default function ImageTrail({ items = [], variant = 1, children, classNam
     >
       {children}
 
-      {/* Hide image trail nodes entirely on mobile — saves DOM + avoids ghost images */}
+      
       {!isTouchDevice && items.map((url, i) => (
         <div
           key={i}
           className="content__img w-[190px] aspect-[1.1] rounded-[15px] absolute top-0 left-0 overflow-hidden"
-          // Safari fix: translate3d(0,0,0) on the wrapper forces GPU layer
-          // promotion so GSAP opacity/transform changes are actually painted
+          
+          
           style={{ transform: 'translate3d(0,0,0)', opacity: 0 }}
         >
           <div
             className="content__img-inner bg-center bg-cover w-[calc(100%+20px)] h-[calc(100%+20px)] absolute top-[-10px] left-[-10px]"
-            // Safari fix: translate3d on the inner too — prevents sub-pixel
-            // rendering artefacts on backgroundImage compositing
+            
+            
             style={{
               backgroundImage: `url(${url})`,
               transform: 'translate3d(0,0,0)',
-              WebkitTransform: 'translate3d(0,0,0)',  // Safari prefix
+              WebkitTransform: 'translate3d(0,0,0)',  
             }}
           />
         </div>

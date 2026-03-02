@@ -34,7 +34,6 @@ export default function FloatingNavbar() {
 
   return (
     <>
-      {/* Desktop Navigation - Floating Bottom Center */}
       <nav
         className={`hidden md:flex font-sans fixed left-1/2 transform -translate-x-1/2 z-50 transition-all duration-500 ${
           scrolled ? "bottom-10" : "bottom-8"
@@ -86,7 +85,6 @@ export default function FloatingNavbar() {
         />
       </nav>
 
-      {/* Mobile Navigation - Bottom Floating Bar */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50">
         <div className="relative w-full">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />

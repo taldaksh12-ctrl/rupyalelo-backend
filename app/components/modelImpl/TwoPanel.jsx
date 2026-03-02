@@ -19,7 +19,7 @@ export default function TwoPanel({ image }) {
   const containerRef = useRef();
   const scrollProgress = useRef({ value: 0 });
 
-  // Define the start and end coordinates
+  
   const transitionData = {
     start: [0, -15],
     end: [10, 17],
