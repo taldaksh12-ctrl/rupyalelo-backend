@@ -15,6 +15,7 @@ import {
   riskManagementPolicy,
   interestRatePolicy,
   digitalLendingPolicy,
+  recoveryPolicy,
 } from "./fairPractice";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -124,6 +125,12 @@ export default function Page() {
             heading1={"Interest Rate"}
           />
           <ParallelRight heading1="Digital" stories={digitalLendingPolicy} />
+
+          <ParalledLeft
+            color="two text-white"
+            stories={recoveryPolicy}
+            heading1={"Recovery"}
+          />
       </main>
     </ReactLenis>
   );

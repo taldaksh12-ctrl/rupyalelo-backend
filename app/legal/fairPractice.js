@@ -842,3 +842,71 @@ export const digitalLendingPolicy = [
     description: `This Policy shall be reviewed annually or sooner in response to changes in RBI digital-lending guidelines, cybersecurity notifications, technology developments or operational updates. Any revision shall require approval of the Board of Directors and shall be communicated across all operational and digital channels.`,
   },
 ];
+
+export const recoveryPolicy = [
+  {
+    text:"PREAMBLE",
+    description:`Agrim Fincap Private Limited ("hereinafter referred as “the Company”), incorporated with Ministry of Corporate Affairs on April 17, 1995 under Companies Act, 1956, having Company identification number U74899DL1995PTC067419 and registered as Non-Banking Financial Company (NBFC), – Investment and Credit Company (NBFC-ICC). The Company is categorised under the Base Layer as a Non - Deposit Taking, Non- Systemically Important NBFC having registration No. B-14.02333. \n
+    Reserve Bank of India has issued master directions on November 28, 2025, Reserve Bank of India (Non-Banking Financial Companies – Responsible Business Conduct) Directions, 2025, Circular RBI/DOR/2025-26/362 DOR.MCS.REC.No.281/01-01-039/2025-26 dated November 28, 2025 (“Directions”), or any successions thereof. \n
+    Accordingly, Agrim Fincap Private Limited (the Company) has put in place this document. This Code of Conduct for Recovery Agents is based on RBI guidelines on Fair Practice Code for NBFCs.
+    \n The Code reflects the Company’s commitment to the highest standards of good corporate governance, ethical conduct, transparency, fairness and accountability in all its lending and recovery activities. This Code shall be binding on the Company, its directors, officers, employees, agents, service providers and all persons acting for and on behalf of the Company. \n
+     The Company is engaged exclusively in digital lending activities, wherein sourcing, processing, sanction, documentation, disbursement, and recovery of loans are conducted primarily through digital platforms and electronic modes in compliance with applicable regulatory guidelines.
+`
+  },{
+    text:"APPLICABILITY",
+    description:`
+This code will apply to all persons involved in collection/recovery of any loan or other financial product of the company. This code is applicable to all its employees engaged in any collection/ recovery of loan on behalf of the company. \n
+Any employee/collection agent of the company found to be violating this code may be terminated permanently. Failure to comply with this requirement may result in severe actions as agreed between the company and the collection agent as per agreement entered.\n
+The Collection-Recovery Agents engaged by the company must adhere to the below mentioned guidelines in the course of performing their duty as a Collection-Recovery Agent. \n
+This Policy shall apply to all loan accounts of the Company where any instalment or repayment falls due on or after 01st December, 2025. All loans due on and from the effective date of this Policy shall be governed by the provisions contained herein, irrespective of the date of sanction or disbursement of such loan.
+`
+  },{
+    text:"TRAINING",
+    description:`The company conducts once in every week, a training program for all its Collection-Recovery Agents.`
+  },{
+    text:"CODE OF CONDUCT OF RECOVERY AGENTS",
+    description:`The agents are strictly prohibited from engaging in any harsh methods towards recovery.\n
+    Without limiting the general application of the foregoing, following practices shall be deemed as harsh: \n
+    (1) Use of threatening or abusive language\n
+(2) Persistently calling the borrower and/ or calling the borrower before 9:00 a.m. and after 6:00 p.m. \n
+(3) Harassing relatives, friends, or co-workers of the borrower \n
+(4) Publishing the name of borrowers\n
+(5) Use or threat of use of violence or other similar means to harm the borrower or borrower’s family/ assets/ reputation\n
+(6) Misleading the borrower about the extent of the debt or the consequences of non-repayment.\n
+The Company may send 2 reminders to the Borrower, first by way of an SMS in their registered Mobile Number with the Company at the time of sanctioning Loan or updated Mobile Numbers as may be intimated to the Company by the borrower and second and final reminder atleast five days before the due date to repay the loan (Principal, interest, penal charges (if any) or any other charges as may be disclosed in the sanction letter).\n
+Upon the occurrence of an Event of Default, the Company may, either directly or through its officers, employees, or authorized agents, use the contact details and reference details provided by the Borrower to communicate with the Borrower and, where appropriate, their family members, for the limited purpose of conveying relevant information pertaining to the Loan and ascertaining the Borrower’s intention and current position regarding repayment. Any such communication or visit shall be conducted in a civilized and lawful manner, without harassment, intimidation, coercion, physical or verbal abuse (including through mobile or social media), or the use of threatening remarks. No anonymous calls shall be made, and all communications shall be made only between 08:00 A.M. and 07:00 P.M.\n
+In the event the Borrower fails to respond to repeated communication attempts, the Company may contact the references provided by the Borrower for the purpose of obtaining updated contact information or facilitating communication with the Borrower.
+\n Recovery shall ordinarily be conducted at a mutually agreed designated/central designated place between the Borrower and the NBFC; the nature of onboarding is entirely digital hence the date of repayment will be classified as the designated place. However, in the event that the repayment remain unpaid and a period of 30 days has elapsed from the due date of the unpaid instalment, the recovery agent shall be permitted to visit the Borrower at their place of residence or place of work for the purpose of recovery. \n
+`
+  },{
+    text:"VERIFICATION",
+    description:`The company carry out verification of the antecedents of its employees/ Recovery Agents periodically, which shall include police verification.
+`
+  },{
+    text:"THE DOCUMENTS TO BE CARRIED BY RECOVERY AGENTS",
+    description:`The company in order to ensure the safety of its customer/ borrowers has issued identity cards to its recovery agents and they are strictly instructed to carry notice and appropriate authorization in order to initiate the process of recovery. \n
+    Further, in case the recovery agency is changed by the NBFC during the recovery process, in addition to the company notifying the borrower of the change, the new agent shall carry the notice and the authorisation letter along with his/her identity card. \n
+    The up-to-date details of the recovery agents engaged by the company is also be hosted on the company website, if any.`
+  },{
+    text:"GENERAL",
+    description:`The company shall refrain from interference in the affairs of the borrower except for the purposes provided in the terms and conditions of the loan agreement (unless information, not earlier disclosed by the borrower, has been noticed). \n
+    The company has also put in place a Grievance cell which the borrowers can contact through mail at care@agrimfincap.com to report any inappropriate behavior of the recovery agents.
+    `
+  },{
+    text:"EARLY IDENTIFICATION AND REPORTING OF STRESS (SMA CLASSIFICATION)",
+    description:`The Company shall recognise incipient stress in loan accounts immediately upon default by classifying such accounts as Special Mention Accounts (SMA), based on the number of days the principal, interest, or any other amount remains overdue.\n
+    For the purpose of this Policy, an amount shall be treated as “overdue” if it is not paid on the due date fixed by the Company.
+\n The SMA classification shall be as follows:\n
+SMA Sub-Categories\t Basis for Classification (Principal/Interest/Any Other Amount Overdue)\n
+SMA-0 \t\t Up to 30 days \n
+SMA-1 \t\t More than 30 days and up to 60 days \n
+SMA-2 \t\t More than 60 days and up to 90 days \n
+The classification of borrower accounts under SMA categories shall be carried out as part of the Company’s internal monitoring mechanism for early identification of financial stress and shall form the basis for initiating appropriate remedial measures, including borrower communication, repayment follow-up, and recovery actions in accordance with this Policy and applicable law.
+
+`
+  },{
+    text:"RESPONSIBILITY OF THE BOARD",
+    description:`This code is also placed on the website of the company for the informed decision making by borrowers and any other concerned person.\n
+The Board will periodically review the compliance of this Code and the functioning of the grievance redressal mechanism at separate levels of management and on the basis of consolidated report of such reviews and in case of any change the same shall be updated on our website https://agrimfincap.com/.`
+  },
+]
