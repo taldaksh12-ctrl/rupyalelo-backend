@@ -31,7 +31,7 @@ const InfoBuilder = forwardRef(({ text, description, headingText="text-3xl w-ful
 
 InfoBuilder.displayName = "InfoBuilder";
 
-export default function InfoSection({ stories, headingText="text-3xl w-[80%] ", subtext="text-2xl", overall="border-t-2 border-t-white/40"  }) {
+export default function InfoSection({ stories, headingText="text-3xl w-[80%] ", subtext="text-2xl", overall="border-t-2 border-t-white/40",cName=""  }) {
   
   const storyRefs = useRef([]);
   
@@ -91,7 +91,7 @@ export default function InfoSection({ stories, headingText="text-3xl w-[80%] ", 
 }, []);
 
   return (
-    <div className="w-full h-full">
+    <div className={`w-full h-full ${cName}`}>
       {stories.map((story, index) => (
         <InfoBuilder
           key={index}

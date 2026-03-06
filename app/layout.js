@@ -6,6 +6,7 @@ import Footer from "./components/Footer";
 import FloatingNavbar from "./components/FloatingNavbar";
 import ConditionalPopup from "./components/ConditionalPopup";
 import Join from "./Home/Join";
+import FloatingActionDrawer from "./components/FloatingActionDrawer";
 
 const hardbop = localFont({
   src: [
@@ -51,8 +52,7 @@ export default function RootLayout({ children }) {
       >
         <FloatingNavbar/>
         <ConditionalPopup/>
-            <Join text="APPLY" position="fixed bottom-40 right-5 md:bottom-30 md:right-10 z-50" link="https://apply.rupyalelo.com/auth"/>
-                <Join text="REPAY" position="fixed bottom-25 right-5 md:bottom-5 md:right-10 z-50" link="https://apply.rupyalelo.com/auth"/>
+            <FloatingActionDrawer/>
         {children}
 
                 <Footer/>

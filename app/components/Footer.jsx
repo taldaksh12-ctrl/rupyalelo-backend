@@ -181,7 +181,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="https://share.google/QEBgH6oBirHsVXt8P"
+                  href="https://www.linkedin.com/company/rupyalelo"
                   target="_blank"
                   rel="noopener noreferrer"
                   className=" hover:underline  flex items-center gap-2"

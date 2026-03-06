@@ -19,7 +19,7 @@ export default function HowItWorks() {
             </h1>
             <div className=" w-full h-full flex md:flex-row-reverse">
               <div className="md:w-4/5 font-medium h-full text-2xl md:text-4xl text-black flex items-center justify-center px-2">
-                Apply in minutes. Get approved fast. Receive funds securely.
+                Apply in minutes | Get approved fast | Receive funds securely
               </div>
             </div>
           </div>

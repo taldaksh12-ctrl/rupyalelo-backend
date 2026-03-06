@@ -36,10 +36,10 @@ export default function WhatWeProvide() {
             <TwoPanel image={["/Frame1.png", "/Frame2.png"]} />
           </div>
 
-           <div className="w-full text-wh h-full grid md:grid-cols-2 border-t font-semibold border-t-white/40 pt-4">
-            <InfoSection stories={stories} headingText="md:text-xl text-md" subtext="md:text-xl text-sm" overall="" />
+           <div className="w-full text-wh h-full grid md:grid-cols-2 font-semibold  pt-4">
+            <InfoSection stories={stories} headingText="md:text-xl text-md" subtext="md:text-xl text-sm" overall="border-t-2 border-r-2 border-white/40"  />
 
-            <InfoSection stories={stories2} headingText="md:text-xl text-md" subtext="md:text-xl text-sm" overall=""/>
+            <InfoSection stories={stories2} headingText="md:text-xl text-md" subtext="md:text-xl text-sm" overall="border-t-2  border-white/40"/>
           </div>
         </div>
       </div>

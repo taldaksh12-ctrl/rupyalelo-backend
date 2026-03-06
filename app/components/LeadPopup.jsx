@@ -129,10 +129,9 @@ export default function LeadPopup() {
           width: 32px;
           height: 32px;
           border-radius: 50%;
-          background: rgba(255,255,255,0.12);
           backdrop-filter: blur(8px);
           border: 1px solid rgba(255,255,255,0.2);
-          color: white;
+          color: black;
           font-size: 18px;
           cursor: pointer;
           display: flex;
@@ -329,11 +328,11 @@ export default function LeadPopup() {
 
       <div className="popup-overlay" onClick={handleClose}>
         <div className="popup-card" onClick={(e) => e.stopPropagation()}>
-          <button className="popup-close" onClick={handleClose}>×</button>
+          <button className="popup-close bg-black/30" onClick={handleClose}>×</button>
 
           <div className="popup-banner">
             <span className="popup-badge">✦ Limited Period Offer</span>
-            <img src="/holi-poster.jpeg" alt="Amnesty Scheme" />
+            <img src="/popup.jpeg" alt="Amnesty Scheme" />
           </div>
 
           {submitted ? (
