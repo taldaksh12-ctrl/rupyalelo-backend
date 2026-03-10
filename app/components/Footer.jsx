@@ -212,10 +212,10 @@ export default function Footer() {
             <div className="space-y-3 ">
               <p>
                 <a
-                  href="mailto:info@Rupyalelo.com"
+                  href="mailto:info@rupyalelo.com"
                   className="hover:underline"
                 >
-                  info@Rupyalelo.com
+                  info@rupyalelo.com
                 </a>
               </p>
               <p>
