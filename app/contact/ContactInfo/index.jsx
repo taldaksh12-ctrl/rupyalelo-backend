@@ -29,8 +29,8 @@ const ContactInfo = () => {
                 <div className=" ">
                   <span className="text-white text-xl font-bold">Contact us</span>
                   <p className="text-white font-normal text-lg max-w-80 ">
-                    <a href="tel:18003092745" className="hover:underline">
-                      Feel free to contact us at Toll Free Number 18003092745 we'll respond promptly
+                    <a href="tel:18003092750" className="hover:underline">
+                      Feel free to contact us at Toll Free Number 18003092750 we'll respond promptly
                 </a>
                   </p>
                 </div>
