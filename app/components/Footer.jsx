@@ -219,8 +219,8 @@ export default function Footer() {
                 </a>
               </p>
               <p>
-                <a href="tel:18003092745" className="hover:underline">
-                  18003092745
+                <a href="tel:18003092750" className="hover:underline">
+                  18003092750
                 </a>
               </p>
               <div className="mt-4">
