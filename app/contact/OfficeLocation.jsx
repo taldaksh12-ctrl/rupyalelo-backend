@@ -9,7 +9,7 @@ const OFFICES = [
     city: "Delhi",
     address: "276, First Floor, Gagan Vihar,\nShahdara, Delhi – 110051",
     email: "info@rupyalelo.com",
-    phone: "18003092745",
+    phone: "18003092750",
     coords: { lat: "28.6717° N", lng: "77.2785° E" },
     mapUrl:
       "https://maps.google.com/?q=276+Gagan+Vihar+Shahdara+Delhi+110051",
@@ -20,7 +20,7 @@ const OFFICES = [
     city: "Noida",
     address: "F 40, Phase 1, Sector 6,\nNoida, Uttar Pradesh – 201301",
     email: "info@rupyalelo.com",
-    phone: "18003092745",
+    phone: "18003092750",
     coords: { lat: "28.5921° N", lng: "77.3174° E" },
     mapUrl:
       "https://maps.google.com/?q=F40+Phase+1+Sector+6+Noida+Uttar+Pradesh+201301",
