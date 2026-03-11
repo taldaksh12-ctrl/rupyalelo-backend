@@ -248,9 +248,9 @@ export default function Footer() {
 
   
       <div className="fotter py-4 px-6">
-        <p className=" text-sm text-center">
+        <a href="https://agrimfincap.com" className=" text-sm text-center underline">
           Copyright RBI Registered NBFC Agrim Fincap Private Limited
-        </p>
+        </a>
       </div>
     </footer>
   );
