@@ -188,7 +188,7 @@ export default function EmployeePopup({ employee, onClose }) {
           /* Centered, with breathing room on all sides */
           .ep-overlay { padding:16px; align-items:center; }
           /* Card: centered, taller photo, constrained height */
-          .ep-card { flex-direction:column; max-width:100%; width:100%; height:88vh; border-radius:20px; }
+          .ep-card { flex-direction:column; max-width:100%; width:100%; height:80vh; border-radius:20px; }
           /* Photo: taller strip so faces show properly */
           .ep-photo-col { width:100%; height:300px; flex-shrink:0; }
           .ep-photo-img { object-position:center 20%; }
@@ -196,7 +196,10 @@ export default function EmployeePopup({ employee, onClose }) {
           /* Right: scrollable remainder */
           .ep-right { flex:1; min-height:0; overflow:hidden; }
           .ep-header { padding:18px 18px 0; }
-          .ep-tabs { padding:10px 18px 0; }
+          .ep-tabs { padding:10px  0px;
+            display:flex;
+            gap:4px;
+            justify-content:center;}
           .ep-body { padding:14px 18px 22px; }
         }
 
